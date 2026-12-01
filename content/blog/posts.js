@@ -210,12 +210,12 @@ export const blogPosts = [
 
   {
     slug: 'nanny-costs-thailand',
-    title: 'Nanny Cost Thailand 2026: Real Rates from 285+ Verified Nannies',
+    title: 'Nanny Cost Thailand 2026: Real Rates from 400+ Verified Nannies',
     description:
       'How much does a nanny cost in Thailand in 2026? Full-time 15–25k THB, part-time 4–8k, live-in 12–18k, premium-tier 28–70k. Salary breakdown by city, hidden costs, 13th-month bonus, Social Security and true total monthly cost.',
     category: 'families',
     date: '2026-04-08',
-    updated: '2026-08-25',
+    updated: '2026-12-01',
     readTime: 13,
     // FAQ answers are the ones Google's "People also ask" surfaces for the
     // nanny-cost cluster. Each answer is self-contained (no "see above") so
@@ -291,29 +291,29 @@ export const blogPosts = [
     `,
     content: `
       <p>One of the first questions expat families ask when moving to Thailand: <strong>how much does a nanny cost?</strong> Childcare here is significantly more affordable than in Europe, the US, or Australia — but the headline monthly salary is only part of the picture. This guide breaks down 2026 nanny costs by city, by arrangement and most importantly by <em>true total monthly cost</em> after Social Security, bonuses and the other items families forget to budget for.</p>
-      <p><em>Last updated: 25 August 2026. Salary figures are sourced from 285+ verified nanny profiles on ThaiHelper (part of 800+ verified helpers on the platform), 2026 job listings and direct family-employer conversations in Bangkok, Phuket and Chiang Mai.</em></p>
+      <p><em>Last updated: 1 December 2026. Salary figures are sourced from 419 verified nanny profiles on ThaiHelper (part of 1,149 verified helpers serving 333 families on the platform), 2026 job listings and direct family-employer conversations in Bangkok, Phuket and Chiang Mai.</em></p>
 
       <h2>Quick Answer</h2>
       <p>In 2026 a full-time nanny in Thailand costs <strong>15,000–25,000 THB per month</strong> in Bangkok and <strong>12,000–18,000 THB</strong> in Chiang Mai. Live-in nannies are 12,000–18,000 cash plus a room and meals. Add roughly <strong>20–35%</strong> for true total cost (Social Security, 13th-month bonus, transport, meals). English-fluent nannies add another <strong>30–50%</strong> to the base. The premium tier — nursing-trained, multilingual or international-school-experienced nannies — runs <strong>28,000–70,000 THB/month</strong>.</p>
 
       <h2>Written by a family who did this themselves</h2>
-      <p>Full transparency on where these numbers come from: we are the family who built <a href="/">ThaiHelper</a>. We moved from Germany to Phuket in late 2024, spent three weeks trying to find a nanny for our two kids through Facebook groups and slow-moving agencies, then built the platform we wished had existed. The salary numbers in this guide are cross-checked against 285+ verified nanny profiles on our own platform (part of 800+ helpers total, serving 100+ families), publicly listed rates from Kiidu, Ayasan and Madawa, plus what families and helpers tell us in weekly conversations. If you want to hear directly from families and helpers actually using ThaiHelper today, our <a href="/blog/thaihelper-reviews-real-users-2026">verified Trustpilot reviews</a> are public.</p>
+      <p>Full transparency on where these numbers come from: we are the family who built <a href="/">ThaiHelper</a>. We moved from Germany to Phuket in late 2024, spent three weeks trying to find a nanny for our two kids through Facebook groups and slow-moving agencies, then built the platform we wished had existed. The salary numbers in this guide are cross-checked against 419 verified nanny profiles on our own platform (part of 1,149 helpers total, serving 333 families), publicly listed rates from Kiidu, Ayasan and Madawa, plus what families and helpers tell us in weekly conversations. If you want to hear directly from families and helpers actually using ThaiHelper today, our <a href="/blog/thaihelper-reviews-real-users-2026">verified Trustpilot reviews</a> are public.</p>
 
-      <h2>Real platform data (from 285+ verified nannies on ThaiHelper)</h2>
-      <p>Most nanny-cost articles quote the same generic ranges without saying where the numbers come from. Here are the figures we actually see on our own platform in August 2026 — from 285 verified nanny profiles across Thailand:</p>
+      <h2>Real platform data (from 419 verified nannies on ThaiHelper)</h2>
+      <p>Most nanny-cost articles quote the same generic ranges without saying where the numbers come from. Here are the figures we actually see on our own platform in December 2026 — from 419 verified nanny profiles across Thailand:</p>
 
       <ul>
         <li><strong>78% speak conversational English</strong> — a much higher share than 2-3 years ago; that's why English fluency no longer commands as large a premium in central Bangkok as older guides suggest.</li>
-        <li><strong>Bangkok:</strong> by far the largest pool (135 verified nannies), median hourly babysitting rate 200 THB. Long-term full-time contracts settle at 18–25k THB/month for competent English-speaking nannies.</li>
-        <li><strong>Phuket:</strong> 27 verified nannies (up from 17 in July — supply is growing fast), similar hourly rates to Bangkok (150–300 THB/hr for evening/weekend care) but families still report longer search times than in central Bangkok.</li>
-        <li><strong>Chiang Mai:</strong> 15 verified nannies (tripled since Q2 2026), with a noticeably higher hourly ceiling (up to 700 THB/hr) driven by digital-nomad demand for flexible short-notice care.</li>
-        <li><strong>Samut Prakan / Nonthaburi:</strong> 20+ combined verified nannies. Hourly floor sits at 150 THB, ~25% below central Bangkok — commute-friendly for families in outer districts.</li>
+        <li><strong>Bangkok:</strong> by far the largest pool (212 verified nannies), median hourly babysitting rate 200 THB. Long-term full-time contracts settle at 18–25k THB/month for competent English-speaking nannies.</li>
+        <li><strong>Phuket:</strong> 33 verified nannies (up from 17 in July — supply is growing fast), similar hourly rates to Bangkok (150–300 THB/hr for evening/weekend care) but families still report longer search times than in central Bangkok.</li>
+        <li><strong>Chiang Mai:</strong> 17 verified nannies (tripled since Q2 2026), with a noticeably higher hourly ceiling (up to 700 THB/hr) driven by digital-nomad demand for flexible short-notice care.</li>
+        <li><strong>Samut Prakan / Nonthaburi:</strong> 29 combined verified nannies. Hourly floor sits at 150 THB, ~25% below central Bangkok — commute-friendly for families in outer districts.</li>
       </ul>
 
-      <p><em>Data source: ThaiHelper platform, verified nanny profiles as of 25 August 2026. Numbers update as new nannies join.</em></p>
+      <p><em>Data source: ThaiHelper platform, verified nanny profiles as of 1 December 2026. Numbers update as new nannies join.</em></p>
 
-      <h2>Q3 2026 update — what's changed since Q2</h2>
-      <p>Three shifts we're seeing on the platform between April and late August 2026 (as the nanny pool grew from 220 to 285+ verified profiles):</p>
+      <h2>Q4 2026 update — what's changed since summer</h2>
+      <p>Three shifts we're seeing on the platform between August and December 2026 (as the nanny pool grew from 285 to 419 verified profiles):</p>
       <ul>
         <li><strong>Bangkok base up ~5–8%.</strong> Central Sukhumvit and Sathorn full-time salaries are trending toward the upper end of the 15–25k band; live-out at 22–25k is now normal for experienced English-speaking nannies.</li>
         <li><strong>Newborn / infant specialists command a clear premium.</strong> Nannies with maternity-nurse (pi liang dek on) or NICU background are asking 30k–45k for full-time, up from 25–35k earlier in the year.</li>
@@ -3459,20 +3459,16 @@ export const blogPosts = [
     slug: 'hire-myanmar-helper-thailand-mou3-guide',
     title: 'Hiring Myanmar (Burmese) Helpers in Thailand 2026: MOU3 Legal Guide + Real Rates',
     description:
-      'How to hire a Myanmar nanny, housekeeper or caregiver in Thailand legally in 2026. MOU3 work permit explained, real pay rates and data from 117 verified Myanmar helpers on ThaiHelper.',
-    // 2026-10-29: 24 days after deploy + 15 days after sitemap fix, the
-    // post is still not in top-20 for "myanmar nanny bangkok" (Kiidu +
-    // Ayasan + Madawa + Facebook dominate). Repeat the pattern that
-    // worked for the chef post: canonical points at the established
-    // /blog/work-permits-foreign-helpers-thailand (the oldest, strongest
-    // thematically-related URL — both posts answer "how do non-Thai
-    // helpers work legally in Thailand"). Keeps the Myanmar post live
-    // for direct traffic + internal links; stops competing against our
-    // own older URL for the same search intent.
-    canonicalUrl: 'https://thaihelper.app/blog/work-permits-foreign-helpers-thailand',
+      'How to hire a Myanmar nanny, housekeeper or caregiver in Thailand legally in 2026. MOU3 work permit explained, real pay rates and data from 200+ verified Myanmar helpers on ThaiHelper.',
+    // 2026-12-01: canonical to /blog/work-permits-foreign-helpers-thailand
+    // removed after 57 days of no ranking. The Chef/Housekeeper/Tutor
+    // canonical-redirect pattern worked in 7-31 days; Myanmar is 57 days
+    // without entering the top-20 for "myanmar nanny bangkok". Letting
+    // this post rank on its own URL — it has the 200+ Myanmar-specific
+    // data that work-permits-foreign-helpers-thailand does not.
     category: 'families',
     date: '2026-10-05',
-    updated: '2026-10-05',
+    updated: '2026-12-01',
     readTime: 10,
     faq: [
       {
@@ -3500,9 +3496,9 @@ export const blogPosts = [
     image: 'https://images.unsplash.com/photo-1581553673739-c4906b5d0de8?w=800&q=80',
     keywords: 'Myanmar nanny Thailand, Burmese helper Bangkok, Myanmar maid, MOU3 work permit Thailand, Burmese housekeeper, hire Myanmar nanny legally',
     title_th: 'จ้างผู้ช่วยชาวพม่าในประเทศไทย ปี 2026: คู่มือ MOU3 ถูกกฎหมาย + ค่าจ้างจริง',
-    description_th: 'วิธีจ้างพี่เลี้ยง แม่บ้าน หรือผู้ดูแลชาวพม่าในประเทศไทยอย่างถูกกฎหมายปี 2026. อธิบายใบอนุญาตทำงาน MOU3, ค่าจ้างจริง, และข้อมูลจาก 117 โปรไฟล์ชาวพม่าที่ยืนยันแล้วบน ThaiHelper',
+    description_th: 'วิธีจ้างพี่เลี้ยง แม่บ้าน หรือผู้ดูแลชาวพม่าในประเทศไทยอย่างถูกกฎหมายปี 2026. อธิบายใบอนุญาตทำงาน MOU3, ค่าจ้างจริง, และข้อมูลจาก 200+ โปรไฟล์ชาวพม่าที่ยืนยันแล้วบน ThaiHelper',
     content_th: `
-      <p>คุณสามารถจ้าง<strong>พี่เลี้ยง แม่บ้าน หรือผู้ดูแลชาวพม่าในประเทศไทยได้อย่างถูกกฎหมาย</strong> ผ่านข้อตกลง MOU3 (Thailand-Myanmar MOU) โดยนายจ้างต้องเป็นผู้สนับสนุน หน้านี้สรุปอย่างย่อว่าสิ่งที่คุณต้องรู้ ค่าใช้จ่าย และข้อมูลจริงจาก 117 โปรไฟล์ที่ยืนยันแล้วบน ThaiHelper</p>
+      <p>คุณสามารถจ้าง<strong>พี่เลี้ยง แม่บ้าน หรือผู้ดูแลชาวพม่าในประเทศไทยได้อย่างถูกกฎหมาย</strong> ผ่านข้อตกลง MOU3 (Thailand-Myanmar MOU) โดยนายจ้างต้องเป็นผู้สนับสนุน หน้านี้สรุปอย่างย่อว่าสิ่งที่คุณต้องรู้ ค่าใช้จ่าย และข้อมูลจริงจาก 200+ โปรไฟล์ที่ยืนยันแล้วบน ThaiHelper</p>
 
       <h2>ค่าจ้างชาวพม่าในประเทศไทย (2026)</h2>
       <ul>
@@ -3515,9 +3511,9 @@ export const blogPosts = [
       <p>พร้อมดูโปรไฟล์แล้วหรือยัง? <a href="/helpers">เลือกดูผู้ช่วยทั้งหมด</a> รวมถึงชาวพม่าที่ยืนยันแล้วใน Bangkok, Chiang Mai, Phuket และจังหวัดอื่น ๆ</p>
     `,
     content: `
-      <p><strong>Quick answer:</strong> Yes, you can hire Myanmar (Burmese) nannies, housekeepers and caregivers in Thailand <strong>legally</strong>. The route is the Thailand–Myanmar <strong>MOU3</strong> agreement — the only formal pathway that lets a non-Thai household worker get a real work permit for domestic roles. This guide covers the law, the realistic pay ranges and what we actually see on the ThaiHelper platform from 117 verified Myanmar helpers.</p>
+      <p><strong>Quick answer:</strong> Yes, you can hire Myanmar (Burmese) nannies, housekeepers and caregivers in Thailand <strong>legally</strong>. The route is the Thailand–Myanmar <strong>MOU3</strong> agreement — the only formal pathway that lets a non-Thai household worker get a real work permit for domestic roles. This guide covers the law, the realistic pay ranges and what we actually see on the ThaiHelper platform from 200+ verified Myanmar helpers.</p>
 
-      <p><em>Updated 5 October 2026. Platform figures below are cross-checked against 117 verified Myanmar helper profiles currently on ThaiHelper (part of 1 000 verified helpers total).</em></p>
+      <p><em>Updated 1 December 2026. Platform figures below are cross-checked against 201 verified Myanmar helper profiles currently on ThaiHelper (part of 1,149 verified helpers total).</em></p>
 
       <h2>Why Myanmar helpers are the main non-Thai option in Thai households</h2>
       <p>Thai labour law restricts most domestic-work categories to Thai citizens and to workers covered by one of the four Thailand MOUs (Myanmar, Laos, Cambodia, Vietnam). In practice, <strong>Myanmar is by far the largest</strong> source of legally-permitted non-Thai domestic workers:</p>
@@ -3528,32 +3524,32 @@ export const blogPosts = [
       </ul>
       <p>Filipino, Nepali and other foreign-nationality nannies that families sometimes ask about are rarely legal for Thai civilian households — their legal routes exist only through diplomatic households (embassies, UN) or education-work permits (as tutors or international-school staff). See our <a href="/blog/work-permits-foreign-helpers-thailand">complete work-permit guide</a>.</p>
 
-      <h2>Real platform data: 117 verified Myanmar helpers on ThaiHelper</h2>
-      <p>As of October 2026 we see 117 Myanmar helpers who have completed verification on ThaiHelper. The distribution reflects exactly where Thai families (and expat families) hire them:</p>
+      <h2>Real platform data: 201 verified Myanmar helpers on ThaiHelper</h2>
+      <p>As of December 2026 we see 201 Myanmar helpers who have completed verification on ThaiHelper — nearly double the October figure as the MOU3-registered pool continues to grow. The distribution reflects exactly where Thai families (and expat families) hire them:</p>
 
       <h3>By category</h3>
       <ul>
-        <li><strong>Housekeeper:</strong> 55 verified (largest group)</li>
-        <li><strong>Nanny:</strong> 49 verified</li>
-        <li><strong>Pet-sitter:</strong> 34 verified</li>
+        <li><strong>Housekeeper:</strong> 103 verified (largest group — almost doubled since October)</li>
+        <li><strong>Nanny:</strong> 88 verified</li>
+        <li><strong>Pet-sitter:</strong> 56 verified</li>
+        <li><strong>Elder-care:</strong> 41 verified</li>
+        <li><strong>Gardener:</strong> 26 verified</li>
         <li><strong>Tutor:</strong> 23 verified (mostly Burmese-language or school-support)</li>
-        <li><strong>Elder-care:</strong> 20 verified</li>
-        <li><strong>Chef:</strong> 13 verified</li>
-        <li><strong>Gardener:</strong> 10 verified</li>
-        <li><strong>Driver:</strong> 7 verified — note: non-Thai drivers for Thai households are a legal grey area; see below</li>
+        <li><strong>Chef:</strong> 20 verified</li>
+        <li><strong>Driver:</strong> 16 verified — note: non-Thai drivers for Thai households are a legal grey area; see below</li>
       </ul>
-      <p>(Totals exceed 117 because many helpers list two or three categories — a nanny-housekeeper combo is especially common.)</p>
+      <p>(Totals exceed 201 because many helpers list two or three categories — a nanny-housekeeper combo is especially common.)</p>
 
       <h3>By city</h3>
       <ul>
-        <li><strong>Bangkok:</strong> 81 verified — the overwhelming majority. Sukhumvit, Sathorn and the northern suburbs (Nonthaburi, Pathum Thani) are the strongest clusters.</li>
-        <li><strong>Chiang Mai:</strong> 11 verified. Growing expat community, lower cost of living.</li>
-        <li><strong>Phuket:</strong> 6 verified. Villa staff for both long-term residents and seasonal rentals.</li>
-        <li><strong>Pattaya:</strong> 4 verified. Mixed expat and Thai households.</li>
-        <li><strong>Tak:</strong> 4 verified. Border province — Mae Sot is the main MOU3 entry point for Myanmar workers.</li>
-        <li><strong>Other provinces:</strong> 11 verified across Surat Thani, Khon Kaen, Rayong and others.</li>
+        <li><strong>Bangkok:</strong> 129 verified — the overwhelming majority. Sukhumvit, Sathorn and the northern suburbs (Nonthaburi, Pathum Thani, Samut Prakan) are the strongest clusters.</li>
+        <li><strong>Chiang Mai:</strong> 12 verified. Growing expat community, lower cost of living.</li>
+        <li><strong>Phuket:</strong> 10 verified. Villa staff for both long-term residents and seasonal rentals.</li>
+        <li><strong>Pattaya:</strong> 6 verified. Mixed expat and Thai households.</li>
+        <li><strong>Tak:</strong> 6 verified. Border province — Mae Sot is the main MOU3 entry point for Myanmar workers.</li>
+        <li><strong>Other provinces:</strong> 38 verified across Hua Hin, Koh Samui, Rayong, Samut Sakhon, Chanthaburi, Udon Thani and others.</li>
       </ul>
-      <p><em>Data source: ThaiHelper platform, verified Myanmar helper profiles as of 5 October 2026. Numbers update as new helpers join.</em></p>
+      <p><em>Data source: ThaiHelper platform, verified Myanmar helper profiles as of 1 December 2026. Numbers update as new helpers join.</em></p>
 
       <h2>Myanmar helper salaries in Thailand (2026)</h2>
       <p>Myanmar helpers typically earn 10–20 % less than Thai-national equivalents at the same experience level — not because they're less skilled, but because the labour-supply pool is larger and competition between candidates keeps prices moderate. English-speaking Myanmar helpers close the gap entirely.</p>
@@ -3633,7 +3629,7 @@ export const blogPosts = [
       <h3>Related reading</h3>
       <ul>
         <li><a href="/blog/work-permits-foreign-helpers-thailand">Work permits for foreign helpers in Thailand — the full legal picture</a></li>
-        <li><a href="/blog/nanny-costs-thailand">Nanny Cost Thailand 2026 — rates from 285+ verified nannies</a></li>
+        <li><a href="/blog/nanny-costs-thailand">Nanny Cost Thailand 2026 — rates from 400+ verified nannies</a></li>
         <li><a href="/blog/employment-contract-template-thailand">Free employment contract template (Thai + English)</a></li>
         <li><a href="/legit">Is ThaiHelper legit? Our verification and trust page</a></li>
       </ul>
