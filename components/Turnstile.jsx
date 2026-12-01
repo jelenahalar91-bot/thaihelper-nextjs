@@ -36,6 +36,35 @@ export default function Turnstile({ onToken, theme = 'auto', resetSignal = 0 }) 
     });
   }, [siteKey, theme, onToken]);
 
+  // `Script onLoad` only fires the very first time the browser fetches the
+  // file. next/script keeps a module-level LoadCache and bails out of
+  // loadScript entirely on every later mount, so a component that mounts a
+  // second time is never told the script is already there and renders no
+  // widget at all — the box simply never appears, and the form can then never
+  // be submitted because it keeps asking for a CAPTCHA that is not on screen.
+  //
+  // That second mount is the normal case, not an edge case: step 3 → back →
+  // step 3 on the registration form, switching the login page between
+  // reference number and e-mail link, or any client-side navigation between
+  // two pages that both use this component.
+  //
+  // So do not wait to be told. If window.turnstile is already there, render;
+  // if it is still on its way, watch for it.
+  useEffect(() => {
+    if (!siteKey) return undefined;
+    if (window.turnstile) {
+      renderWidget();
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      if (window.turnstile) {
+        clearInterval(timer);
+        renderWidget();
+      }
+    }, 200);
+    return () => clearInterval(timer);
+  }, [siteKey, renderWidget]);
+
   // Spend-and-replace. Skipped on the first render — there is nothing to
   // discard yet, and resetting a widget that has not solved would clear the
   // challenge the user is in the middle of.
