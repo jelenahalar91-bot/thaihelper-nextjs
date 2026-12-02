@@ -31,6 +31,10 @@ try {
 
 const WRITE = process.argv.includes('--write');
 const MAX_DIM = 640;
+// A 640px JPEG off this pipeline lands around 55 KB. Anything already under
+// this is not worth a round trip; anything above it gets re-encoded and kept
+// only if that actually wins.
+const SMALL_ENOUGH = 120 * 1024;
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY,
@@ -44,11 +48,37 @@ function mimeFromPath(p) {
   return 'image/jpeg';
 }
 
+/**
+ * Re-encode, and for PNG also re-FORMAT.
+ *
+ * The first version of this kept a PNG a PNG. That is what left 92 profile
+ * photos averaging 520 KB in the bucket — 8% of the files holding 46% of the
+ * bytes — while the 1019 JPEGs average 55 KB. PNG is lossless and a
+ * photograph has no large flat areas to exploit, so "compressionLevel: 9" on
+ * a camera picture saves almost nothing. The live upload path never had this
+ * problem: lib/image-resize.js has always sent anything that is not WebP
+ * through .jpeg(). The backfill simply disagreed with it.
+ *
+ * A PNG with transparency goes to WebP rather than JPEG: JPEG has no alpha
+ * channel, and flattening it would paint whatever was see-through solid
+ * black. WebP keeps the alpha and is still small.
+ *
+ * Returns the buffer AND the type it is now, because the two can differ from
+ * what the file extension says and the upload has to declare the truth.
+ */
 async function shrink(buffer, mimeType) {
   const pipeline = sharp(buffer).rotate().resize({ width: MAX_DIM, height: MAX_DIM, fit: 'inside', withoutEnlargement: true });
-  if (mimeType === 'image/png') return pipeline.png({ compressionLevel: 9 }).toBuffer();
-  if (mimeType === 'image/webp') return pipeline.webp({ quality: 78 }).toBuffer();
-  return pipeline.jpeg({ quality: 78 }).toBuffer();
+  if (mimeType === 'image/webp') {
+    return { buf: await pipeline.webp({ quality: 78 }).toBuffer(), type: 'image/webp' };
+  }
+  if (mimeType === 'image/png') {
+    const { channels, hasAlpha } = await sharp(buffer).metadata();
+    if (hasAlpha || channels === 4) {
+      return { buf: await pipeline.webp({ quality: 78 }).toBuffer(), type: 'image/webp' };
+    }
+    return { buf: await pipeline.jpeg({ quality: 78 }).toBuffer(), type: 'image/jpeg' };
+  }
+  return { buf: await pipeline.jpeg({ quality: 78 }).toBuffer(), type: 'image/jpeg' };
 }
 
 // Parse a Supabase public URL into { bucket, path }.
@@ -81,14 +111,21 @@ async function main() {
       if (!resp.ok) { console.log(`  ✗ ${r.who}: download ${resp.status}`); failed++; continue; }
       const orig = Buffer.from(await resp.arrayBuffer());
       const meta = await sharp(orig).metadata();
-      if ((meta.width || 0) <= MAX_DIM && (meta.height || 0) <= MAX_DIM) { skipped++; continue; }
+      // Dimensions used to decide this on their own, which is why a 640px
+      // PNG weighing 638 KB was waved through as "already small". Anything
+      // inside the cap AND already under SMALL_ENOUGH is left alone; for the
+      // rest, the no-gain check below is the real arbiter — it costs one
+      // re-encode and cannot be fooled by the file's shape.
+      const withinDims = (meta.width || 0) <= MAX_DIM && (meta.height || 0) <= MAX_DIM;
+      if (withinDims && orig.length <= SMALL_ENOUGH) { skipped++; continue; }
       const mimeType = mimeFromPath(loc.path);
-      const out = await shrink(orig, mimeType);
+      const { buf: out, type: outType } = await shrink(orig, mimeType);
       if (out.length >= orig.length) { skipped++; continue; } // no gain
       savedBytes += orig.length - out.length;
-      console.log(`  ${WRITE ? '✓' : '·'} ${r.who}: ${meta.width}x${meta.height} ${Math.round(orig.length/1024)}KB → ${Math.round(out.length/1024)}KB`);
+      const reformat = outType !== mimeType ? ` ${mimeType.split('/')[1]}→${outType.split('/')[1]}` : '';
+      console.log(`  ${WRITE ? '✓' : '·'} ${r.who}: ${meta.width}x${meta.height} ${Math.round(orig.length/1024)}KB → ${Math.round(out.length/1024)}KB${reformat}`);
       if (WRITE) {
-        const { error } = await supabase.storage.from(loc.bucket).upload(loc.path, out, { contentType: mimeType, upsert: true });
+        const { error } = await supabase.storage.from(loc.bucket).upload(loc.path, out, { contentType: outType, upsert: true });
         if (error) { console.log(`    upload err: ${error.message}`); failed++; continue; }
         await new Promise((res) => setTimeout(res, 60));
       }
