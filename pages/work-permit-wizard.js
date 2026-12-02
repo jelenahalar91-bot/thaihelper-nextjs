@@ -60,6 +60,7 @@ const T = {
     ssf_text: 'Separate from the work permit, and it applies whether your helper is Thai or foreign. On 25 August 2026 the Cabinet approved in principle a draft Royal Decree bringing household staff — nanny, housekeeper, cook, gardener, family driver — into compulsory social security under Section 33, removing an exclusion that has stood for decades. It is not in force yet: the Council of State has to finish its review, it must be published in the Royal Gazette and a 180-day transition follows. When it lands, the employer contribution is 5 % of wages within the 1,650–17,500 THB band — roughly 9,000 THB a year on a 15,000 THB salary. Worth building into your budget now rather than being surprised by it.',
 
     deadline_label: '⏳ If your helper already has a permit: 11 December 2026',
+    deadline_soon: 'Only {n} days left to file. If you employ an MOU helper and nobody has confirmed who is submitting the renewal, this is the week to find out.',
     deadline_text: 'This one is a date, not a rule. Lao, Myanmar and Vietnamese workers whose permission to work ends on 11 December 2026 have to have their renewal filed by that day — the e-WorkPermit window opened on 8 September 2026 and closes at 16:30 on 11 December, fee 1,000 THB. Filed in time, the worker is covered to 11 December 2027. Missed, the worker is undocumented and you are employing someone without valid permission. If you already employ an MOU helper, check now whose job it is to file — yours, theirs or an agent\'s — rather than assuming it is handled.',
 
     newmou_label: '🆕 New source countries — does this change anything?',
@@ -236,6 +237,7 @@ const T = {
     ssf_text: 'เรื่องนี้แยกจากใบอนุญาตทำงาน และใช้กับลูกจ้างทั้งคนไทยและคนต่างด้าว เมื่อวันที่ 25 สิงหาคม 2569 คณะรัฐมนตรีเห็นชอบในหลักการร่างพระราชกฤษฎีกาที่นำลูกจ้างทำงานบ้าน ได้แก่ พี่เลี้ยงเด็ก แม่บ้าน แม่ครัว คนสวน และคนขับรถประจำบ้าน เข้าสู่ระบบประกันสังคมภาคบังคับตามมาตรา 33 ซึ่งยกเลิกข้อยกเว้นที่มีมานานหลายสิบปี ขณะนี้ยังไม่มีผลบังคับใช้ ต้องผ่านการตรวจพิจารณาของสำนักงานคณะกรรมการกฤษฎีกา ประกาศในราชกิจจานุเบกษา และมีระยะเปลี่ยนผ่าน 180 วัน เมื่อมีผลบังคับใช้ นายจ้างจ่ายสมทบร้อยละ 5 ของค่าจ้างในช่วง 1,650–17,500 บาท หรือราว 9,000 บาทต่อปีสำหรับค่าจ้าง 15,000 บาท ควรเผื่อไว้ในงบประมาณตั้งแต่ตอนนี้',
 
     deadline_label: '⏳ หากผู้ช่วยของคุณมีใบอนุญาตอยู่แล้ว: 11 ธันวาคม 2569',
+    deadline_soon: 'เหลือเวลายื่นอีกเพียง {n} วัน หากคุณจ้างผู้ช่วยระบบ MOU อยู่ และยังไม่มีใครยืนยันว่าใครเป็นผู้ยื่นต่ออายุ สัปดาห์นี้คือเวลาที่ต้องตรวจสอบ',
     deadline_text: 'ข้อนี้เป็นกำหนดวัน ไม่ใช่กฎเกณฑ์ แรงงานลาว เมียนมา และเวียดนามที่สิทธิทำงานสิ้นสุดวันที่ 11 ธันวาคม 2569 ต้องยื่นต่ออายุภายในวันดังกล่าว ระบบ e-WorkPermit เปิดตั้งแต่วันที่ 8 กันยายน 2569 และปิดเวลา 16:30 น. ของวันที่ 11 ธันวาคม ค่าธรรมเนียม 1,000 บาท หากยื่นทัน แรงงานจะได้รับความคุ้มครองถึงวันที่ 11 ธันวาคม 2570 หากพลาด แรงงานจะไม่มีเอกสารถูกต้อง และคุณกำลังจ้างผู้ที่ไม่มีสิทธิทำงาน หากคุณจ้างผู้ช่วยระบบ MOU อยู่แล้ว ควรตรวจสอบตอนนี้ว่าใครเป็นผู้ยื่น คุณ ลูกจ้าง หรือตัวแทน แทนที่จะคิดว่ามีคนจัดการให้แล้ว',
 
     newmou_label: '🆕 ประเทศต้นทางใหม่ — เปลี่ยนอะไรหรือไม่?',
@@ -928,14 +930,26 @@ function ResultPanel({ result, t, lang, city, nationality, agree, setAgree, trac
           every MOU result because it hits Lao workers as well as Burmese,
           and it is a date rather than a rule — so it retires itself once
           11 Dec 2026 has passed instead of ageing into a stale claim. */}
-      {result.track === 'mou' && Date.now() < Date.parse('2026-12-11T16:30:00+07:00') && (
-        <div className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 md:p-5 mb-6">
-          <div className="font-bold text-amber-900 mb-2 text-sm md:text-base">
-            {t.deadline_label}
+      {(() => {
+        const cutoff = Date.parse('2026-12-11T16:30:00+07:00');
+        if (result.track !== 'mou' || Date.now() >= cutoff) return null;
+        // Counted at render rather than written into the copy, so the
+        // number is right on the day somebody reads it.
+        const daysLeft = Math.ceil((cutoff - Date.now()) / 86400000);
+        return (
+          <div className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 md:p-5 mb-6">
+            <div className="font-bold text-amber-900 mb-2 text-sm md:text-base">
+              {t.deadline_label}
+            </div>
+            {daysLeft <= 30 && (
+              <p className="text-sm font-bold text-amber-900 mb-2">
+                {t.deadline_soon.replace('{n}', String(daysLeft))}
+              </p>
+            )}
+            <p className="text-sm text-amber-900 leading-relaxed">{t.deadline_text}</p>
           </div>
-          <p className="text-sm text-amber-900 leading-relaxed">{t.deadline_text}</p>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Myanmar-specific 2026 compliance notice. Shown for every MOU
           result where the helper is Myanmar — covers NIC/household-list

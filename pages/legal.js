@@ -146,6 +146,9 @@ const T = {
     law6_h: 'Coming separately: social security for household staff',
     law6_p: 'Not a work-permit question, but the other obligation families ask about. On 25 August 2026 the Cabinet approved in principle a draft Royal Decree bringing household staff — nanny, housekeeper, cook, gardener, family driver — into compulsory social security under Section 33, removing an exclusion that has stood for decades. It covers Thai and foreign employees alike, provided the worker holds valid documents. It is not in force: the Council of State must finish its review, it must be published in the Royal Gazette and a 180-day transition follows. When it does land, the employer contributes 5 % of wages within the 1,650–17,500 THB band, roughly 9,000 THB a year on a 15,000 THB salary.',
 
+    law7_h: 'Proposed but not yet law: an extension to February 2029',
+    law7_p: 'On 6 November 2026 the Committee on Foreign Worker Management Policy approved in principle extending the permits of more than 2.3 million migrant workers to 13 February 2029, together with one-year work rights for migrants currently without status. It has not gone to Cabinet, so none of it is law. It is worth keeping separate from the deadline families are actually facing: the proposal concerns permits expiring on 13 February and 31 March 2027, while workers whose permission ends on 11 December 2026 still have to have their renewal filed by that day. A proposal about 2029 changes nothing about this December.',
+
     fair_title: 'Who actually carries the risk',
     fair_p: 'Worth saying plainly, because it shapes the decision: the penalties are not symmetrical. A family that hires without permission pays a fine. The helper loses her livelihood, is deported and cannot reapply for a work permit for two years. If you are weighing whether to hire into the gap, that asymmetry belongs in the calculation.',
 
@@ -252,6 +255,9 @@ const T = {
 
     law6_h: 'อีกเรื่องที่กำลังจะมา: ประกันสังคมสำหรับลูกจ้างทำงานบ้าน',
     law6_p: 'ไม่ใช่เรื่องใบอนุญาตทำงาน แต่เป็นภาระหน้าที่อีกข้อที่ครอบครัวมักถาม เมื่อวันที่ 25 สิงหาคม 2569 คณะรัฐมนตรีเห็นชอบในหลักการร่างพระราชกฤษฎีกาที่นำลูกจ้างทำงานบ้าน ได้แก่ พี่เลี้ยงเด็ก แม่บ้าน แม่ครัว คนสวน และคนขับรถประจำบ้าน เข้าสู่ระบบประกันสังคมภาคบังคับตามมาตรา 33 ซึ่งยกเลิกข้อยกเว้นที่มีมานานหลายสิบปี ครอบคลุมทั้งลูกจ้างคนไทยและคนต่างด้าวที่มีเอกสารถูกต้อง ขณะนี้ยังไม่มีผลบังคับใช้ ต้องผ่านสำนักงานคณะกรรมการกฤษฎีกา ประกาศในราชกิจจานุเบกษา และมีระยะเปลี่ยนผ่าน 180 วัน เมื่อมีผลบังคับใช้ นายจ้างจ่ายสมทบร้อยละ 5 ของค่าจ้างในช่วง 1,650–17,500 บาท หรือราว 9,000 บาทต่อปีสำหรับค่าจ้าง 15,000 บาท',
+
+    law7_h: 'ข้อเสนอที่ยังไม่เป็นกฎหมาย: ขยายถึงกุมภาพันธ์ 2572',
+    law7_p: 'เมื่อวันที่ 6 พฤศจิกายน 2569 คณะกรรมการนโยบายการบริหารจัดการการทำงานของคนต่างด้าว เห็นชอบในหลักการให้ขยายใบอนุญาตของแรงงานข้ามชาติกว่า 2.3 ล้านคนถึงวันที่ 13 กุมภาพันธ์ 2572 พร้อมให้สิทธิทำงาน 1 ปีแก่แรงงานที่ยังไม่มีสถานะถูกต้อง เรื่องนี้ยังไม่เข้าคณะรัฐมนตรี จึงยังไม่เป็นกฎหมาย และควรแยกออกจากกำหนดเวลาที่ครอบครัวกำลังเผชิญจริง ข้อเสนอนี้เกี่ยวกับใบอนุญาตที่สิ้นสุดวันที่ 13 กุมภาพันธ์ และ 31 มีนาคม 2570 ส่วนแรงงานที่สิทธิทำงานสิ้นสุดวันที่ 11 ธันวาคม 2569 ยังต้องยื่นต่ออายุภายในวันนั้น ข้อเสนอเรื่องปี 2572 ไม่เปลี่ยนแปลงอะไรเกี่ยวกับเดือนธันวาคมนี้',
 
     fair_title: 'ใครเป็นผู้แบกรับความเสี่ยงจริง',
     fair_p: 'ควรพูดตรงๆ เพราะมีผลต่อการตัดสินใจ: บทลงโทษไม่เท่ากัน ครอบครัวที่จ้างโดยไม่มีใบอนุญาตเสียค่าปรับ แต่ผู้ช่วยสูญเสียอาชีพ ถูกส่งกลับประเทศ และยื่นขอใบอนุญาตทำงานใหม่ไม่ได้เป็นเวลา 2 ปี หากคุณกำลังชั่งใจว่าจะจ้างหรือไม่ ความไม่เท่ากันนี้ควรอยู่ในการคำนวณด้วย',
@@ -464,6 +470,7 @@ export default function Legal() {
                   { h: t.law4_h, p: t.law4_p },
                   { h: t.law5_h, p: t.law5_p },
                   { h: t.law6_h, p: t.law6_p },
+                  { h: t.law7_h, p: t.law7_p },
                 ].map((c, i) => (
                   <div key={i} className="bg-white rounded-2xl border border-slate-200 p-6">
                     <h3 className="text-lg font-bold font-headline text-on-background mb-2">{c.h}</h3>
