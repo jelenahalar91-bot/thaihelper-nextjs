@@ -84,3 +84,8 @@ scripts/.listing-completion-sent.jsonl
 
 # Deleted duplicate family accounts — the backup holds real emails and messages
 scripts/.deleted-accounts.jsonl
+
+# Closed duplicate profiles — the restore snapshot holds names, addresses and
+# dates of birth. Every other log of this shape is ignored; this one was
+# missed when the script landed in October and has sat untracked since.
+scripts/.closed-duplicates.jsonl

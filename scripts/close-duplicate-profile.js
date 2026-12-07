@@ -68,7 +68,45 @@ const supabase = createClient(
 );
 
 const LOG = path.join(__dirname, '.closed-duplicates.jsonl');
-const FIELDS = 'helper_ref, first_name, last_name, email, date_of_birth, city, status, status_reason, status_changed_at';
+const FIELDS = 'helper_ref, first_name, last_name, email, date_of_birth, city, status, status_reason, status_changed_at, phone_number, phone_verified_at, whatsapp';
+
+/**
+ * The last nine digits of a Thai mobile — the subscriber number, with the
+ * country code and any leading zero taken off. "0628685857", "628685857" and
+ * "66628685857" all reduce to the same thing, which is the point: the same
+ * woman types her number three ways across three signups.
+ *
+ * Nine, not fewer: at eight digits two unrelated numbers start colliding, and
+ * this is used to decide that two profiles are the same person.
+ */
+function subscriberDigits(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  return digits.length >= 9 ? digits.slice(-9) : null;
+}
+
+/**
+ * Does the profile being closed carry the number the survivor has VERIFIED?
+ *
+ * This is the evidence the date-of-birth test was reaching for and could not
+ * see. A birthday is typed, re-typed and sometimes shaded — TH-T33VX0 came
+ * back as 2005-12-17 against 2007-12-17 on her three others, which is exactly
+ * the kind of edit that makes a self-declared field useless as proof. A number
+ * that passed Twilio Verify on the surviving profile is not self-declared, and
+ * lib/phone-identity.js already allows it on one account only. Finding it
+ * written on the profile being closed means she put it there herself.
+ *
+ * Checked against whatsapp as well as phone_number, because an unverified
+ * duplicate often has the number only in the WhatsApp field.
+ */
+function sharesVerifiedNumber(closing, survivor) {
+  if (!survivor.phone_verified_at) return null;
+  const mine = subscriberDigits(survivor.phone_number);
+  if (!mine) return null;
+  for (const [field, value] of [['phone_number', closing.phone_number], ['whatsapp', closing.whatsapp]]) {
+    if (subscriberDigits(value) === mine) return field;
+  }
+  return null;
+}
 
 function arg(name) {
   const i = process.argv.indexOf(name);
@@ -155,10 +193,16 @@ async function main() {
   console.log(`Keeping : ${twin}  ${twinRow.first_name} ${twinRow.last_name}  <${twinRow.email}>  DOB ${twinRow.date_of_birth || '—'}  ${twinRow.city}`);
   console.log(`          ${theirs.convs} conversations, ${theirs.sent} sent by her${theirs.lastSent ? ` (last ${theirs.lastSent.slice(0, 10)})` : ''}, ${theirs.unread} unread\n`);
 
-  if (!row.date_of_birth || row.date_of_birth !== twinRow.date_of_birth) {
-    console.error('STOP: the two profiles do not share a date of birth. Same name is not evidence.');
+  // Two ways to be the same person, and the second one is the stronger.
+  const sameDob = !!row.date_of_birth && row.date_of_birth === twinRow.date_of_birth;
+  const sharedNumber = sharesVerifiedNumber(row, twinRow);
+  if (!sameDob && !sharedNumber) {
+    console.error('STOP: the two profiles share neither a date of birth nor the surviving profile\'s verified number. Same name is not evidence.');
     process.exit(1);
   }
+  console.log(sameDob
+    ? `Identity: same date of birth (${row.date_of_birth}).`
+    : `Identity: ${ref}.${sharedNumber} is the number verified on ${twin} (${twinRow.phone_number}). Dates of birth differ — ${row.date_of_birth || '—'} against ${twinRow.date_of_birth || '—'}.`);
   // Which profile is she WRITING FROM — by date, not by total. Totals get this
   // backwards on exactly the case this script is for: the abandoned profile is
   // the older one, so it has had longer to accumulate. Melanie Balbal sent 12
