@@ -7,6 +7,7 @@ import { SUPABASE_IMAGE_OPTIMIZER_DISABLED } from '../lib/utils';
 import AvailabilityPill from './AvailabilityPill';
 import { StarRatingDisplay } from './StarRating';
 import { readableText } from '@/lib/recent-helpers-display';
+import { parseDurations } from '@/lib/constants/durations';
 
 // Thai / CJK / other non-Latin script ranges — used to detect data
 // quality issues where helpers typed text into structured fields
@@ -332,6 +333,21 @@ export default function HelperCard({
               🗣 {helper.languages}
             </span>
           )}
+          {/* Short-work badge. Only the short end of accepted_durations gets
+              a badge: "takes permanent work" is what a family already
+              assumes, while "will take a two-week job" is the thing they
+              currently have to ask four helpers to find out. Showing all
+              four buckets would be four badges saying almost nothing. */}
+          {(() => {
+            const accepted = parseDurations(helper.acceptedDurations);
+            const short = accepted.includes('one_time') || accepted.includes('short_term');
+            if (!short) return null;
+            return (
+              <span className="px-2 py-1 rounded-md bg-amber-100 text-amber-900 font-medium">
+                📅 {lang === 'th' ? 'รับงานระยะสั้น' : 'Short jobs OK'}
+              </span>
+            );
+          })()}
           {helper.wpStatus === 'thai_national' && (
             <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 font-medium">
               🇹🇭 {lang === 'th' ? 'คนไทย' : 'Thai National'}

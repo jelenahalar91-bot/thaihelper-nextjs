@@ -61,6 +61,7 @@ import { areaFilterMatches } from '@/lib/constants/areas';
 import { WP_STATUS_OPTIONS, WP_PUBLIC_BADGES, formatWpStatus } from '@/lib/constants/work-permit';
 import { NATIONALITY_OPTIONS, formatNationality } from '@/lib/constants/nationalities';
 import { GENDER_OPTIONS, formatGender } from '@/lib/constants/gender';
+import { HELPER_DURATIONS, parseDurations, formatDurations } from '@/lib/constants/durations';
 import WorkPermitNotice from '@/components/WorkPermitNotice';
 import { jobDetailEntries } from '@/lib/constants/employer';
 import ConversationList from '@/components/messaging/ConversationList';
@@ -173,6 +174,8 @@ const T = {
     nat_ph: '— Select nationality —',
     nat_hint: 'Used to determine work permit needs and to help families find the right match.',
     label_rate: 'Hourly Rate',
+    label_durations: 'Job lengths you accept',
+    dur_hint: 'Families filter by this — tick every length you would take.',
     label_education: 'Education',
     label_certificates: 'Certificates',
     label_bio: 'About Me',
@@ -396,6 +399,8 @@ const T = {
     nat_ph: '— เลือกสัญชาติ —',
     nat_hint: 'ใช้เพื่อพิจารณาความจำเป็นของใบอนุญาตทำงาน และช่วยให้ครอบครัวหาผู้ช่วยที่เหมาะกับตน',
     label_rate: 'ค่าจ้างต่อชั่วโมง',
+    label_durations: 'ระยะเวลางานที่คุณรับ',
+    dur_hint: 'ครอบครัวใช้ข้อนี้กรองการค้นหา — เลือกทุกระยะเวลาที่คุณรับได้',
     label_education: 'การศึกษา',
     label_certificates: 'ใบรับรอง',
     label_bio: 'เกี่ยวกับฉัน',
@@ -678,6 +683,7 @@ export default function Profile() {
         ? profile.languages.join(', ')
         : (profile.languages || ''),
       experience: profile.experience || '', rate: profile.rate || '',
+      acceptedDurations: profile.acceptedDurations || '',
       education: profile.education || '', certificates: profile.certificates || '',
       bio: profile.bio || '', whatsapp: profile.whatsapp || '',
       wpStatus: profile.wpStatus || '',
@@ -2369,6 +2375,49 @@ export default function Profile() {
                       value={editData.rate ?? (p.rate || '')}
                       onChange={v => handleFieldChange('rate', v)}
                     />
+                    {/* Job lengths she accepts — the helper-side half of the
+                        family's "how long does your job run?". Stored as CSV
+                        so it travels through editData like every other field
+                        here. */}
+                    <div>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: '#888', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                        {t.label_durations}
+                      </label>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        {(() => {
+                          const current = parseDurations(editData.acceptedDurations ?? (p.acceptedDurations || ''));
+                          return HELPER_DURATIONS.map(o => {
+                            const selected = current.includes(o.value);
+                            return (
+                              <button
+                                key={o.value}
+                                type="button"
+                                onClick={() => {
+                                  const next = selected
+                                    ? current.filter(d => d !== o.value)
+                                    : [...current, o.value];
+                                  handleFieldChange('acceptedDurations', next.join(', '));
+                                }}
+                                style={{
+                                  padding: '8px 14px',
+                                  borderRadius: '999px',
+                                  border: `1.5px solid ${selected ? '#006a62' : '#e5e7eb'}`,
+                                  background: selected ? '#e6f5f3' : '#fff',
+                                  color: selected ? '#006a62' : '#4b5563',
+                                  fontSize: '13px',
+                                  fontWeight: selected ? 600 : 500,
+                                  cursor: 'pointer',
+                                  transition: 'all 0.15s',
+                                }}
+                              >
+                                {selected ? '✓ ' : '+ '}{o[lang] || o.en}
+                              </button>
+                            );
+                          });
+                        })()}
+                      </div>
+                      <div style={{ marginTop: 6, fontSize: '13px', color: '#bbb' }}>{t.dur_hint}</div>
+                    </div>
                     <EditField label={t.label_education} value={editData.education} onChange={v => handleFieldChange('education', v)} placeholder="e.g. Bachelor's Degree..." />
                     <EditField label={t.label_certificates} value={editData.certificates} onChange={v => handleFieldChange('certificates', v)} placeholder="e.g. First Aid, Childcare..." />
                     <div>
@@ -2397,6 +2446,9 @@ export default function Profile() {
                       <ProfileField label={t.label_wp} value={formatWpStatus(p.wpStatus, lang)} t={t} isMobile={isMobile} />
                     )}
                     <ProfileField label={t.label_rate} value={formatRate(p.rate, lang)} t={t} isMobile={isMobile} />
+                    {p.acceptedDurations && (
+                      <ProfileField label={t.label_durations} value={formatDurations(p.acceptedDurations, lang)} t={t} isMobile={isMobile} />
+                    )}
                     <ProfileField label={t.label_education} value={p.education} t={t} isMobile={isMobile} />
                     <ProfileField label={t.label_certificates} value={p.certificates} t={t} isMobile={isMobile} />
                     <ProfileField label={t.label_bio} value={p.bio} t={t} multiline isMobile={isMobile} />

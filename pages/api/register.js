@@ -20,6 +20,7 @@ import {
 import { WP_STATUS_VALUES } from '../../lib/constants/work-permit';
 import { NATIONALITY_VALUES, deriveWpStatusFromNationality } from '../../lib/constants/nationalities';
 import { GENDER_VALUES } from '../../lib/constants/gender';
+import { serializeDurations } from '../../lib/constants/durations';
 import { VALID_CITY_SLUGS } from '../../lib/constants/cities';
 import { looksLikeFullAddress } from '../../lib/address-guard';
 import { emailDeliveryError } from '../../lib/email-domain';
@@ -58,6 +59,7 @@ export default async function handler(req, res) {
   const {
     first_name, last_name, date_of_birth, category, skills,
     city, area, area_other, additional_cities, experience, languages, rate,
+    accepted_durations,
     education, certificates, bio, email, phoneToken,
     notify_via_line, notify_via_whatsapp,
     work_permit_status, nationality, gender,
@@ -244,6 +246,16 @@ export default async function handler(req, res) {
         experience: experience || null,
         languages: languages || null,
         rate: rate || null,
+        // Which engagement lengths she accepts. serializeDurations drops
+        // anything outside the shared value list and returns null for an
+        // empty selection, so an optional field left untouched stores NULL
+        // rather than an empty string the browse filter would have to
+        // special-case.
+        accepted_durations: serializeDurations(
+          typeof accepted_durations === 'string'
+            ? accepted_durations.split(',')
+            : accepted_durations
+        ),
         education: education?.trim() || null,
         education_en: educationEn || null,
         certificates: certificates?.trim() || null,

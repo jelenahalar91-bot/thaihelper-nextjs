@@ -20,6 +20,7 @@ import { helperShareUrl, SHARE_SITE_URL } from '@/lib/share-profile';
 import { GENDER_FILTER_OPTIONS } from '@/lib/constants/gender';
 import AreaFilter from '@/components/AreaFilter';
 import { areaFilterMatches } from '@/lib/constants/areas';
+import { HELPER_DURATIONS, acceptsDuration } from '@/lib/constants/durations';
 
 // How many helper cards to render at once. Used both for the server-rendered
 // first page (keeps initial HTML small) and as the client-side "reveal" step
@@ -54,6 +55,7 @@ const T = {
     filter_exp_label:   'Experience (years)',
     filter_lang_label:  'Languages',
     filter_gender_label: 'Gender',
+    filter_dur_label:   'Job length',
     filter_nat_label:   'Nationality',
     filter_wp_label:    'Work Permit',
     filter_rating_label:'Rating',
@@ -120,6 +122,7 @@ const T = {
     filter_exp_label:   'ประสบการณ์ (ปี)',
     filter_lang_label:  'ภาษา',
     filter_gender_label: 'เพศ',
+    filter_dur_label:   'ระยะเวลางาน',
     filter_nat_label:   'สัญชาติ',
     filter_wp_label:    'ใบอนุญาตทำงาน',
     filter_rating_label:'คะแนนรีวิว',
@@ -368,6 +371,9 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
   const [filterLanguages, setFilterLanguages] = useState([]);
   const [filterWp, setFilterWp] = useState('');
   const [filterGender, setFilterGender] = useState('');
+  // Which engagement length the family needs — matched against the helper's
+  // accepted_durations. Single choice: a family is hiring for one job.
+  const [filterDuration, setFilterDuration] = useState('');
   const [filterNationality, setFilterNationality] = useState('');
   const [filterMinRating, setFilterMinRating] = useState(''); // '' | 'rated' | '3' | '4' | '4.5'
   // Default 'active' so helpers who log in regularly rank above ones who
@@ -380,7 +386,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
   const [visibleCount, setVisibleCount] = useState(SSR_INITIAL_PAGE);
   useEffect(() => {
     setVisibleCount(SSR_INITIAL_PAGE);
-  }, [filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterMinRating, sortBy]);
+  }, [filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterDuration, filterMinRating, sortBy]);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // The server rendered only the first page (see SSR_INITIAL_PAGE) for a fast,
@@ -632,6 +638,12 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     // which is what the /profile banner is there to fix.
     if (filterGender && h.gender !== filterGender) return false;
 
+    // Job length — exclusive for the same reason as gender: a family that
+    // needs three weeks of cover does not want the helpers who never said
+    // mixed in. The control only appears once some helper has answered, so
+    // this can never silently empty the list.
+    if (filterDuration && !acceptsDuration(h.acceptedDurations, filterDuration)) return false;
+
     // Rating filter — unrated helpers are excluded as soon as any rating
     // filter is active ('rated' = has at least one review, numbers = min avg).
     if (filterMinRating) {
@@ -640,7 +652,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     }
 
     return true;
-  }), [helpers, filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterMinRating]);
+  }), [helpers, filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterDuration, filterMinRating]);
 
   // Sorted view — 'active' (default) ranks recent logins first and pushes
   // helpers who never come back to the bottom (missing lastActiveAt = the
@@ -676,6 +688,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     setFilterWp('');
     setFilterNationality('');
     setFilterGender('');
+    setFilterDuration('');
     setFilterMinRating('');
   };
 
@@ -695,10 +708,20 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     [helpers]
   );
 
+  // Same rule for the job-length filter: every helper who registered before
+  // the field existed has it empty, and a filter where every option returns
+  // zero results reads as broken rather than as empty. It appears by itself
+  // once the first helper has answered.
+  const hasDurationHelpers = useMemo(
+    () => helpers.some(h => !!h.acceptedDurations),
+    [helpers]
+  );
+
   const activeFilterCount =
     (filterCity ? 1 : 0) + (filterCat ? 1 : 0) + (filterArea ? 1 : 0) +
     (filterAgeRange ? 1 : 0) + (filterMinExp ? 1 : 0) + filterLanguages.length +
     (filterWp ? 1 : 0) + (filterNationality ? 1 : 0) + (filterGender ? 1 : 0) +
+    (filterDuration ? 1 : 0) +
     (filterMinRating ? 1 : 0);
 
   // Point the canonical URL at the matching /hire/ landing page when the
@@ -859,6 +882,8 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                 filterWp={filterWp} setFilterWp={setFilterWp}
                 filterNationality={filterNationality} setFilterNationality={setFilterNationality}
                 filterGender={filterGender} setFilterGender={setFilterGender}
+                filterDuration={filterDuration} setFilterDuration={setFilterDuration}
+                hasDurationHelpers={hasDurationHelpers}
                 filterMinRating={filterMinRating} setFilterMinRating={setFilterMinRating}
                 hasRatedHelpers={hasRatedHelpers}
                 activeFilterCount={activeFilterCount}
@@ -1029,6 +1054,8 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                     filterWp={filterWp} setFilterWp={setFilterWp}
                     filterNationality={filterNationality} setFilterNationality={setFilterNationality}
                     filterGender={filterGender} setFilterGender={setFilterGender}
+                    filterDuration={filterDuration} setFilterDuration={setFilterDuration}
+                    hasDurationHelpers={hasDurationHelpers}
                     filterMinRating={filterMinRating} setFilterMinRating={setFilterMinRating}
                     hasRatedHelpers={hasRatedHelpers}
                     activeFilterCount={activeFilterCount}
@@ -1164,6 +1191,8 @@ function FilterSidebar({
   filterWp, setFilterWp,
   filterNationality, setFilterNationality,
   filterGender, setFilterGender,
+  filterDuration, setFilterDuration,
+  hasDurationHelpers,
   filterMinRating, setFilterMinRating,
   hasRatedHelpers,
   activeFilterCount, onResetFilters,
@@ -1333,6 +1362,25 @@ function FilterSidebar({
           ))}
         </div>
       </FilterGroup>
+
+      {/* Job length — only once some helper has answered (see
+          hasDurationHelpers). Chips, not a dropdown: four short options, and
+          it is the control a family hiring for a holiday reaches for first. */}
+      {hasDurationHelpers && (
+      <FilterGroup label={t.filter_dur_label}>
+        <div style={chipRowStyle}>
+          {HELPER_DURATIONS.map(o => (
+            <ChipButton
+              key={o.value}
+              active={filterDuration === o.value}
+              onClick={() => setFilterDuration(filterDuration === o.value ? '' : o.value)}
+            >
+              {o[lang] || o.en}
+            </ChipButton>
+          ))}
+        </div>
+      </FilterGroup>
+      )}
 
       {/* Nationality */}
       <FilterField label={t.filter_nat_label}>

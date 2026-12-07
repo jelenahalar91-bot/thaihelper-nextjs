@@ -24,6 +24,7 @@ import {
   RATES,
   LANGUAGES,
 } from '../../lib/constants/categories';
+import { formatDurations } from '@/lib/constants/durations';
 import { formatCity, formatAdditionalCities } from '../../lib/constants/cities';
 import { relativeTime } from '../../lib/recent-helpers-display';
 import { SUPABASE_IMAGE_OPTIMIZER_DISABLED } from '../../lib/utils';
@@ -542,6 +543,16 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
             {helper.education && (
               <InfoRow icon="🎓" label={t?.profile_education || 'Education'}>
                 {readableText(helper.education, helper.educationEn, lang)}
+              </InfoRow>
+            )}
+            {/* Which engagement lengths she accepts. Sits above the rate
+                because a family hiring for three weeks needs to know she
+                takes the job at all before the price matters. Hidden for
+                the helpers who have not answered yet rather than shown as
+                "any", which would be a guess on their behalf. */}
+            {helper.acceptedDurations && (
+              <InfoRow icon="📅" label={t?.profile_durations || (lang === 'th' ? 'ระยะเวลางาน' : 'Job lengths')}>
+                {formatDurations(helper.acceptedDurations, lang)}
               </InfoRow>
             )}
             {rateLabel && (
