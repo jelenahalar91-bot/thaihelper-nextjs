@@ -22,6 +22,7 @@ import { NATIONALITY_VALUES, deriveWpStatusFromNationality } from '../../lib/con
 import { GENDER_VALUES } from '../../lib/constants/gender';
 import { VALID_CITY_SLUGS } from '../../lib/constants/cities';
 import { looksLikeFullAddress } from '../../lib/address-guard';
+import { emailDeliveryError } from '../../lib/email-domain';
 import { resolveAreaInput } from '../../lib/constants/areas';
 import { validateDob } from '../../lib/age';
 
@@ -84,6 +85,17 @@ export default async function handler(req, res) {
   }
   if (!wantsEmail && !phoneToken) {
     return res.status(400).json({ error: 'contact_required' });
+  }
+
+  // A bounced address is a one-way door: Resend suppresses it after the first
+  // bounce, so every later verification link is silently never sent and the
+  // account can never leave the unverified state. See lib/email-domain.js.
+  if (wantsEmail) {
+    const bad = await emailDeliveryError(email);
+    if (bad) {
+      console.warn(`[register] refused undeliverable address: ${email.trim().toLowerCase()} (${bad.error})`);
+      return res.status(400).json(bad);
+    }
   }
 
   // Nobody registers as "Support" or with our own name in theirs. See

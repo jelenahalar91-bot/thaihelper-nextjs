@@ -361,11 +361,29 @@ export default async function handler(req, res) {
       // gated at all, so a suspended helper could still open new chats.
       const { data: senderHelper } = await supabase
         .from('helper_profiles')
-        .select('status, availability_status, phone_verified_at, created_at')
+        .select('status, availability_status, phone_verified_at, created_at, email_verified')
         .eq('helper_ref', session.ref)
         .single();
       if (senderHelper?.status === 'suspended') {
         return res.status(403).json({ error: 'account_suspended' });
+      }
+
+      // The same gate /api/messages.js applies to the first message, moved up
+      // to the tap that opens the room.
+      //
+      // It used to sit only on the message. A helper whose email was never
+      // confirmed could therefore open a chat with a family, type, send — and
+      // only then be told no. One helper did that to five families in two
+      // days (TH-T33VX0, 4-5 Dec 2026) and read it as the app being broken,
+      // because from where she sat the chat had opened fine. The rooms stay
+      // behind: empty, invisible to both sides (the list filters on
+      // last_message), and reopened as `existed: true` ever after.
+      //
+      // Either channel, exactly as /api/messages.js reads it — a helper who
+      // signed up by phone has no address at all and must not be shut out.
+      // Read live from the DB, not the JWT: sessions outlive verification.
+      if (!senderHelper?.email_verified && !senderHelper?.phone_verified_at) {
+        return res.status(403).json({ error: 'email_not_verified' });
       }
       // Mirror of the employer rule: a helper who has taken her profile
       // offline is not reachable by families, so she does not get to open new

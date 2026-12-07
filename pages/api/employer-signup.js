@@ -15,6 +15,7 @@ import { verifyTurnstile } from '../../lib/turnstile';
 import { formatAttributionString } from '../../lib/utm';
 import { translateForeignText } from '../../lib/translate';
 import { looksLikeFullAddress } from '../../lib/address-guard';
+import { emailDeliveryError } from '../../lib/email-domain';
 import { buildJobDetailsPatch, missingJobTexts, MIN_TEXT_LENGTH } from '../../lib/employer-job-details';
 import { readPhoneProof } from '../../lib/phone-signup-token';
 import { signupNeedsPhone } from '../../lib/access';
@@ -105,6 +106,14 @@ export default async function handler(req, res) {
     return res.status(400).json({
       error: 'First name, last name, email and city are required.',
     });
+  }
+
+  // Same one-way door as on the helper side: one bounce and Resend stops
+  // sending to the address for good. See lib/email-domain.js.
+  const badEmail = await emailDeliveryError(email);
+  if (badEmail) {
+    console.warn(`[employer-signup] refused undeliverable address: ${email.trim().toLowerCase()} (${badEmail.error})`);
+    return res.status(400).json(badEmail);
   }
 
   // A family that names no role is not looking for anyone.

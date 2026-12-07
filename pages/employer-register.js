@@ -103,6 +103,7 @@ const T = {
     submit: 'Create Free Account',
     submitting: 'Creating account...',
     error_duplicate: 'An account with this email already exists. Try logging in instead.',
+    error_email_undeliverable: 'That email address cannot receive mail, so your confirmation link would never arrive. Please check the spelling.',
     error_invalid: 'Please fill in all required fields.',
     error_generic: 'Something went wrong. Please try again.',
     error_captcha: 'Please complete the "I\'m human" check, then try again.',
@@ -196,6 +197,7 @@ const T = {
     submit: 'สร้างบัญชีฟรี',
     submitting: 'กำลังสร้างบัญชี...',
     error_duplicate: 'มีบัญชีที่ใช้อีเมลนี้อยู่แล้ว ลองเข้าสู่ระบบแทน',
+    error_email_undeliverable: 'อีเมลนี้ไม่สามารถรับจดหมายได้ ลิงก์ยืนยันจะไม่ถูกส่งถึงคุณ กรุณาตรวจสอบการสะกดอีกครั้ง',
     error_invalid: 'กรุณากรอกข้อมูลที่จำเป็นทั้งหมด',
     error_generic: 'เกิดข้อผิดพลาด กรุณาลองใหม่',
     error_captcha: 'กรุณายืนยัน "ฉันไม่ใช่โปรแกรมอัตโนมัติ" แล้วลองใหม่',
@@ -432,6 +434,9 @@ export default function EmployerRegisterPage() {
       if (!result.success) {
         const errorMap = {
           duplicate_email: t.error_duplicate,
+          // See lib/email-domain.js: a bounce here is permanent.
+          email_undeliverable: t.error_email_undeliverable,
+          invalid_email: t.error_email_undeliverable,
           invalid_input: t.error_invalid,
           area_full_address: t.error_area_address,
           captcha: t.error_captcha,

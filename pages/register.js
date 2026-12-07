@@ -174,6 +174,8 @@ const T = {
     submit_error:    'Something went wrong. Please try again or contact hello@thaihelper.com',
     captcha_error:   'Please complete the "I\'m human" check, then try again.',
     duplicate_email: 'An account with this email already exists. Please log in instead.',
+    email_undeliverable: 'That email address cannot receive mail, so your confirmation link would never arrive. Please check the spelling.',
+    email_did_you_mean: 'Did you mean {d}?',
     name_not_allowed: 'Please register under your own name. Words like "Support" or "Admin", and the name ThaiHelper itself, are reserved so that nobody can pretend to write to families on our behalf.',
     area_full_address: 'Please enter a general area or neighbourhood (e.g. "Sukhumvit"), not your full home address. You can share your exact address privately once you\'re in touch with a family.',
     photo_size_err:  'Photo must be smaller than 5 MB.',
@@ -334,6 +336,8 @@ const T = {
     submit_error:    'เกิดข้อผิดพลาด กรุณาลองใหม่หรือติดต่อ hello@thaihelper.com',
     captcha_error:   'กรุณายืนยัน "ฉันไม่ใช่โปรแกรมอัตโนมัติ" แล้วลองใหม่',
     duplicate_email: 'อีเมลนี้มีบัญชีอยู่แล้ว กรุณาเข้าสู่ระบบแทน',
+    email_undeliverable: 'อีเมลนี้ไม่สามารถรับจดหมายได้ ลิงก์ยืนยันจะไม่ถูกส่งถึงคุณ กรุณาตรวจสอบการสะกดอีกครั้ง',
+    email_did_you_mean: 'คุณหมายถึง {d} ใช่ไหม',
     name_not_allowed: 'กรุณาสมัครด้วยชื่อจริงของคุณ คำว่า "Support" หรือ "Admin" รวมถึงชื่อ ThaiHelper นั้นสงวนไว้ เพื่อไม่ให้ใครแอบอ้างเป็นเราในการติดต่อครอบครัว',
     area_full_address: 'กรุณากรอกเขต/ย่านทั่วไป (เช่น "สุขุมวิท") แทนที่จะเป็นที่อยู่บ้านเต็มรูปแบบ คุณสามารถแจ้งที่อยู่ที่ชัดเจนแบบส่วนตัวได้เมื่อได้ติดต่อกับครอบครัวแล้ว',
     photo_size_err:  'รูปภาพต้องมีขนาดไม่เกิน 5 MB',
@@ -501,6 +505,8 @@ const T = {
     submit_error:    'တစ်ခုခု မှားယွင်းသွားသည်။ ထပ်မံ ကြိုးစားပါ သို့မဟုတ် hello@thaihelper.com သို့ ဆက်သွယ်ပါ',
     captcha_error:   '"ကျွန်ုပ်သည် လူသားဖြစ်သည်" စစ်ဆေးမှုကို ပြီးအောင်လုပ်ပြီး ထပ်ကြိုးစားပါ။',
     duplicate_email: 'ဤအီးမေးလ်ဖြင့် အကောင့် ရှိနှင့်ပြီးဖြစ်သည်။ အကောင့်ဝင်ပါ။',
+    email_undeliverable: 'ထိုအီးမေးလ်လိပ်စာသည် စာလက်ခံနိုင်ခြင်း မရှိပါ။ အတည်ပြုလင့်ခ် ရောက်လာမည် မဟုတ်ပါ။ စာလုံးပေါင်းကို ပြန်စစ်ပါ။',
+    email_did_you_mean: '{d} ကို ဆိုလိုတာလား။',
     name_not_allowed: 'ကိုယ်ပိုင်အမည်ဖြင့် မှတ်ပုံတင်ပါ။ "Support" သို့မဟုတ် "Admin" ကဲ့သို့ စကားလုံးများနှင့် ThaiHelper အမည်ကို သီးသန့်ထားသည် — မည်သူမျှ ကျွန်ုပ်တို့ကိုယ်စား မိသားစုများထံ စာရေးသယောင် မပြုလုပ်နိုင်စေရန် ဖြစ်သည်။',
     area_full_address: 'ရပ်ကွက် သို့မဟုတ် ဧရိယာကိုသာ ထည့်ပါ (ဥပမာ "Sukhumvit")၊ အိမ်လိပ်စာ အပြည့်အစုံ မဟုတ်ပါ။ မိသားစုနှင့် ဆက်သွယ်မိပြီးမှ တိကျသော လိပ်စာကို သီးသန့် ပေးနိုင်ပါသည်။',
     photo_size_err:  'ဓာတ်ပုံသည် 5 MB အောက် ဖြစ်ရပါမည်။',
@@ -661,6 +667,8 @@ const T = {
     submit_error:    'មានបញ្ហាកើតឡើង។ សូមព្យាយាមម្តងទៀត ឬទាក់ទង hello@thaihelper.com',
     captcha_error:   'សូមបំពេញការត្រួតពិនិត្យ "ខ្ញុំជាមនុស្ស" រួចព្យាយាមម្តងទៀត។',
     duplicate_email: 'មានគណនីជាមួយអ៊ីមែលនេះរួចហើយ។ សូមចូលគណនីវិញ។',
+    email_undeliverable: 'អាសយដ្ឋានអ៊ីមែលនេះមិនអាចទទួលសំបុត្របានទេ ដូច្នេះតំណបញ្ជាក់នឹងមិនទៅដល់អ្នកឡើយ។ សូមពិនិត្យអក្ខរាវិរុទ្ធឡើងវិញ។',
+    email_did_you_mean: 'តើអ្នកចង់សរសេរ {d} មែនទេ?',
     name_not_allowed: 'សូមចុះឈ្មោះក្រោមឈ្មោះពិតរបស់អ្នក។ ពាក្យដូចជា "Support" ឬ "Admin" និងឈ្មោះ ThaiHelper ត្រូវបានរក្សាទុក ដើម្បីកុំឱ្យនរណាម្នាក់ធ្វើពុតជាសរសេរទៅគ្រួសារជំនួសយើង។',
     area_full_address: 'សូមបញ្ចូលតំបន់ ឬសង្កាត់ (ឧ. "Sukhumvit") មិនមែនអាសយដ្ឋានផ្ទះពេញលេញទេ។ អ្នកអាចប្រាប់អាសយដ្ឋានពិតជាឯកជន ពេលទាក់ទងជាមួយគ្រួសាររួច។',
     photo_size_err:  'រូបថតត្រូវតូចជាង 5 MB។',
@@ -821,6 +829,8 @@ const T = {
     submit_error:    'ມີບາງຢ່າງຜິດພາດ. ກະລຸນາລອງໃໝ່ ຫຼື ຕິດຕໍ່ hello@thaihelper.com',
     captcha_error:   'ກະລຸນາເຮັດການກວດສອບ "ຂ້ອຍເປັນມະນຸດ" ແລ້ວລອງໃໝ່.',
     duplicate_email: 'ມີບັນຊີດ້ວຍອີເມວນີ້ແລ້ວ. ກະລຸນາເຂົ້າລະບົບແທນ.',
+    email_undeliverable: 'ອີເມວນີ້ບໍ່ສາມາດຮັບຈົດໝາຍໄດ້ ລິ້ງຢືນຢັນຈະບໍ່ໄປເຖິງທ່ານ. ກະລຸນາກວດການສະກົດຄືນ.',
+    email_did_you_mean: 'ທ່ານໝາຍເຖິງ {d} ບໍ?',
     name_not_allowed: 'ກະລຸນາລົງທະບຽນດ້ວຍຊື່ຈິງຂອງທ່ານ. ຄຳວ່າ "Support" ຫຼື "Admin" ແລະ ຊື່ ThaiHelper ຖືກສະຫງວນໄວ້ ເພື່ອບໍ່ໃຫ້ຜູ້ໃດປອມເປັນພວກເຮົາຂຽນຫາຄອບຄົວ.',
     area_full_address: 'ກະລຸນາໃສ່ເຂດ ຫຼື ຄຸ້ມ (ຕົວຢ່າງ "Sukhumvit") ບໍ່ແມ່ນທີ່ຢູ່ເຮືອນເຕັມ. ທ່ານສາມາດບອກທີ່ຢູ່ແທ້ເປັນສ່ວນຕົວ ເມື່ອຕິດຕໍ່ກັບຄອບຄົວແລ້ວ.',
     photo_size_err:  'ຮູບຕ້ອງນ້ອຍກວ່າ 5 MB.',
@@ -1136,8 +1146,20 @@ export default function Register() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       console.error('Submit error:', err);
-      const knownErrors = { duplicate_email: t.duplicate_email, area_full_address: t.area_full_address, name_not_allowed: t.name_not_allowed };
+      const knownErrors = {
+        duplicate_email: t.duplicate_email,
+        area_full_address: t.area_full_address,
+        name_not_allowed: t.name_not_allowed,
+        // Both doors the domain check (lib/email-domain.js) closes. Naming
+        // the likely slip is the whole point: "check the spelling" sends
+        // somebody back to an address that looks right to them.
+        email_undeliverable: t.email_undeliverable,
+        invalid_email: t.email_undeliverable,
+      };
       let msg = knownErrors[err.message];
+      if (msg && err.suggestion) {
+        msg = `${msg} ${t.email_did_you_mean.replace('{d}', err.suggestion)}`;
+      }
       // CAPTCHA errors come back as "CAPTCHA verification failed" / "Missing
       // CAPTCHA token" etc. — tell the user to redo it instead of a vague
       // "something went wrong".
