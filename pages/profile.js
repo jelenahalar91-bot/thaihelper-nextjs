@@ -2141,6 +2141,55 @@ export default function Profile() {
                 </div>
               )}
 
+              {/* Banner: ask which job lengths she accepts. Same reasoning as
+                  the gender banner above — the browse filter is exclusive, so
+                  an empty value is not "no preference", it is "absent from
+                  every filtered search". Every helper who registered before
+                  the column existed starts here.
+
+                  It was going to wait behind the gender banner — one ask at a
+                  time reads better than two. The numbers killed that: on
+                  7 December, 971 of the 1137 listed helpers still had no
+                  gender, nine weeks after that banner went up. Queueing
+                  behind it would have shown this one to 166 people and left
+                  the job-length filter hidden more or less for good. So both
+                  can be up at once, and whichever she answers first takes its
+                  own banner away. */}
+              {!p.acceptedDurations && !editing && (
+                <div style={{
+                  background: '#e6f5f3',
+                  border: '1px solid #99cdc8',
+                  borderRadius: '12px',
+                  padding: '16px 20px',
+                  marginBottom: '14px',
+                  display: 'flex',
+                  flexDirection: isMobile ? 'column' : 'row',
+                  alignItems: isMobile ? 'flex-start' : 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                }}>
+                  <div style={{ fontSize: '14px', color: '#00534d', lineHeight: 1.5 }}>
+                    <strong>
+                      {lang === 'th' ? 'ระบุว่าคุณรับงานระยะเวลาใดบ้าง' : 'Say which job lengths you take'}
+                    </strong>
+                    <br/>
+                    {lang === 'th'
+                      ? 'ครอบครัวสามารถกรองหาผู้ช่วยที่รับงานระยะสั้นได้แล้ว เช่น งานช่วงวันหยุดไม่กี่สัปดาห์ หรืองานจ้างครั้งเดียว หากคุณยังไม่ได้ระบุ โปรไฟล์ของคุณจะไม่ปรากฏในผลการค้นหาเหล่านั้น ใช้เวลาเพียงไม่กี่วินาที'
+                      : 'Families can now filter for helpers who take short jobs — a few weeks of holiday cover, or a one-off booking. Until you answer, you won’t appear in those searches. It takes a few seconds.'}
+                  </div>
+                  <button
+                    onClick={() => { startEditing(); }}
+                    style={{
+                      background: '#006a62', color: 'white', border: 'none',
+                      borderRadius: '8px', padding: '10px 18px', fontSize: '14px',
+                      fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {lang === 'th' ? 'เพิ่มเดี๋ยวนี้' : 'Add it now'}
+                  </button>
+                </div>
+              )}
+
               {/* Banner: ask helpers who registered with the legacy "multiple"
                   bucket to refine their category to one or more specific
                   services. Disappears once they save a non-multiple value. */}
