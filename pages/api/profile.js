@@ -5,7 +5,7 @@
 import { getSession, clearSessionCookie } from '../../lib/auth';
 import { inviteCodeFor } from '../../lib/invite-code';
 import { getServiceSupabase } from '../../lib/supabase';
-import { translateForeignText } from '../../lib/translate';
+import { translateForeignText, translateToEnglish } from '../../lib/translate';
 import { getDisplayAge, validateDob } from '../../lib/age';
 import { WP_STATUS_VALUES } from '../../lib/constants/work-permit';
 import { NATIONALITY_VALUES, deriveWpStatusFromNationality } from '../../lib/constants/nationalities';
@@ -299,10 +299,17 @@ export default async function handler(req, res) {
       // last_login_at so the public card stays fresh even between logins.
       updates.last_login_at = new Date().toISOString();
 
-      // If bio changed, re-translate. Pass null when the new bio has no Thai
-      // script so we don't leave a stale English translation lying around.
+      // If bio changed, re-translate, whatever language it is written in —
+      // German bios are Latin script and used to slip through untranslated.
+      // Clear bio_en when the new bio is already English, so a stale
+      // translation of the old one can't linger. On a Translate outage we
+      // leave bio_en untouched rather than wiping a good translation: the
+      // backfill script repairs the gap once the API answers again.
       if ('bio' in updates) {
-        updates.bio_en = await translateForeignText(updates.bio);
+        const result = await translateToEnglish(updates.bio);
+        if (result.status === 'translated') updates.bio_en = result.text;
+        else if (result.status === 'not_needed') updates.bio_en = null;
+        else console.error(`[profile] bio translation unavailable for ${session.ref} — bio_en left as is`);
       }
 
       // Same for area — translate to English when the helper updates it

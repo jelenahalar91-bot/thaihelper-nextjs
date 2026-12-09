@@ -11,7 +11,7 @@ import { sendHelperConfirmation, sendAdminNotification } from '../../lib/send-co
 import { readPhoneProof } from '../../lib/phone-signup-token';
 import { numberTakenBy } from '../../lib/phone-identity';
 import { verifyTurnstile } from '../../lib/turnstile';
-import { romanizeThaiName, translateForeignText } from '../../lib/translate';
+import { romanizeThaiName, translateForeignText, translateToEnglish } from '../../lib/translate';
 import { formatAttributionString } from '../../lib/utm';
 import {
   generateLinkToken as generateLineLinkToken,
@@ -213,13 +213,21 @@ export default async function handler(req, res) {
   // for the bio: store an English translation in `bio_en` so we can render
   // the right version based on the viewer's language. Falls back to raw
   // input if the Translate API is unavailable.
-  const [cleanFirstName, cleanLastName, bioEn, areaEn, educationEn] = await Promise.all([
+  const [cleanFirstName, cleanLastName, bioResult, areaEn, educationEn] = await Promise.all([
     romanizeThaiName(first_name),
     romanizeThaiName(last_name),
-    translateForeignText(sanitizedBio),
+    translateToEnglish(sanitizedBio),
     translateForeignText(areaStored.area),
     translateForeignText(education),
   ]);
+
+  // `failed` and `not_needed` both store null here — there is no older
+  // translation to protect on an insert. scripts/backfill-bio-en.js picks
+  // the failures up afterwards.
+  const bioEn = bioResult.status === 'translated' ? bioResult.text : null;
+  if (bioResult.status === 'failed' && sanitizedBio) {
+    console.error(`[register] bio translation unavailable for ${ref} — backfill needed`);
+  }
 
   try {
     // Insert into helper_profiles

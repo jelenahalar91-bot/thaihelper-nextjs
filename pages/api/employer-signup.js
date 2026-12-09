@@ -13,7 +13,7 @@ import {
 } from '../../lib/send-confirmation-email';
 import { verifyTurnstile } from '../../lib/turnstile';
 import { formatAttributionString } from '../../lib/utm';
-import { translateForeignText } from '../../lib/translate';
+import { translateToEnglish } from '../../lib/translate';
 import { looksLikeFullAddress } from '../../lib/address-guard';
 import { emailDeliveryError } from '../../lib/email-domain';
 import { buildJobDetailsPatch, missingJobTexts, MIN_TEXT_LENGTH } from '../../lib/employer-job-details';
@@ -202,7 +202,9 @@ export default async function handler(req, res) {
   // when the text is already English or the Translate API is unavailable —
   // the UI then falls back to the original. Skipped when per-category
   // texts were sent — they carry their own translations.
-  const jobDescriptionEn = hasJobDetails ? null : await translateForeignText(sanitizedJobDesc);
+  const jobDescriptionEn = hasJobDetails
+    ? null
+    : await translateToEnglish(sanitizedJobDesc).then((r) => (r.status === 'translated' ? r.text : null));
 
   const supabase = getServiceSupabase();
 
