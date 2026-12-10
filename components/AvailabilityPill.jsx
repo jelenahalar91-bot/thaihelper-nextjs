@@ -17,10 +17,14 @@
 // "Looking for work" instead of "Available": families read "Available" as
 // "online right now / instantly bookable" — the status means job-seeking.
 const LABELS = {
-  available:      { en: 'Looking for work', th: 'กำลังหางาน' },
-  open_to_offers: { en: 'Open to offers',   th: 'เปิดรับข้อเสนอ' },
-  working:        { en: 'Working',          th: 'มีงานแล้ว' },
-  hidden:         { en: 'Hidden',           th: 'ซ่อนโปรไฟล์' },
+  available:      { en: 'Looking for work', th: 'กำลังหางาน',
+  my: "အလုပ်ရှာနေတာ", },
+  open_to_offers: { en: 'Open to offers',   th: 'เปิดรับข้อเสนอ',
+  my: "ကမ်းလှမ်းချက်များအတွက် ဖွင့်လှစ်ထားသည်", },
+  working:        { en: 'Working',          th: 'มีงานแล้ว',
+  my: "အလုပ်လုပ်နေသည်", },
+  hidden:         { en: 'Hidden',           th: 'ซ่อนโปรไฟล์',
+  my: "ဝှက်ထားသည်", },
 };
 
 // Soft pill styles using brand colour tokens with low-alpha backgrounds.

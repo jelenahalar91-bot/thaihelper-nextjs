@@ -89,3 +89,7 @@ scripts/.deleted-accounts.jsonl
 # dates of birth. Every other log of this shape is ignored; this one was
 # missed when the script landed in October and has sat untracked since.
 scripts/.closed-duplicates.jsonl
+
+# Übersetzungs-Zwischenspeicher von scripts/add-locale-*.mjs — abgeleitet,
+# wird bei Bedarf neu aufgebaut.
+.locale-cache/

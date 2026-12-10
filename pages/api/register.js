@@ -307,8 +307,16 @@ export default async function handler(req, res) {
     // step is skipped). We derive a sensible default from the languages the
     // helper picked at signup: if they didn't select English, assume they
     // need messages translated into Thai.
+    // English first: if she reads English there is nothing to translate and
+    // no machine-translation loss to take. Otherwise Burmese, which she only
+    // ever appears in this list by having ticked it, and which is the native
+    // language of most of our Myanmar helpers — Thai is the fallback for
+    // everyone else. Changeable afterwards in the dashboard (/api/settings).
+    const spokenLanguages = String(languages || '').toLowerCase();
     const helperPreferredLanguage =
-      String(languages || '').toLowerCase().includes('english') ? 'en' : 'th';
+      spokenLanguages.includes('english') ? 'en'
+        : spokenLanguages.includes('burmese') ? 'my'
+          : 'th';
     await supabase
       .from('user_preferences')
       .upsert(

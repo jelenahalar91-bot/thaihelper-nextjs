@@ -36,10 +36,14 @@ function formatLookingFor(csv, lang) {
 // card so helpers can judge how urgent a family's search is, independent
 // of when the account itself was created.
 const START_TIMING_LABELS = {
-  immediate:       { en: 'Looking to start immediately',  th: 'ต้องการเริ่มงานทันที' },
-  within_2_weeks:  { en: 'Looking to start within 2 weeks', th: 'ต้องการเริ่มภายใน 2 สัปดาห์' },
-  within_1_month:  { en: 'Looking to start within 1 month', th: 'ต้องการเริ่มภายใน 1 เดือน' },
-  flexible:        { en: 'Flexible start date',            th: 'วันเริ่มงานยืดหยุ่น' },
+  immediate:       { en: 'Looking to start immediately',  th: 'ต้องการเริ่มงานทันที',
+  my: "ချက်ချင်းစတင်ရန်ရှာဖွေနေသည်", },
+  within_2_weeks:  { en: 'Looking to start within 2 weeks', th: 'ต้องการเริ่มภายใน 2 สัปดาห์',
+  my: "၂ ပတ်အတွင်း စတင်လုပ်ဆောင်ရန် စဉ်းစားနေပါသည်", },
+  within_1_month:  { en: 'Looking to start within 1 month', th: 'ต้องการเริ่มภายใน 1 เดือน',
+  my: "၁ လအတွင်း စတင်လုပ်ဆောင်ရန် စဉ်းစားနေပါသည်", },
+  flexible:        { en: 'Flexible start date',            th: 'วันเริ่มงานยืดหยุ่น',
+  my: "ပြောင်းလွယ်ပြင်လွယ် စတင်သည့်ရက်စွဲ", },
 };
 
 // ─── TRANSLATIONS ──────────────────────────────────────────────────────────────
@@ -146,6 +150,59 @@ const T = {
     footer_company: 'บริษัท', footer_contact: 'ติดต่อ', footer_line: 'LINE', footer_about: 'เกี่ยวกับเรา', footer_press: 'สำหรับสื่อมวลชน', footer_faq: 'คำถามที่พบบ่อย',
     footer_legal: 'กฎหมาย', footer_privacy: 'นโยบายความเป็นส่วนตัว', footer_terms: 'ข้อกำหนดการใช้งาน',
     footer_disclaimer: 'ThaiHelper.app ใช้งานฟรี เราไม่ใช่บริษัทจัดหางานและไม่ได้ให้บริการจัดหางาน การปฏิบัติตามกฎหมายแรงงานและกฎหมายตรวจคนเข้าเมืองของไทยเป็นความรับผิดชอบของผู้ใช้แต่เพียงผู้เดียว',
+  },
+  my: {
+    nav_helpers:    "အကူအညီပေးသူများအတွက်",
+    nav_helpers_q:  "အလုပ်ရှာနေလား။",
+    nav_home:       "အိမ်",
+    nav_blog:       "ဘလော့ဂ်",
+    nav_login:      "လော့ဂ်အင်",
+    nav_cta:        "အခမဲ့မှတ်ပုံတင်ပါ",
+    hero_badge:     "🇹🇭 ထိုင်းနိုင်ငံမှာ မိသားစုတွေ အလုပ်ခန့်ထားမှုကို ရှာဖွေပါ",
+    hero_h1:        "အလုပ်အကိုင်စာရင်းများကို ကြည့်ရှုပါ",
+    hero_sub:       "ကလေးထိန်း၊ အိမ်အကူ၊ စားဖိုမှူး၊ ယာဉ်မောင်း နှင့် အခြားသူ — အိမ်အကူ အကူအညီကို ရှာဖွေနေသူများကို ကြည့်ပါ။",
+    filter_title:   "စစ်ထုတ်ကိရိယာများ",
+    filter_show:    "စစ်ထုတ်ကိရိယာများ",
+    filter_show_results: "ရလဒ် {n} ခု ပြပါ",
+    filter_city_label: "မြို့",
+    filter_city:    "မြို့အားလုံး",
+    filter_looking_label: "ကိုလိုက်ရှာသည်",
+    filter_looking_all: "အမျိုးအစားအားလုံး",
+    filter_area_label: "ဧရိယာ",
+    filter_area_ph: "ဧရိယာအလိုက် ရှာဖွေရန်...",
+    filter_reset:   "စစ်ထုတ်မှုများကို ပြန်လည်သတ်မှတ်ပါ",
+    sort_label:     "အလိုက်စဥ်သည်",
+    sort_active:    "မကြာသေးမီက လှုပ်ရှားခဲ့သည်",
+    sort_newest:    "အသစ်ဆုံး",
+    results:        "အလုပ်အကိုင်များတွေ့ရှိ",
+    no_results:     "အလုပ်အကိုင်များ မတွေ့ပါ",
+    no_results_sub: "မကြာမီ ပြန်လည်စစ်ဆေးပါ — အလုပ်အကိုင်အသစ်များကို နေ့စဉ် တင်နေပါသည်။",
+    card_looking:   "ကိုလိုက်ရှာသည်",
+    card_phone_verified: "ဖုန်းကို အတည်ပြုပြီးပါပြီ",
+    // "connected", not "verified": adding a bot as a friend proves somebody
+    // has a LINE account, which is free and unlimited. Calling both badges
+    // "verified" would read as two equivalent checks — see HelperCard.
+    card_line_connected: "LINE ချိတ်ဆက်ပြီးပါပြီ",
+    card_arrangement: "စီစဉ်မှု",
+    card_age_pref:  "နှစ်သက်ရာအသက်အရွယ်",
+    card_cta:       "လျှောက်ထားရန်အတွက် အကူအညီပေးသူအဖြစ် မှတ်ပုံတင်ပါ",
+    card_signin:    "လျှောက်ထားရန် အကောင့်ဝင်ပါ",
+    card_message_family: "ဒီမိသားစုကို မက်ဆေ့ချ်ပို့ပါ",
+    card_applying:  "စတင်နေသည်…",
+    card_apply_error: "စကားဝိုင်းကို စတင်၍မရပါ။ ထပ်မံကြိုးစားပါ။",
+    card_apply_hidden: "သင့်ပရိုဖိုင်ကို ဝှက်ထားသောကြောင့် အလုပ်အသစ်များကို လျှောက်ထား၍မရပါ။ ၎င်းကို သင့်ဒက်ရှ်ဘုတ်တွင် ပြန်လည်မြင်သာအောင် ပြုလုပ်ပါ။",
+    card_tasks:     "လုပ်ဆောင်စရာများ",
+    live_in:        "နေထိုင်သူ",
+    live_out:       "တိုက်ရိုက်ထုတ်လွှင့်မှု",
+    either:         "တစ်ခုခု",
+    cta_title:      "သင်ဟာ အလုပ်ရှာနေတဲ့ အိမ်အကူတစ်ယောက်လား။",
+    cta_sub:        "သင့်ရဲ့ အခမဲ့ပရိုဖိုင်ကို ဖန်တီးပြီး မိသားစုတွေက သင့်ကို ရှာဖွေနိုင်အောင် လုပ်ပေးပါ။",
+    cta_btn:        "ယခုပဲ မှတ်ပုံတင်ပါ - အခမဲ့",
+    footer_desc: "ThaiHelper သည် ထိုင်းနိုင်ငံရှိ မိသားစုများနှင့် နိုင်ငံခြားသားများကို ယုံကြည်စိတ်ချရသော အိမ်ထောင်စုဝန်ထမ်းများနှင့် ချိတ်ဆက်ပေးသည်။",
+    footer_product: "ထုတ်ကုန်", footer_find: "အကျိုးကျေးဇူးများ", footer_hire: "အမျိုးအစားများ", footer_pricing: "ဈေးနှုန်း", footer_employers: "မိသားစုများအတွက်",
+    footer_company: "ကုမ္ပဏီ", footer_contact: "ဆက်သွယ်ရန်", footer_line: "လိုင်း", footer_about: "အကြောင်း", footer_press: "သတင်းစာ", footer_faq: "အမြဲမေးလေ့ရှိသောမေးခွန်းများ",
+    footer_legal: "ဥပဒေရေးရာ", footer_privacy: "ကိုယ်ရေးအချက်အလက်မူဝါဒ", footer_terms: "ဝန်ဆောင်မှုစည်းကမ်းချက်များ",
+    footer_disclaimer: "ThaiHelper.app ကို အခမဲ့အသုံးပြုနိုင်ပါသည်။ ကျွန်ုပ်တို့သည် အလုပ်ခန့်ထားရေးအေဂျင်စီမဟုတ်သလို အလုပ်နေရာချထားရေးဝန်ဆောင်မှုများကိုလည်း မပေးဆောင်ပါ။ ထိုင်းအလုပ်သမားနှင့် လူဝင်မှုကြီးကြပ်ရေးဥပဒေများကို လိုက်နာခြင်းသည် အသုံးပြုသူများ၏ တစ်ဦးတည်းသောတာဝန်ဖြစ်သည်။",
   },
 };
 
@@ -608,7 +665,7 @@ function PublicEmployerCard({ employer, t, arrangementLabel, lang, viewerIsHelpe
   // already English); Thai viewers always see the original.
   const jobEntries = jobDetailEntries(e.jobDetails, lang);
   // See readableText() — a Russian job post is unreadable to a Thai helper too.
-  const jobDesc = readableText(e.jobDescription, e.jobDescriptionEn, lang);
+  const jobDesc = readableText(e.jobDescription, e.jobDescriptionEn, lang, e.jobDescriptionMy);
 
   return (
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow flex flex-col sm:flex-row">
@@ -691,7 +748,7 @@ function PublicEmployerCard({ employer, t, arrangementLabel, lang, viewerIsHelpe
             </div>
           )}
           {e.createdAt && (() => {
-            const postedLabel = lang === 'th' ? 'ลงประกาศเมื่อ' : 'Posted';
+            const postedLabel = lang === 'th' ? 'ลงประกาศเมื่อ' : lang === 'my' ? "တင်ထားသည်" : 'Posted';
             // Only show "Updated" when it's genuinely later than "Posted"
             // (more than an hour apart) — every fresh signup has
             // updated_at ≈ created_at from the same INSERT, and showing
@@ -700,7 +757,7 @@ function PublicEmployerCard({ employer, t, arrangementLabel, lang, viewerIsHelpe
             const updatedMs = e.updatedAt ? new Date(e.updatedAt).getTime() : 0;
             const createdMs = new Date(e.createdAt).getTime();
             const showUpdated = updatedMs && (updatedMs - createdMs) > 60 * 60 * 1000;
-            const updatedLabel = lang === 'th' ? 'อัปเดตเมื่อ' : 'Updated';
+            const updatedLabel = lang === 'th' ? 'อัปเดตเมื่อ' : lang === 'my' ? "အပ်ဒိတ်လုပ်ထားသည်" : 'Updated';
             return (
               <div className="text-xs text-gray-400 mt-1">
                 🕐 {postedLabel} {relativeTime(e.createdAt, lang)}
@@ -934,7 +991,7 @@ export async function getServerSideProps({ res }) {
         'employer_ref, first_name, last_name, city, area, area_slugs, ' +
         'looking_for, needed_skills, schedule_days, schedule_time, duration, ' +
         'child_age_groups, arrangement_preference, start_timing, preferred_age_range, ' +
-        'job_description, job_description_en, job_details, photo_url, search_status, status, created_at, updated_at, ' +
+        'job_description, job_description_en, job_description_my, job_details, photo_url, search_status, status, created_at, updated_at, ' +
         // Same trust signals helpers already publish on their cards
         // (pages/api/helpers.js). A helper deciding whether to answer a
         // stranger needs these more than a family does: every scam this
@@ -967,6 +1024,7 @@ export async function getServerSideProps({ res }) {
         childAgeGroups: row.child_age_groups || '',
         jobDescription: row.job_description || '',
         jobDescriptionEn: row.job_description_en || '',
+        jobDescriptionMy: row.job_description_my || '',
         jobDetails: row.job_details || null,
         photo: row.photo_url || '',
         arrangementPreference: row.arrangement_preference || null,

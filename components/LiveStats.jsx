@@ -13,6 +13,12 @@ const LABELS = {
     families: 'ครอบครัวที่ยืนยันแล้ว',
     live: 'สด',
   },
+  my: {
+    matches: "ပွဲများစတင်ပါပြီ",
+    helpers: "အတည်ပြုထားသော အကူအညီပေးသူများ",
+    families: "အတည်ပြုထားသော မိသားစုများ",
+    live: "တိုက်ရိုက်ထုတ်လွှင့်မှု",
+  },
 };
 
 function formatNumber(n, lang) {

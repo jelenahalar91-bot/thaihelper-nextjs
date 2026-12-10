@@ -14,19 +14,27 @@
 // The three answers families see as "Who you pay" (lib/directory-pricing.js),
 // worded here from the company's side of the table.
 const PAYMENT_FLOWS = [
-  { value: 'helper_direct', en: 'The family pays the helper; our fee is separate', th: 'ครอบครัวจ่ายเงินเดือนให้ผู้ช่วยเอง ค่าบริการของเราแยกต่างหาก' },
-  { value: 'via_agency',    en: 'The family pays us, and we pay the helper',       th: 'ครอบครัวจ่ายให้เรา แล้วเราจ่ายให้ผู้ช่วย' },
-  { value: 'both',          en: 'Depends on the package',                          th: 'ขึ้นอยู่กับแพ็กเกจ' },
+  { value: 'helper_direct', en: 'The family pays the helper; our fee is separate', th: 'ครอบครัวจ่ายเงินเดือนให้ผู้ช่วยเอง ค่าบริการของเราแยกต่างหาก',
+  my: "မိသားစုက အိမ်အကူကို ပေးချေပြီး ကျွန်တော်တို့ရဲ့ အခကြေးငွေက သီးခြားပါ", },
+  { value: 'via_agency',    en: 'The family pays us, and we pay the helper',       th: 'ครอบครัวจ่ายให้เรา แล้วเราจ่ายให้ผู้ช่วย',
+  my: "မိသားစုက ကျွန်တော်တို့ကို ငွေပေးချေပြီး ကျွန်တော်တို့က အိမ်အကူကို ငွေပေးချေပါတယ်", },
+  { value: 'both',          en: 'Depends on the package',                          th: 'ขึ้นอยู่กับแพ็กเกจ',
+  my: "အထုပ်ပေါ်မူတည်ပါတယ်", },
 ];
 
 const MAX_PACKAGES = 10;
 
 const PERIODS = [
-  { value: 'one_time',  en: 'one-time',  th: 'ครั้งเดียว' },
-  { value: 'monthly',   en: 'per month', th: 'ต่อเดือน' },
-  { value: 'hourly',    en: 'per hour',  th: 'ต่อชั่วโมง' },
-  { value: 'daily',     en: 'per day',   th: 'ต่อวัน' },
-  { value: 'per_visit', en: 'per visit', th: 'ต่อครั้ง' },
+  { value: 'one_time',  en: 'one-time',  th: 'ครั้งเดียว',
+  my: 'one-time', },
+  { value: 'monthly',   en: 'per month', th: 'ต่อเดือน',
+  my: "တစ်လလျှင်", },
+  { value: 'hourly',    en: 'per hour',  th: 'ต่อชั่วโมง',
+  my: "တစ်နာရီလျှင်", },
+  { value: 'daily',     en: 'per day',   th: 'ต่อวัน',
+  my: "တစ်နေ့လျှင်", },
+  { value: 'per_visit', en: 'per visit', th: 'ต่อครั้ง',
+  my: "လာရောက်လည်ပတ်မှုတစ်ခုလျှင်", },
 ];
 
 const T = {
@@ -81,6 +89,32 @@ const T = {
     pays_none: '— ไม่ระบุ —',
     link: 'ลิงก์หน้าราคาของคุณ',
     link_hint: 'ไม่บังคับ ครอบครัวเปิดดูได้จากรายชื่อของคุณ',
+  },
+  my: {
+    title: "ဈေးနှုန်းများ",
+    intro: "ရွေးချယ်နိုင်သည်။ ဤနေရာတွင် သင်ထည့်သွင်းသောအရာကို သင်၏ အများသုံး စာမျက်နှာတွင် ဈေးနှုန်းဇယားအဖြစ် ပြသထားသည်။",
+    pkg: "ဈေးနှုန်း",
+    name: "ဘာအတွက်လဲ။",
+    name_ph: "ဥပမာ - အချိန်ပြည့် အိမ်အကူ",
+    how: "ဈေးနှုန်း",
+    mode_amount: "ဘတ်ငွေပမာဏ",
+    mode_text: "စကားလုံးတွေနဲ့",
+    mode_request: "တောင်းဆိုမှုအရ",
+    from: "ဈေးနှုန်း (ကျပ်)",
+    to: "အထိ (฿၊ ရွေးချယ်နိုင်သည်)",
+    text_ph: "ဥပမာ ၁ လစာ",
+    period: "အားသွင်းပြီးပါပြီ",
+    includes: "ဘာတွေပါဝင်လဲ",
+    includes_ph: "ဥပမာ ၃ နာရီ၊ ထောက်ပံ့ရေးပစ္စည်းများ ပါဝင်သည်",
+    guarantee: "အစားထိုးအာမခံ (ရက်များ၊ ရွေးချယ်နိုင်သည်)",
+    remove: "ဖယ်ရှားပါ",
+    add: "+ ဈေးနှုန်းထည့်ပါ",
+    add_first: "+ သင့်ရဲ့ ပထမဆုံးဈေးနှုန်းကို ထည့်ပါ",
+    limit: "အဲဒါက စာရင်းတစ်ခုက အများဆုံးပြသနိုင်တဲ့ အရာပါ။",
+    pays: "မိသားစုက ဘယ်သူ့ကို ငွေပေးချေသလဲ။",
+    pays_none: "- မသတ်မှတ်ထားပါ -",
+    link: "သင့်ဈေးနှုန်းစာမျက်နှာသို့ လင့်ခ်ချိတ်ပါ",
+    link_hint: "ရွေးချယ်နိုင်သည်။ မိသားစုများသည် ၎င်းကို သင့်စာရင်းမှ ဖွင့်နိုင်သည်။",
   },
 };
 

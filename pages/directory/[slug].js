@@ -177,6 +177,77 @@ const T = {
     footer_about: 'เกี่ยวกับเรา', footer_faq: 'คำถามที่พบบ่อย', footer_privacy: 'ความเป็นส่วนตัว', footer_terms: 'ข้อกำหนด',
     footer_desc: 'ThaiHelper เชื่อมโยงครอบครัวและชาวต่างชาติในประเทศไทยกับพนักงานในบ้านที่ไว้ใจได้',
   },
+  my: {
+    nav_employers: "မိသားစုများအတွက်",
+    nav_helpers: "အကူအညီပေးသူများအတွက်",
+    nav_blog: "ဘလော့ဂ်",
+    nav_login: "လော့ဂ်အင်",
+    nav_cta: "မှတ်ပုံတင်ပါ - အခမဲ့",
+    nav_resources: "အရင်းအမြစ်များ",
+    nav_browse_helpers: "အကူအညီပေးသူများကို ကြည့်ရှုပါ",
+    nav_wizard: "အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်",
+    nav_directory_back: "ကျွမ်းကျင်သူလမ်းညွှန်",
+    nav_employers_link: "မိသားစုများအတွက်",
+    nav_about: "အကြောင်း",
+    nav_faq: "အမြဲမေးလေ့ရှိသောမေးခွန်းများ",
+
+    crumb_dir: "ကျွမ်းကျင်သူလမ်းညွှန်",
+    back_link: "← လမ်းညွှန်သို့ ပြန်သွားရန်",
+
+    section_about: "အကြောင်း",
+    section_contact: "ဆက်သွယ်ရန်",
+    section_specialties: "အထူးပြုဘာသာရပ်များ",
+    section_languages: "ဘာသာစကားများ",
+    section_nationalities: "တိုင်းရင်းသားများကို နေရာချထားသည်",
+    section_hours: "ဖွင့်ချိန်များ",
+    section_license: "လိုင်စင်",
+    section_pricing: "အေဂျင်စီမှ ထုတ်ပြန်သည့်အတိုင်း အခကြေးငွေများ",
+    // A cleaning or housekeeping company sells visits, not placements: its
+    // rate page has no helper salary in it, but it does have tax and travel.
+    section_pricing_company: "ကုမ္ပဏီမှထုတ်ပြန်ထားသောနှုန်းထားများ",
+    pricing_col_package: "ပက်ကေ့ချ်",
+    pricing_col_price: "ဈေးနှုန်း",
+    pricing_col_includes: "သင်ရရှိသောအရာ",
+    pricing_guarantee: "{n} ရက် အစားထိုးခြင်း",
+    pricing_min: "အနည်းဆုံး။ {n} လ",
+    pricing_pays_label: "မင်း ဘယ်သူ့ကို ငွေပေးချေလဲ",
+    pricing_source: "အေဂျင်စီ၏ကိုယ်ပိုင်ဈေးနှုန်းစာမျက်နှာမှ {date} တွင်ယူထားသည်။ အခကြေးငွေများပြောင်းလဲနိုင်သည် — လက်မှတ်မထိုးမီ အတည်ပြုပြီး အိမ်အကူ၏လစာပါဝင်ခြင်းရှိမရှိ မေးမြန်းပါ။",
+    pricing_source_nodate: "အေဂျင်စီ၏ကိုယ်ပိုင်စျေးနှုန်းစာမျက်နှာမှယူထားသည်။ အခကြေးငွေများပြောင်းလဲနိုင်သည် — လက်မှတ်မထိုးမီ အတည်ပြုပြီး အိမ်အကူ၏လစာပါဝင်ခြင်းရှိမရှိ မေးမြန်းပါ။",
+    pricing_source_company: "{date} တွင် ကုမ္ပဏီ၏ကိုယ်ပိုင်ဈေးနှုန်းစာမျက်နှာမှ ကောက်နုတ်ထားသည်။ နှုန်းထားများ ပြောင်းလဲနိုင်သည် — ဘွတ်ကင်မလုပ်မီ အတည်ပြုပြီး အခွန်နှင့် ခရီးသွားခ ပါဝင်ခြင်း ရှိ၊ မရှိ မေးမြန်းပါ။",
+    pricing_source_company_nodate: "ကုမ္ပဏီ၏ကိုယ်ပိုင်ဈေးနှုန်းစာမျက်နှာမှ ယူထားပါသည်။ နှုန်းထားများ ပြောင်းလဲနိုင်သည် — ဘွတ်ကင်မလုပ်မီ အတည်ပြုပြီး အခွန်နှင့် ခရီးသွားခ ပါဝင်ခြင်း ရှိ၊ မရှိ မေးမြန်းပါ။",
+    pricing_source_owner: "အေဂျင်စီကိုယ်တိုင်ထည့်သွင်းထားပြီး၊ နောက်ဆုံးအပ်ဒိတ်လုပ်ထားသောရက်စွဲ {date}။ အခကြေးငွေများ ပြောင်းလဲခြင်း — လက်မှတ်မထိုးမီ အတည်ပြုပြီး အိမ်အကူ၏လစာ ပါဝင်ခြင်းရှိမရှိ မေးမြန်းပါ။",
+    pricing_source_owner_company: "ကုမ္ပဏီကိုယ်တိုင်ထည့်သွင်းထားပြီး၊ နောက်ဆုံးအပ်ဒိတ်လုပ်ထားသောရက်စွဲ {date}။ နှုန်းထားများပြောင်းလဲနိုင်သည် — ဘွတ်ကင်မလုပ်မီ အတည်ပြုပြီး အခွန်နှင့် ခရီးသွားလာခြင်းပါဝင်ခြင်းရှိမရှိ မေးမြန်းပါ။",
+    pricing_source_link: "သူတို့ရဲ့ ဈေးနှုန်းစာမျက်နှာကို ကြည့်ပါ →",
+    section_address: "လိပ်စာ",
+    section_serves: "ဝန်ဆောင်မှုပေးသော မြို့များ",
+    section_areas: "လွှမ်းခြုံထားသော ဧရိယာများ",
+    section_others: "{city} ရှိ အခြားကျွမ်းကျင်သူများ",
+    cta_whatsapp: 'WhatsApp',
+    cta_line: "လိုင်း",
+
+    section_help: "ကျွန်ုပ်တို့ သင့်အား မည်သို့ကူညီနိုင်မည်နည်း။",
+    col_speak: "ကျွန်တော်တို့ စကားပြောပါတယ်",
+    col_hire: "ငှားရမ်းဖို့ ကျွန်တော်တို့ ကူညီပေးပါတယ်",
+    col_expert: "ကျွန်တော်တို့ ကျွမ်းကျင်ပါတယ်",
+    section_contact_detail: "ဆက်သွယ်ရန် အသေးစိတ်အချက်အလက်များ",
+    label_phone: "ဖုန်း",
+    label_email: "အီးမေးလ်",
+
+    badge_featured: "အထူးဖော်ပြထားသည်",
+    badge_premium: "ပရီမီယံ",
+    badge_unverified: "အတည်မပြုရသေးပါ",
+    badge_verified: "အတည်ပြုပြီး",
+
+    cta_website: "ဝက်ဘ်ဆိုက်သို့ ဝင်ရောက်ကြည့်ရှုပါ",
+    cta_phone: "ဖုန်းခေါ်ဆိုပါ",
+    cta_email: "အီးမေးလ်",
+    cta_directions: "Google Maps တွင် ဖွင့်ပါ →",
+
+    listing_disclaimer: "သတင်းအချက်အလက် ရည်ရွယ်ချက်အတွက်သာ စာရင်းပေးထားပါသည်။ ThaiHelper သည် ဤဝန်ဆောင်မှုပေးသူကို ထောက်ခံခြင်း မပြုပါ။ ဝင်ရောက်မလုပ်ဆောင်မီ ၎င်းတို့၏ အထောက်အထားများကို အတည်ပြုပါ။",
+
+    footer_about: "အကြောင်း", footer_faq: "အမြဲမေးလေ့ရှိသောမေးခွန်းများ", footer_privacy: "ကိုယ်ရေးကိုယ်တာ", footer_terms: "စည်းကမ်းချက်များ",
+    footer_desc: "ThaiHelper သည် ထိုင်းနိုင်ငံရှိ မိသားစုများနှင့် နိုင်ငံခြားသားများကို ယုံကြည်စိတ်ချရသော အိမ်ထောင်စုဝန်ထမ်းများနှင့် ချိတ်ဆက်ပေးသည်။",
+  },
 };
 
 // Map type → schema.org @type. Lawyers get LegalService; everyone else
@@ -753,7 +824,8 @@ export default function DirectoryDetail({ listing, siblings = [] }) {
                       <div className="sm:col-span-2">
                         <dt className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">{t.section_serves}</dt>
                         <dd className="text-slate-700">
-                          {formatCsvList(listing.citiesServed, CITY_OPTIONS.map(c => ({ value: c.slug, en: c.name, th: c.name })), lang)}
+                          {formatCsvList(listing.citiesServed, CITY_OPTIONS.map(c => ({ value: c.slug, en: c.name, th: c.name,
+                          my: c.name, })), lang)}
                         </dd>
                       </div>
                     )}

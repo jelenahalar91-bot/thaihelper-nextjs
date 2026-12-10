@@ -461,7 +461,7 @@ const T = {
     bio_hint3:       'ယခင် ဘယ်မှာ အလုပ်လုပ်ခဲ့သလဲ?',
     bio_notice:      'ဖုန်းနံပါတ်၊ အီးမေးလ် သို့မဟုတ် ဆိုရှယ်မီဒီယာ လင့်ခ်များ ဤနေရာတွင် မထည့်ပါနှင့်။',
     chars_label:     'စာလုံး',
-    bio_error:       'အကျဉ်းချုပ် ရေးပါ (အနည်းဆုံး စာလုံး ၃၀)။',
+    bio_error:       'အတိုချုံးဖော်ပြချက်ရေးပါ။ အနည်းဆုံး အက္ခရာ ၃၀ ရှိရမည်။',
     btn_back:        '← နောက်သို့',
     btn_next2:       'ဆက်လက် — ပြီးဆုံးရန် →',
     step3_title:     'နီးပါးပြီးပါပြီ',
@@ -1212,7 +1212,9 @@ export default function Register() {
   return (
     <>
       <SEOHead
-        title="Register as a Helper – Create Your Free Profile"
+        // Nur Burmesisch bekommt den übersetzten Titel: der englische steht so
+        // in der Search Console und wird hier nicht angefasst.
+        title={lang === 'my' ? t.page_title : "Register as a Helper – Create Your Free Profile"}
         description="Create your free profile on ThaiHelper. Get discovered by families in Thailand looking for nannies, housekeepers, chefs, drivers and more."
         path="/register"
         lang={lang}
@@ -1229,16 +1231,16 @@ export default function Register() {
             <Link className="nav-back hidden sm:inline" href="/">{t.nav_back}</Link>
             <MobileMenu
               items={[
-                { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : 'Home' },
-                { href: '/employers',           label: lang === 'th' ? 'สำหรับครอบครัว' : 'For Families' },
-                { href: '/helpers',             label: lang === 'th' ? 'ดูผู้ช่วย' : 'Browse Helpers' },
-                { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : 'Work Permit Wizard' },
-                { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : 'Expert Directory' },
-                { href: '/about',               label: lang === 'th' ? 'เกี่ยวกับเรา' : 'About' },
-                { href: '/faq',                 label: lang === 'th' ? 'คำถามที่พบบ่อย' : 'FAQ' },
-                { href: '/blog',                label: lang === 'th' ? 'บล็อก' : 'Blog' },
+                { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : lang === 'my' ? "ပင်မစာမျက်နှာ" : 'Home' },
+                { href: '/employers',           label: lang === 'th' ? 'สำหรับครอบครัว' : lang === 'my' ? "မိသားစုများအတွက်" : 'For Families' },
+                { href: '/helpers',             label: lang === 'th' ? 'ดูผู้ช่วย' : lang === 'my' ? "အကူအညီပေးသူများကို ကြည့်ရှုပါ" : 'Browse Helpers' },
+                { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : lang === 'my' ? "အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်" : 'Work Permit Wizard' },
+                { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : lang === 'my' ? "ကျွမ်းကျင်သူလမ်းညွှန်" : 'Expert Directory' },
+                { href: '/about',               label: lang === 'th' ? 'เกี่ยวกับเรา' : lang === 'my' ? "အကြောင်း" : 'About' },
+                { href: '/faq',                 label: lang === 'th' ? 'คำถามที่พบบ่อย' : lang === 'my' ? "အမြဲမေးလေ့ရှိသောမေးခွန်းများ" : 'FAQ' },
+                { href: '/blog',                label: lang === 'th' ? 'บล็อก' : lang === 'my' ? "ဘလော့ဂ်" : 'Blog' },
               ]}
-              secondaryCta={{ href: '/login', label: lang === 'th' ? 'เข้าสู่ระบบ' : 'Login' }}
+              secondaryCta={{ href: '/login', label: lang === 'th' ? 'เข้าสู่ระบบ' : lang === 'my' ? "လော့ဂ်အင်" : 'Login' }}
             />
           </div>
         </nav>
@@ -1267,9 +1269,14 @@ export default function Register() {
               </div>
               <div style={{ fontFamily: "var(--font-thai), 'Sarabun', sans-serif", fontWeight: 700, color: '#006a62', fontSize: '15px', lineHeight: 1.55, marginTop: '6px' }}>
                 ที่นี่คุณสร้างบัญชีผู้ช่วยฟรี เพื่อให้ครอบครัวและบุคคลทั่วไปติดต่อคุณได้ — หรือคุณสามารถสมัครงานได้
+              {lang === 'my' && (
+                <div style={{ fontFamily: "var(--font-myanmar), 'Noto Sans Myanmar', sans-serif", fontWeight: 700, color: '#006a62', fontSize: '15px', lineHeight: 1.6, marginTop: '6px' }}>
+                  မိသားစုများနှင့် လူပုဂ္ဂိုလ်များက သင့်ထံ ဆက်သွယ်နိုင်စေရန် သို့မဟုတ် အလုပ်လျှောက်ထားနိုင်ရန် ဤနေရာတွင် သင်၏ အခမဲ့ helper account ကို ဖန်တီးပါ။
+                </div>
+              )}
               </div>
               <Link href="/employer-register" style={{ display: 'inline-block', marginTop: '8px', color: '#8a6d1a', fontWeight: 700, fontSize: '13.5px', textDecoration: 'underline' }}>
-                Want to hire a helper instead? · ต้องการจ้างผู้ช่วย? →
+                {lang === 'my' ? 'အိမ်အကူငှားဖို့ ရှာနေပါသလား။ →' : 'Want to hire a helper instead? · ต้องการจ้างผู้ช่วย? →'}
               </Link>
             </div>
           </div>
@@ -1459,7 +1466,7 @@ export default function Register() {
                           onClick={() => toggleSkill(s.value)}
                         >
                           <div className="check-mark">{skills.includes(s.value) ? '✓' : ''}</div>
-                          {lang === 'th' ? s.th : s.en}
+                          {(s[lang] || s.en)}
                         </label>
                       ))}
                     </div>
@@ -1667,7 +1674,7 @@ export default function Register() {
                     <option value="">{t.nat_ph}</option>
                     {NATIONALITY_OPTIONS.map(o => (
                       <option key={o.value} value={o.value}>
-                        {o.flag} {lang === 'th' ? o.th : o.en}
+                        {o.flag} {(o[lang] || o.en)}
                       </option>
                     ))}
                   </select>
@@ -1694,7 +1701,7 @@ export default function Register() {
                   <select id="f-wpstatus" value={wpStatus} onChange={e => setWpStatus(e.target.value)}>
                     <option value="">{t.wp_ph}</option>
                     {WP_STATUS_OPTIONS.map(o => (
-                      <option key={o.value} value={o.value}>{lang === 'th' ? o.th : o.en}</option>
+                      <option key={o.value} value={o.value}>{(o[lang] || o.en)}</option>
                     ))}
                   </select>
                   <div style={{ marginTop: 6, fontSize: '0.85rem', color: 'var(--gray-500)' }}>
@@ -1708,7 +1715,7 @@ export default function Register() {
                   <select id="f-rate" value={rate} onChange={e => setRate(e.target.value)}>
                     <option value="">{t.rate_ph}</option>
                     {RATES.map(r => (
-                      <option key={r.value} value={r.value}>{lang === 'th' ? r.th : r.en}</option>
+                      <option key={r.value} value={r.value}>{(r[lang] || r.en)}</option>
                     ))}
                   </select>
                 </div>

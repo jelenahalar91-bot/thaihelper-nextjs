@@ -5,7 +5,7 @@
 import { getEmployerSession, clearSessionCookie } from '../../lib/auth';
 import { getServiceSupabase } from '../../lib/supabase';
 import { notifyHelpersOfNewEmployer } from '../../lib/match-notifications';
-import { translateToEnglish } from '../../lib/translate';
+import { translateToEnglish, translateToBurmese } from '../../lib/translate';
 import { looksLikeFullAddress } from '../../lib/address-guard';
 import { buildJobDetailsPatch, missingJobTexts, MIN_TEXT_LENGTH } from '../../lib/employer-job-details';
 import { VALID_CITY_SLUGS, toCitySlug } from '../../lib/constants/cities';
@@ -172,8 +172,14 @@ export default async function handler(req, res) {
         if (result.status === 'translated') patch.job_description_en = result.text;
         else if (result.status === 'not_needed') patch.job_description_en = null;
         // failed: leave the existing translation in place rather than wiping it
+
+        // Same again for Burmese, same rule on failure.
+        const resultMy = await translateToBurmese(patch.job_description);
+        if (resultMy.status === 'translated') patch.job_description_my = resultMy.text;
+        else if (resultMy.status === 'not_needed') patch.job_description_my = null;
       } else {
         patch.job_description_en = null;
+        patch.job_description_my = null;
       }
     }
 

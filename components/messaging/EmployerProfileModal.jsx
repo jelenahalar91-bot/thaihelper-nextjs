@@ -25,7 +25,7 @@ export default function EmployerProfileModal({ employer, onClose, t }) {
   // when it's already English); Thai viewers always see the original.
   const jobEntries = jobDetailEntries(employer.jobDetails, lang);
   // See readableText() — a Russian job post is unreadable to a Thai helper too.
-  const jobDesc = readableText(employer.jobDescription, employer.jobDescriptionEn, lang);
+  const jobDesc = readableText(employer.jobDescription, employer.jobDescriptionEn, lang, employer.jobDescriptionMy);
   const hasJobInfo = jobEntries.length > 0 || !!jobDesc;
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
