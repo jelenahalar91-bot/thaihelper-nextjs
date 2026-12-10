@@ -170,7 +170,12 @@ const T = {
     photo_tip3:      '✅ Friendly, professional look',
     photo_tip4:      '❌ No children or other people',
     photo_tip5:      '❌ No logos or text overlays',
-    terms_text:      'I agree to the Terms of Service and Privacy Policy. My profile will be visible to registered families on ThaiHelper.',
+    terms_text:      'I agree to the Terms of Service and Privacy Policy. My profile — first name and last initial, photo, city and experience — appears on public pages that anyone can find through a search engine. My phone number and email address are never shown.',
+    terms_before:    'I agree to the ',
+    terms_link_tos:  'Terms of Service',
+    terms_mid:       ' and ',
+    terms_link_pp:   'Privacy Policy',
+    terms_after:     '. My profile — first name and last initial, photo, city and experience — appears on public pages that anyone can find through a search engine. My phone number and email address are never shown.',
     terms_error:     'Please agree to the terms.',
     submit_label:    'Create My Free Profile ✓',
     submitting:      'Submitting...',
@@ -334,7 +339,12 @@ const T = {
     photo_tip3:      '✅ ดูเป็นมิตรและมืออาชีพ',
     photo_tip4:      '❌ ไม่มีเด็กหรือคนอื่นในรูป',
     photo_tip5:      '❌ ไม่มีโลโก้หรือข้อความซ้อนทับ',
-    terms_text:      'ฉันยอมรับเงื่อนไขการใช้บริการและนโยบายความเป็นส่วนตัว โปรไฟล์ของฉันจะปรากฏต่อครอบครัวที่ลงทะเบียนใน ThaiHelper',
+    terms_text:      'ฉันยอมรับข้อกำหนดการใช้บริการและนโยบายความเป็นส่วนตัว โปรไฟล์ของฉัน ได้แก่ ชื่อจริงและอักษรแรกของนามสกุล รูปภาพ เมือง และประสบการณ์ จะปรากฏบนหน้าเว็บสาธารณะที่ค้นหาเจอได้ผ่านเครื่องมือค้นหา หมายเลขโทรศัพท์และที่อยู่อีเมลของฉันจะไม่แสดง',
+    terms_before:    'ฉันยอมรับ',
+    terms_link_tos:  'ข้อกำหนดการใช้บริการ',
+    terms_mid:       'และ',
+    terms_link_pp:   'นโยบายความเป็นส่วนตัว',
+    terms_after:     ' โปรไฟล์ของฉัน ได้แก่ ชื่อจริงและอักษรแรกของนามสกุล รูปภาพ เมือง และประสบการณ์ จะปรากฏบนหน้าเว็บสาธารณะที่ค้นหาเจอได้ผ่านเครื่องมือค้นหา หมายเลขโทรศัพท์และที่อยู่อีเมลของฉันจะไม่แสดง',
     terms_error:     'กรุณายอมรับเงื่อนไข',
     submit_label:    'สร้างโปรไฟล์ฟรีของฉัน ✓',
     submitting:      'กำลังบันทึก...',
@@ -505,7 +515,12 @@ const T = {
     photo_tip3:      '✅ ဖော်ရွေပြီး ပရော်ဖက်ရှင်နယ် ဖြစ်ရန်',
     photo_tip4:      '❌ ကလေးများ သို့မဟုတ် အခြားသူများ မပါရန်',
     photo_tip5:      '❌ လိုဂိုနှင့် စာသားများ မပါရန်',
-    terms_text:      'ဝန်ဆောင်မှု စည်းကမ်းချက်များနှင့် ကိုယ်ရေးအချက်အလက် မူဝါဒကို သဘောတူပါသည်။ ကျွန်ုပ်၏ ပရိုဖိုင်ကို ThaiHelper တွင် မှတ်ပုံတင်ထားသော မိသားစုများ မြင်နိုင်ပါမည်။',
+    terms_text:      'ဝန်ဆောင်မှု စည်းကမ်းချက်များနှင့် ကိုယ်ရေးအချက်အလက် မူဝါဒကို သဘောတူပါသည်။ ကျွန်ုပ်၏ ပရိုဖိုင် — အမည်ရင်းနှင့် မျိုးရိုးအမည်၏ ပထမဆုံးအက္ခရာ၊ ဓာတ်ပုံ၊ မြို့နှင့် အတွေ့အကြုံ — ကို အကောင့်မလိုဘဲ မည်သူမဆို ဖွင့်ကြည့်နိုင်သော အများပြည်သူသုံး စာမျက်နှာများတွင် ဖော်ပြပြီး ရှာဖွေရေးအင်ဂျင်များဖြင့် ရှာတွေ့နိုင်ပါသည်။ ကျွန်ုပ်၏ ဖုန်းနံပါတ်နှင့် အီးမေးလ်လိပ်စာကို ဖော်ပြမည်မဟုတ်ပါ။',
+    terms_before:    '',
+    terms_link_tos:  'ဝန်ဆောင်မှု စည်းကမ်းချက်များ',
+    terms_mid:       'နှင့် ',
+    terms_link_pp:   'ကိုယ်ရေးအချက်အလက် မူဝါဒ',
+    terms_after:     'ကို သဘောတူပါသည်။ ကျွန်ုပ်၏ ပရိုဖိုင် — အမည်ရင်းနှင့် မျိုးရိုးအမည်၏ ပထမဆုံးအက္ခရာ၊ ဓာတ်ပုံ၊ မြို့နှင့် အတွေ့အကြုံ — ကို အကောင့်မလိုဘဲ မည်သူမဆို ဖွင့်ကြည့်နိုင်သော အများပြည်သူသုံး စာမျက်နှာများတွင် ဖော်ပြပြီး ရှာဖွေရေးအင်ဂျင်များဖြင့် ရှာတွေ့နိုင်ပါသည်။ ကျွန်ုပ်၏ ဖုန်းနံပါတ်နှင့် အီးမေးလ်လိပ်စာကို ဖော်ပြမည်မဟုတ်ပါ။',
     terms_error:     'စည်းကမ်းချက်များကို သဘောတူပါ။',
     submit_label:    'အခမဲ့ ပရိုဖိုင် ဖန်တီးမည် ✓',
     submitting:      'ပေးပို့နေသည်...',
@@ -669,7 +684,12 @@ const T = {
     photo_tip3:      '✅ មើលទៅរាក់ទាក់ និងមានវិជ្ជាជីវៈ',
     photo_tip4:      '❌ គ្មានកុមារ ឬមនុស្សផ្សេង',
     photo_tip5:      '❌ គ្មានឡូហ្គោ ឬអក្សរពីលើ',
-    terms_text:      'ខ្ញុំយល់ព្រមតាមលក្ខខណ្ឌសេវា និងគោលការណ៍ឯកជនភាព។ ប្រវត្តិរូបរបស់ខ្ញុំនឹងបង្ហាញដល់គ្រួសារដែលបានចុះឈ្មោះលើ ThaiHelper។',
+    terms_text:      'ខ្ញុំយល់ព្រមតាមលក្ខខណ្ឌសេវា និងគោលការណ៍ឯកជនភាព។ ប្រវត្តិរូបរបស់ខ្ញុំ — ឈ្មោះដំបូង និងអក្សរដំបូងនៃនាមត្រកូល រូបថត ទីក្រុង និងបទពិសោធន៍ — នឹងបង្ហាញនៅលើទំព័រសាធារណៈដែលនរណាក៏អាចបើកមើលបានដោយមិនចាំបាច់មានគណនី ហើយម៉ាស៊ីនស្វែងរកអាចរកឃើញបាន។ លេខទូរស័ព្ទ និងអាសយដ្ឋានអ៊ីមែលរបស់ខ្ញុំមិនបង្ហាញឡើយ។',
+    terms_before:    'ខ្ញុំយល់ព្រមតាម',
+    terms_link_tos:  'លក្ខខណ្ឌសេវា',
+    terms_mid:       ' និង',
+    terms_link_pp:   'គោលការណ៍ឯកជនភាព',
+    terms_after:     '។ ប្រវត្តិរូបរបស់ខ្ញុំ — ឈ្មោះដំបូង និងអក្សរដំបូងនៃនាមត្រកូល រូបថត ទីក្រុង និងបទពិសោធន៍ — នឹងបង្ហាញនៅលើទំព័រសាធារណៈដែលនរណាក៏អាចបើកមើលបានដោយមិនចាំបាច់មានគណនី ហើយម៉ាស៊ីនស្វែងរកអាចរកឃើញបាន។ លេខទូរស័ព្ទ និងអាសយដ្ឋានអ៊ីមែលរបស់ខ្ញុំមិនបង្ហាញឡើយ។',
     terms_error:     'សូមយល់ព្រមតាមលក្ខខណ្ឌ។',
     submit_label:    'បង្កើតប្រវត្តិរូបឥតគិតថ្លៃ ✓',
     submitting:      'កំពុងផ្ញើ...',
@@ -833,7 +853,12 @@ const T = {
     photo_tip3:      '✅ ເບິ່ງເປັນມິດ ແລະ ເປັນມືອາຊີບ',
     photo_tip4:      '❌ ບໍ່ມີເດັກ ຫຼື ຄົນອື່ນ',
     photo_tip5:      '❌ ບໍ່ມີໂລໂກ້ ຫຼື ຕົວອັກສອນທັບ',
-    terms_text:      'ຂ້ອຍຍອມຮັບເງື່ອນໄຂການບໍລິການ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ. ໂປຣໄຟລ໌ຂອງຂ້ອຍຈະສະແດງໃຫ້ຄອບຄົວທີ່ລົງທະບຽນໃນ ThaiHelper ເຫັນ.',
+    terms_text:      'ຂ້ອຍຍອມຮັບເງື່ອນໄຂການບໍລິການ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ. ໂປຣໄຟລ໌ຂອງຂ້ອຍ — ຊື່ແທ້ ແລະ ຕົວອັກສອນທຳອິດຂອງນາມສະກຸນ, ຮູບພາບ, ເມືອງ ແລະ ປະສົບການ — ຈະສະແດງຢູ່ໜ້າເວັບສາທາລະນະທີ່ໃຜກໍເປີດເບິ່ງໄດ້ໂດຍບໍ່ຕ້ອງມີບັນຊີ ແລະ ເຄື່ອງມືຄົ້ນຫາສາມາດຄົ້ນພົບໄດ້. ເບີໂທລະສັບ ແລະ ອີເມວຂອງຂ້ອຍຈະບໍ່ຖືກສະແດງ.',
+    terms_before:    'ຂ້ອຍຍອມຮັບ',
+    terms_link_tos:  'ເງື່ອນໄຂການບໍລິການ',
+    terms_mid:       ' ແລະ ',
+    terms_link_pp:   'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ',
+    terms_after:     '. ໂປຣໄຟລ໌ຂອງຂ້ອຍ — ຊື່ແທ້ ແລະ ຕົວອັກສອນທຳອິດຂອງນາມສະກຸນ, ຮູບພາບ, ເມືອງ ແລະ ປະສົບການ — ຈະສະແດງຢູ່ໜ້າເວັບສາທາລະນະທີ່ໃຜກໍເປີດເບິ່ງໄດ້ໂດຍບໍ່ຕ້ອງມີບັນຊີ ແລະ ເຄື່ອງມືຄົ້ນຫາສາມາດຄົ້ນພົບໄດ້. ເບີໂທລະສັບ ແລະ ອີເມວຂອງຂ້ອຍຈະບໍ່ຖືກສະແດງ.',
     terms_error:     'ກະລຸນາຍອມຮັບເງື່ອນໄຂ.',
     submit_label:    'ສ້າງໂປຣໄຟລ໌ຟຣີຂອງຂ້ອຍ ✓',
     submitting:      'ກຳລັງສົ່ງ...',
@@ -2049,10 +2074,18 @@ export default function Register() {
                       style={{ width: '18px', height: '18px', marginTop: '2px', flexShrink: 0 }}
                     />
                     <span style={{ fontSize: '0.875rem', color: 'var(--gray-500)', lineHeight: 1.5 }}>
-                      {lang === 'en'
-                        ? <>I agree to the <a href="/terms" target="_blank" style={{ color: 'var(--teal)' }}>Terms of Service</a> and <a href="/privacy" target="_blank" style={{ color: 'var(--teal)' }}>Privacy Policy</a>. My profile will be visible to registered families on ThaiHelper.</>
-                        : <>ฉันยอมรับ<a href="/terms" target="_blank" style={{ color: 'var(--teal)' }}>ข้อกำหนดการใช้บริการ</a>และ<a href="/privacy" target="_blank" style={{ color: 'var(--teal)' }}>นโยบายความเป็นส่วนตัว</a> โปรไฟล์ของฉันจะปรากฏต่อครอบครัวที่ลงทะเบียนใน ThaiHelper</>
-                      }
+                      {/* Assembled from t.* so every language the form is
+                          offered in gets its own consent sentence with real
+                          links. Until 2026-12-10 this was an en/th ternary,
+                          which meant a Burmese helper ticked a box written in
+                          Thai. */}
+                      <>
+                        {t.terms_before}
+                        <a href="/terms" target="_blank" style={{ color: 'var(--teal)' }}>{t.terms_link_tos}</a>
+                        {t.terms_mid}
+                        <a href="/privacy" target="_blank" style={{ color: 'var(--teal)' }}>{t.terms_link_pp}</a>
+                        {t.terms_after}
+                      </>
                     </span>
                   </label>
                   {errors.terms && <div className="field-error" style={{ display: 'block' }}>{errors.terms}</div>}
