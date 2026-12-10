@@ -196,17 +196,22 @@ function PrivacyEN() {
       <p>When you register as a service provider, we collect the following information:</p>
       <ul>
         <li>Full name</li>
-        <li>Age</li>
+        <li>Date of birth or age</li>
+        <li>Gender</li>
+        <li>Nationality</li>
         <li>City / location in Thailand</li>
         <li>Neighbourhood / Area within the city</li>
         <li>Service category and specific skills</li>
         <li>Years of experience</li>
+        <li>Education</li>
         <li>Languages spoken</li>
         <li>Preferred hourly rate</li>
         <li>Personal bio / description</li>
-        <li>WhatsApp number (required for contact by families)</li>
-        <li>Email address (optional)</li>
+        <li>Mobile number, which we verify by sending you a one-time code by SMS</li>
+        <li>Email address</li>
+        <li>WhatsApp number (optional)</li>
         <li>Profile photo (optional)</li>
+        <li>Certificates and references, if you choose to upload them</li>
       </ul>
       <p>We do not collect sensitive categories of data such as health information or government ID numbers. Work permit status is collected optionally and only if you choose to share it — leave the field blank to skip it entirely.</p>
 
@@ -214,30 +219,48 @@ function PrivacyEN() {
       <p>Your data is used solely to:</p>
       <ul>
         <li>Create and display your public profile on the ThaiHelper platform</li>
-        <li>Allow families to find and contact you directly</li>
-        <li>Notify you when the platform launches in your city</li>
+        <li>Allow families to find you and start a conversation with you</li>
+        <li>Confirm that the mobile number on your profile belongs to you</li>
+        <li>Notify you about new messages and jobs that match your profile, by email and — if you connect them — by LINE or push notification</li>
       </ul>
       <p>We do not use your data for advertising, and we do not sell your data to third parties.</p>
 
-      <h2>4. Legal Basis for Processing</h2>
+      <h2>4. Who Can See Your Profile</h2>
+      <p>
+        Your profile is public. It appears on pages that anyone can open without an account, and search engines index those pages, so your profile can turn up in search results.
+      </p>
+      <p>
+        A visitor who is not logged in sees: your first name and the initial of your surname, your profile photo if you uploaded one, your age, your city and neighbourhood, your service category, skills, languages, experience, education, your preferred rate and your bio.
+      </p>
+      <p>
+        Never shown publicly: your surname in full, your date of birth, your mobile number, your email address and your WhatsApp number. Families reach you through messages on ThaiHelper, and our message filter blocks phone numbers, email addresses and links inside those messages.
+      </p>
+      <p>
+        We ask search engines not to index the photos on those pages, so your picture should not appear in image search. We cannot guarantee how every search engine or other third party treats a page that is publicly reachable.
+      </p>
+      <p>
+        You can have your profile taken out of public view at any time — see <a href="/account-delete">deleting your account</a> or write to <a href="mailto:support@thaihelper.app">support@thaihelper.app</a>.
+      </p>
+
+      <h2>5. Legal Basis for Processing</h2>
       <p>
         We process your data based on your explicit consent, which you give by checking the agreement box during registration (Thailand PDPA Section 19; GDPR Art. 6(1)(a)). You may withdraw your consent at any time by contacting us.
       </p>
 
-      <h2>5. Where Your Data Is Stored</h2>
+      <h2>6. Where Your Data Is Stored</h2>
       <p>
-        Your registration data is stored in Google Sheets, a service provided by Google LLC (USA). Google processes data in accordance with their Privacy Policy and is certified under the EU-US Data Privacy Framework. Your profile information may also be displayed on this website, which is hosted via Vercel, Inc. (USA).
+        Your registration data is stored in a Postgres database run by Supabase, Inc. (USA), on servers in Singapore. This website is hosted by Vercel, Inc. (USA). We also use Resend (email delivery), Twilio (the SMS that verifies your number), Google Cloud Translation (translating profile text between Thai, English and Burmese), Sentry (error reports from the live site) and, if you connect it, LINE for notifications.
       </p>
       <p>
-        Profile photos you upload are stored temporarily during the registration process. We do not store photos on external servers at this time.
+        Profile photos, certificates and other files you upload are stored in Supabase Storage and kept for as long as your profile exists. Profile photos are served from a public address, which is what lets your profile page show them; certificates are not public and are shown only to families through a time-limited link.
       </p>
 
-      <h2>6. How Long We Keep Your Data</h2>
+      <h2>7. How Long We Keep Your Data</h2>
       <p>
         We retain your data for as long as you wish to be listed on ThaiHelper. You can request deletion of your data at any time by emailing us at <a href="mailto:support@thaihelper.app">support@thaihelper.app</a>. We will delete your entry within 14 days.
       </p>
 
-      <h2>7. Your Rights</h2>
+      <h2>8. Your Rights</h2>
       <p>Under the Thailand PDPA and/or GDPR (if applicable), you have the right to:</p>
       <ul>
         <li><strong>Access</strong> — request a copy of the data we hold about you</li>
@@ -248,7 +271,7 @@ function PrivacyEN() {
       </ul>
       <p>To exercise any of these rights, contact us at <a href="mailto:support@thaihelper.app">support@thaihelper.app</a>.</p>
 
-      <h2>8. Cookies & Analytics</h2>
+      <h2>9. Cookies & Analytics</h2>
       <p>
         ThaiHelper uses Google Analytics 4 to understand how visitors use the platform (e.g. page views, traffic sources). Google Analytics sets cookies to distinguish users and sessions. These cookies do not contain personal information.
       </p>
@@ -259,17 +282,17 @@ function PrivacyEN() {
         We also use browser local storage to remember your language preference (English or Thai). No personal data is stored in local storage.
       </p>
 
-      <h2>9. Children's Privacy</h2>
+      <h2>10. Children's Privacy</h2>
       <p>
         ThaiHelper is intended for adults (18+). We do not knowingly collect data from anyone under 18 years of age.
       </p>
 
-      <h2>10. Changes to This Policy</h2>
+      <h2>11. Changes to This Policy</h2>
       <p>
         We may update this Privacy Policy from time to time. We will notify registered users of any significant changes by WhatsApp or email. The date at the top of this page indicates when it was last updated.
       </p>
 
-      <h2>11. Contact</h2>
+      <h2>12. Contact</h2>
       <p>
         If you have any questions about this Privacy Policy, please contact us at:<br />
         <a href="mailto:support@thaihelper.app">support@thaihelper.app</a>
@@ -291,32 +314,65 @@ function PrivacyTH() {
       <p>เมื่อคุณลงทะเบียนเป็นผู้ให้บริการ เราจะเก็บข้อมูลดังต่อไปนี้:</p>
       <ul>
         <li>ชื่อ-นามสกุล</li>
+        <li>วันเกิดหรืออายุ</li>
+        <li>เพศ</li>
+        <li>สัญชาติ</li>
         <li>เมือง/ที่ตั้งในประเทศไทย</li>
+        <li>ย่าน/พื้นที่ภายในเมือง</li>
         <li>ประเภทบริการและทักษะเฉพาะ</li>
         <li>ประสบการณ์การทำงาน (ปี)</li>
+        <li>วุฒิการศึกษา</li>
         <li>ภาษาที่พูดได้</li>
         <li>อัตราค่าจ้างต่อชั่วโมงที่ต้องการ</li>
         <li>ข้อมูลส่วนตัว/คำอธิบายตนเอง</li>
-        <li>หมายเลข WhatsApp (จำเป็นสำหรับการติดต่อจากครอบครัว)</li>
-        <li>ที่อยู่อีเมล (ไม่บังคับ)</li>
+        <li>หมายเลขโทรศัพท์มือถือ ซึ่งเรายืนยันโดยส่งรหัสใช้ครั้งเดียวทาง SMS</li>
+        <li>ที่อยู่อีเมล</li>
+        <li>หมายเลข WhatsApp (ไม่บังคับ)</li>
         <li>รูปโปรไฟล์ (ไม่บังคับ)</li>
+        <li>ใบรับรองและหนังสือรับรองจากผู้ว่าจ้างเดิม หากคุณเลือกอัปโหลด</li>
       </ul>
 
       <h2>3. เหตุผลที่เราเก็บข้อมูล</h2>
       <p>ข้อมูลของคุณจะถูกนำไปใช้เพื่อ:</p>
       <ul>
         <li>สร้างและแสดงโปรไฟล์สาธารณะของคุณบนแพลตฟอร์ม ThaiHelper</li>
-        <li>ให้ครอบครัวสามารถค้นหาและติดต่อคุณได้โดยตรง</li>
-        <li>แจ้งให้คุณทราบเมื่อแพลตฟอร์มเปิดตัวในเมืองของคุณ</li>
+        <li>ให้ครอบครัวค้นหาคุณและเริ่มการสนทนากับคุณได้</li>
+        <li>ยืนยันว่าหมายเลขโทรศัพท์ในโปรไฟล์เป็นของคุณจริง</li>
+        <li>แจ้งเตือนคุณเกี่ยวกับข้อความใหม่และงานที่ตรงกับโปรไฟล์ของคุณ ทางอีเมล และทาง LINE หรือการแจ้งเตือนแบบพุช หากคุณเชื่อมต่อไว้</li>
       </ul>
       <p>เราไม่ใช้ข้อมูลของคุณเพื่อการโฆษณา และไม่ขายข้อมูลของคุณให้กับบุคคลที่สาม</p>
 
-      <h2>4. ฐานทางกฎหมายในการประมวลผล</h2>
+      <h2>4. ใครเห็นโปรไฟล์ของคุณได้บ้าง</h2>
+      <p>
+        โปรไฟล์ของคุณเป็นสาธารณะ โปรไฟล์จะปรากฏบนหน้าเว็บที่ใครก็เปิดดูได้โดยไม่ต้องมีบัญชี และเครื่องมือค้นหาจะจัดทำดัชนีหน้าเหล่านั้น ดังนั้นโปรไฟล์ของคุณอาจปรากฏในผลการค้นหา
+      </p>
+      <p>
+        ผู้เข้าชมที่ไม่ได้เข้าสู่ระบบจะเห็น: ชื่อจริงและอักษรแรกของนามสกุล รูปโปรไฟล์หากคุณอัปโหลดไว้ อายุ เมืองและย่านที่คุณอยู่ ประเภทบริการ ทักษะ ภาษา ประสบการณ์ วุฒิการศึกษา อัตราค่าจ้างที่ต้องการ และข้อมูลแนะนำตัวของคุณ
+      </p>
+      <p>
+        สิ่งที่ไม่แสดงต่อสาธารณะ: นามสกุลเต็ม วันเกิด หมายเลขโทรศัพท์ ที่อยู่อีเมล และหมายเลข WhatsApp ครอบครัวจะติดต่อคุณผ่านข้อความบน ThaiHelper และตัวกรองข้อความของเราจะบล็อกหมายเลขโทรศัพท์ ที่อยู่อีเมล และลิงก์ภายในข้อความเหล่านั้น
+      </p>
+      <p>
+        เราขอให้เครื่องมือค้นหาไม่จัดทำดัชนีรูปภาพบนหน้าเหล่านั้น รูปของคุณจึงไม่ควรปรากฏในการค้นหารูปภาพ แต่เราไม่สามารถรับประกันได้ว่าเครื่องมือค้นหาหรือบุคคลที่สามทุกรายจะปฏิบัติต่อหน้าเว็บสาธารณะอย่างไร
+      </p>
+      <p>
+        คุณสามารถขอให้นำโปรไฟล์ออกจากการแสดงผลสาธารณะได้ทุกเมื่อ ดู <a href="/account-delete">การลบบัญชี</a> หรือเขียนถึง <a href="mailto:support@thaihelper.app">support@thaihelper.app</a>
+      </p>
+
+      <h2>5. ข้อมูลของคุณถูกเก็บไว้ที่ไหน</h2>
+      <p>
+        ข้อมูลการลงทะเบียนของคุณถูกเก็บในฐานข้อมูล Postgres ที่ดำเนินการโดย Supabase, Inc. (สหรัฐอเมริกา) บนเซิร์ฟเวอร์ในประเทศสิงคโปร์ เว็บไซต์นี้โฮสต์โดย Vercel, Inc. (สหรัฐอเมริกา) นอกจากนี้เรายังใช้ Resend (ส่งอีเมล), Twilio (SMS ที่ใช้ยืนยันหมายเลขของคุณ), Google Cloud Translation (แปลข้อความโปรไฟล์ระหว่างภาษาไทย อังกฤษ และพม่า), Sentry (รายงานข้อผิดพลาดจากเว็บไซต์) และ LINE สำหรับการแจ้งเตือน หากคุณเชื่อมต่อไว้
+      </p>
+      <p>
+        รูปโปรไฟล์ ใบรับรอง และไฟล์อื่นที่คุณอัปโหลดจะถูกเก็บไว้ใน Supabase Storage ตราบเท่าที่โปรไฟล์ของคุณยังอยู่ รูปโปรไฟล์เผยแพร่จากที่อยู่สาธารณะ ซึ่งเป็นเหตุผลที่หน้าโปรไฟล์ของคุณแสดงรูปได้ ส่วนใบรับรองไม่เป็นสาธารณะ และจะแสดงต่อครอบครัวผ่านลิงก์ที่มีอายุจำกัดเท่านั้น
+      </p>
+
+      <h2>6. ฐานทางกฎหมายในการประมวลผล</h2>
       <p>
         เราประมวลผลข้อมูลของคุณโดยอาศัยความยินยอมอย่างชัดแจ้งของคุณ ซึ่งคุณให้ไว้โดยการทำเครื่องหมายในช่องยืนยันระหว่างการลงทะเบียน (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล มาตรา 19) คุณสามารถถอนความยินยอมได้ทุกเมื่อโดยการติดต่อเรา
       </p>
 
-      <h2>5. สิทธิ์ของคุณ</h2>
+      <h2>7. สิทธิ์ของคุณ</h2>
       <p>ภายใต้ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล คุณมีสิทธิ์:</p>
       <ul>
         <li><strong>เข้าถึง</strong> — ขอสำเนาข้อมูลที่เราเก็บเกี่ยวกับคุณ</li>
@@ -326,7 +382,7 @@ function PrivacyTH() {
       </ul>
       <p>ติดต่อเราที่ <a href="mailto:support@thaihelper.app">support@thaihelper.app</a></p>
 
-      <h2>6. การติดต่อ</h2>
+      <h2>8. การติดต่อ</h2>
       <p>
         หากคุณมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัวนี้ โปรดติดต่อเรา:<br />
         <a href="mailto:support@thaihelper.app">support@thaihelper.app</a>

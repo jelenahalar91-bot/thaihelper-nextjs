@@ -222,7 +222,8 @@ function TermsEN() {
         <li>You are at least 18 years of age.</li>
         <li>All information you provide is accurate and truthful to the best of your knowledge.</li>
         <li>You have the legal right to work in Thailand (appropriate visa or work permit where required).</li>
-        <li>You understand that your profile — including your name, photo, skills, experience and contact details — will be visible to families on the platform.</li>
+        <li>You understand that your profile — your first name and the initial of your surname, your photo, city, skills and experience — appears on public pages that anyone can open without an account, and that search engines index those pages.</li>
+        <li>You understand that your surname in full, your phone number, your email address and your WhatsApp number are never shown on your profile. Families reach you through messages on ThaiHelper.</li>
         <li>You are responsible for negotiating and agreeing on your own working conditions, rate and schedule directly with families.</li>
         <li>You are solely responsible for your own compliance with Thai immigration and labour laws.</li>
       </ul>
@@ -345,7 +346,8 @@ function TermsTH() {
         <li>คุณมีอายุอย่างน้อย 18 ปี</li>
         <li>ข้อมูลทั้งหมดที่คุณให้ไว้ถูกต้องและเป็นความจริง</li>
         <li>คุณมีสิทธิ์ทำงานในประเทศไทยตามกฎหมาย (วีซ่าหรือใบอนุญาตทำงานที่เหมาะสม)</li>
-        <li>โปรไฟล์ของคุณรวมถึงชื่อ รูปภาพ ทักษะ ประสบการณ์ และข้อมูลติดต่อจะปรากฏต่อครอบครัวบนแพลตฟอร์ม</li>
+        <li>โปรไฟล์ของคุณ ซึ่งได้แก่ ชื่อจริงและอักษรแรกของนามสกุล รูปภาพ เมือง ทักษะ และประสบการณ์ จะปรากฏบนหน้าเว็บสาธารณะที่ใครก็เปิดดูได้โดยไม่ต้องมีบัญชี และเครื่องมือค้นหาจะจัดทำดัชนีหน้าเหล่านั้น</li>
+        <li>นามสกุลเต็ม หมายเลขโทรศัพท์ ที่อยู่อีเมล และหมายเลข WhatsApp ของคุณจะไม่แสดงบนโปรไฟล์ ครอบครัวจะติดต่อคุณผ่านข้อความบน ThaiHelper</li>
         <li>คุณรับผิดชอบในการเจรจาเงื่อนไขการทำงาน อัตราค่าจ้าง และตารางเวลากับครอบครัวโดยตรง</li>
         <li>คุณเป็นผู้รับผิดชอบแต่เพียงผู้เดียวในการปฏิบัติตามกฎหมายตรวจคนเข้าเมืองและกฎหมายแรงงานไทย</li>
       </ul>
