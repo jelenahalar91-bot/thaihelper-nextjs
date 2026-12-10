@@ -89,6 +89,28 @@ async function selectAll(table, columns, build) {
  * A quota failure must never be mistaken for "already English" here: that
  * would have the script skip the row on every future run.
  */
+// Same test as lib/translate.js similarity(); see the comment there.
+function similarity(a, b) {
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 300);
+  const x = norm(a);
+  const y = norm(b);
+  if (!x || !y) return x === y ? 1 : 0;
+  if (x === y) return 1;
+
+  let prev = Array.from({ length: y.length + 1 }, (_, j) => j);
+  let cur = new Array(y.length + 1);
+  for (let i = 1; i <= x.length; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= y.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    }
+    [prev, cur] = [cur, prev];
+  }
+  return 1 - prev[y.length] / Math.max(x.length, y.length);
+}
+
+const FOREIGN_SCRIPT_RE = /[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0E00-\u0E7F\u0E80-\u0EFF\u1000-\u109F\u1780-\u17FF\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+
 let quotaOut = false;
 async function translateToEnglish(text) {
   const trimmed = (text || '').trim();
@@ -113,6 +135,11 @@ async function translateToEnglish(text) {
   if (!translated) return { status: 'failed', error: 'empty response' };
   if (t.detectedSourceLanguage === 'en') return { status: 'not_needed' };
   if (translated === trimmed) return { status: 'not_needed' };
+  // Latin-script text that comes back nearly unchanged was never in another
+  // language — Google just named one for noise. See lib/translate.js.
+  if (!FOREIGN_SCRIPT_RE.test(trimmed) && similarity(trimmed, translated) >= 0.85) {
+    return { status: 'not_needed' };
+  }
   return { status: 'translated', text: translated, from: t.detectedSourceLanguage };
 }
 
