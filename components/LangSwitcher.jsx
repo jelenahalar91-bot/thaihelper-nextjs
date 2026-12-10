@@ -3,8 +3,7 @@ import { useLang } from '../pages/_app';
 
 // my/km/lo are labelled in their own script on purpose: somebody who reads
 // neither Thai nor English cannot find "MY" in a list, but recognises
-// မြန်မာ instantly. They appear only where a page passes `languages`,
-// which today is the helper funnel — see pages/register.js and index.js.
+// မြန်မာ instantly.
 const LANGS = {
   en: { flag: '🇬🇧', label: 'EN' },
   th: { flag: '🇹🇭', label: 'TH' },
@@ -13,11 +12,12 @@ const LANGS = {
   lo: { flag: '🇱🇦', label: 'ລាວ' },
 };
 
-// Only en/th exist on every page, so that is what a bare <LangSwitcher />
-// offers. my/km/lo translate the HELPER funnel only (landing + registration)
-// — offering them anywhere else would promise a translation and deliver an
-// English page. Those two pages opt in with `languages={HELPER_LANGS}`.
-export const DEFAULT_LANGS = ['en', 'th'];
+// en/th/my exist on every page, so that is what a bare <LangSwitcher />
+// offers. Burmese joined them on 10 Dec 2026: before that it covered the
+// helper funnel only, and the switcher left it out everywhere else rather
+// than promise a translation and deliver an English page.
+// km/lo are still funnel-only, which is what HELPER_LANGS is for.
+export const DEFAULT_LANGS = ['en', 'th', 'my'];
 export const HELPER_LANGS = ['en', 'th', 'my', 'km', 'lo'];
 
 export default function LangSwitcher({ className = '', value, onChange, languages }) {
