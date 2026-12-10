@@ -462,7 +462,7 @@ export default function Login() {
         <nav className="register-nav">
           <BrandWordmark />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <LangSwitcher value={lang} onChange={changeLang} languages={['en', 'th']} />
+            <LangSwitcher value={lang} onChange={changeLang} />
             <MobileMenu
               items={[
                 { href: '/',                    label: 'For Helpers' },

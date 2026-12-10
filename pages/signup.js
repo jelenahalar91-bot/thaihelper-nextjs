@@ -67,7 +67,7 @@ export default function SignupChooserPage() {
         <nav className="register-nav">
           <BrandWordmark />
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <LangSwitcher value={lang} onChange={changeLang} languages={['en', 'th']} />
+            <LangSwitcher value={lang} onChange={changeLang} />
             <MobileMenu
               items={[
                 { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : lang === 'my' ? "ပင်မစာမျက်နှာ" : 'Home' },
