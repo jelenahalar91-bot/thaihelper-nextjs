@@ -139,6 +139,65 @@ const T = {
     footer_contact:'ติดต่อเรา',footer_line:'LINE',footer_about:'เกี่ยวกับเรา', footer_press: 'สำหรับสื่อมวลชน',footer_faq:'คำถามที่พบบ่อย',
     footer_privacy:'นโยบายความเป็นส่วนตัว',footer_terms:'ข้อกำหนดการใช้งาน',
   },
+  my: {
+    nav_find:"အကျိုးကျေးဇူးများ",nav_hire:"အမျိုးအစားများ",nav_how:"ဘယ်လိုအလုပ်လုပ်လဲ",nav_employers:"မိသားစုများအတွက်",nav_blog:"ဘလော့ဂ်",nav_login:"လော့ဂ်အင်",nav_cta:"အခမဲ့မှတ်ပုံတင်ပါ",
+    nav_resources:"အရင်းအမြစ်များ",nav_about:"အကြောင်း",nav_faq:"အမြဲမေးလေ့ရှိသောမေးခွန်းများ",
+    hero_badge:"ပရီမီယံဈေး",
+    hero_h1:"တိုက်ရိုက်အလုပ်ရှာပါ။",hero_h1_em:"ကြားခံလူ မလိုအပ်ပါ။",
+    hero_p:"ထိုင်းနိုင်ငံရဲ့ အကောင်းဆုံး အိမ်အကူတွေ၊ စားဖိုမှူးတွေ၊ ယာဉ်မောင်းတွေနဲ့ အိမ်အကူတွေနဲ့ တိုက်ရိုက်ချိတ်ဆက်ပါ။ ကြားခံမရှိ၊ ဝှက်ထားတဲ့အခကြေးငွေမရှိ၊ အကောင်းဆုံး ထိုင်းဧည့်ဝတ်ကျေပွန်မှုအစစ်အမှန်ပါပဲ။",
+    hero_cta1:"ကျွန်ုပ်၏ အခမဲ့ပရိုဖိုင်ကို ဖန်တီးပါ",hero_cta2:"ဘယ်လိုအလုပ်လုပ်လဲဆိုတာ ကြည့်ပါ",hero_browse:"အလုပ်စာရင်းများကို ကြည့်ရှုပါ — မည်သူငှားရမ်းနေသည်ကို ကြည့်ပါ",
+    hero_app: "တစ်စုံတစ်ယောက်က သင့်ထံ မက်ဆေ့ချ်ပို့သည့်အခါ ချက်ချင်းသတိပေးချက်များ ရယူပါ။",
+    hero_helpers:"ပလက်ဖောင်းပေါ်ရှိ ပထမဆုံး အတည်ပြုထားသော အကူအညီပေးသူများထဲတွင် ပါဝင်ပါ",
+    hero_float:"ထာဝရအခမဲ့ – ဝှက်ထားသောအခကြေးငွေများမရှိပါ",
+    hero_step1:"အခမဲ့စာရင်းသွင်းပါ — ၃ မိနစ်သာကြာပါသည်",
+    hero_step2:"မိသားစုများသည် သင့်ပရိုဖိုင်ကို ရှာတွေ့ပြီး သင့်ထံ ဆက်သွယ်ပါမည်",
+    hero_step3:"စကားပြောပါ၊ စည်းကမ်းချက်များကို သဘောတူပြီး အလုပ်လုပ်ပါ",
+    trust_label:"မိသားစုများမှ ယုံကြည်စွာ အပ်နှံထားသော",
+    feat_title:"ဘာကြောင့် တိုက်ရိုက်ချိတ်ဆက်မှုတွေကို ရွေးချယ်သင့်တာလဲ။",feat_sub:"ကြားခံမရှိ။ စောင့်ဆိုင်းစရာမလို။ ကျွန်ုပ်တို့သည် သင့်အား မိသားစုများနှင့် ရိုးရှင်းမြန်ဆန်စွာ ချိတ်ဆက်ပေးပါသည်။",
+    feat1_h:"၁၀၀% တိုက်ရိုက်",feat1_p:"မိသားစုတွေနဲ့ ကိုယ်တိုင်ဆွေးနွေးပါ။ ကိုယ့်အချိန်ဇယားနဲ့ လစာကို ကိုယ်တိုင်သဘောတူပါ။ ကြားမှာ ဘယ်သူမှ မဆုံးဖြတ်ပါနဲ့။",
+    feat2_h:"မိသားစုအစစ်အမှန်များသာ",feat2_p:"မိသားစုတိုင်းက သင့်ကို ဆက်သွယ်နိုင်ခင်မှာ သူတို့ရဲ့ အီးမေးလ်ကို အတည်ပြုကြပါတယ်။ spam တွေ၊ အတုအယောင် မက်ဆေ့ချ်တွေ၊ မိသားစုတွေလို့ ဟန်ဆောင်တဲ့ အလုပ်ခန့်အပ်သူတွေ မရှိပါဘူး။",
+    feat3_h:"ဝှက်ထားသော အခကြေးငွေများ မရှိပါ",feat3_p:"သင့်ပရိုဖိုင်သည် အခမဲ့ဖြစ်သည်။ မှတ်ပုံတင်ခ ပေးဆောင်ရန် မလိုအပ်ပါ။ သင့်လစာမှ မည်သူမျှ ငွေမယူပါ။",
+    preview_label:"သင့်ပရိုဖိုင်",preview_title:"မိသားစုတွေက မင်းကို ဒီလိုမြင်ကြတယ်",
+    preview_sub:"သင့်မြို့ရှိ မိသားစုများသည် သင့်ပရိုဖိုင်ကို မြင်တွေ့နိုင်ပါသည်။ အတည်ပြုထားသော အီးမေးလ်အကောင့်ရှိသော မှတ်ပုံတင်ထားသော မိသားစုများသာ သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်ပါသည်။",
+    preview_badge:"✓ တက်ကြွသော",preview_exp:"အတွေ့အကြုံနှစ်",preview_btn:"ဆက်သွယ်ရန်",
+    preview_note:"မှတ်ပုံတင်ထားသော မိသားစုများသာ ဆက်သွယ်နိုင်ပါသည်။",
+    preview_signin:"မက်ဆေ့ချ်သို့ ဝင်ရောက်ပါ",preview_signin_btn:"ဝင်ရောက်ရန် / မှတ်ပုံတင်ရန်",
+    match_label:"ပျော်ရွှင်ဖွယ် ပွဲစဉ်များ",match_title:"မိသားစုများနှင့် အကူအညီပေးသူများ ယူနိုက်တက်",
+    match_sub:"တကယ့်ဆက်သွယ်မှုတွေ၊ တကယ့်ဇာတ်လမ်းတွေ။ ThaiHelper က မိသားစုတွေနဲ့ အိမ်အကူတွေကို ဘယ်လိုစုစည်းပေးလဲဆိုတာ ကြည့်ပါ။",
+    match_hired:"အဖြစ် ခန့်အပ်ခံရသည်",match_quote_label:"သူတို့ပြောတာတွေ",
+    how_label:"ဘယ်လိုအလုပ်လုပ်လဲ",how_title:"အလုပ်ခန့်ခံရဖို့ အဆင့် ၃ ဆင့်",
+    how_sub:"ကြားခံမရှိ။ စောင့်ဆိုင်းစရာမလို။ လွယ်ကူသော အဆင့် ၃ ဆင့်သာ။",
+    step1_h:"အခမဲ့စာရင်းသွင်းပါ",step1_p:"မိနစ် ၃ အတွင်း သင့်ပရိုဖိုင်ကို ဖန်တီးပါ။ သင့်အတွေ့အကြုံ၊ ကျွမ်းကျင်မှုနှင့် ဓာတ်ပုံတစ်ပုံကို ထည့်ပါ။",
+    step2_h:"ရှာဖွေတွေ့ရှိပါ",step2_p:"သင့်မြို့ရှိ မိသားစုများသည် သင့်ပရိုဖိုင်ကို ရှာဖွေပြီး သင့်ထံ မက်ဆေ့ချ်တစ်စောင် ပေးပို့ပါသည်။",
+    step3_h:"စတင်အလုပ်လုပ်ပါ",step3_p:"မိသားစုနဲ့ စကားပြောပါ၊ အလုပ်ကို သဘောတူပြီး စတင်ပါ - ဘယ်သူမှ သင့်လစာကနေ ဖြတ်တောက်ခံရမှာ မဟုတ်ပါဘူး။",
+    ben_label:"ဘာကြောင့် ThaiHelper လဲ",ben_title:"အိမ်တွင်းကျွမ်းကျင်ပညာရှင်များအတွက် တည်ဆောက်ထားသည်",
+    ben_sub:"ရိုးရာရွေးချယ်စရာတွေက ဈေးကြီးပြီး မရှင်းလင်းဘူး။ Facebook အဖွဲ့တွေက ရှုပ်ပွနေတယ်။ မင်း ပိုကောင်းတဲ့အရာတစ်ခုခုနဲ့ ထိုက်တန်တယ်။",
+    ben1_h:"သင့်အတွက် အခမဲ့ — အမြဲတမ်း",ben1_p:"ThaiHelper မှာရှိတဲ့ သင့်ရဲ့ပရိုဖိုင်ဟာ ထာဝရအခမဲ့ပါ။",
+    ben2_h:"မိသားစုအစစ်အမှန်များသာ",ben2_p:"အီးမေးလ်အတည်ပြုထားသောအကောင့်ရှိသော မိသားစုများသာ သင့်ထံဆက်သွယ်နိုင်ပါသည်။ spam မရှိ၊ အချိန်ဖြုန်းတီးခြင်းမရှိပါ။",
+    ben3_h:"ထိုင်းနှင့် နိုင်ငံတကာ မိသားစုများ",ben3_p:"ဥရောပ၊ အမေရိကန်၊ ရုရှားနှင့် အခြားနိုင်ငံများမှ ထိုင်းမိသားစုများနှင့် နိုင်ငံခြားသားများနှင့်အတူ အလုပ်လုပ်ပါ။",
+    ben4_h:"သင့်ရဲ့ဂုဏ်သတင်းကိုတည်ဆောက်ပါ",ben4_p:"အလုပ်တစ်ခုပြီးတိုင်း သုံးသပ်ချက်များ ရယူပါ။ ကောင်းမွန်သော သုံးသပ်ချက်များက သင့်အား အလုပ်ပိုမိုရရှိရန် ကူညီပေးပါသည်။",
+    ben5_h:"သင်နေထိုင်သည့်နေရာတွင် အလုပ်လုပ်ပါ",ben5_p:"ဘန်ကောက်၊ ချင်းမိုင်၊ ဖူးခက်၊ ပတ္တရား၊ Koh Samui — သင့်မြို့တွင် အလုပ်အကိုင်များကို ရှာဖွေပါ။",
+    ben6_h:"သင်ထိန်းချုပ်နိုင်သည်",ben6_p:"သင့်ကိုယ်ပိုင်ဈေးနှုန်းနှင့် အချိန်ဇယားကို သတ်မှတ်ပါ။ သင်လိုချင်သော အလုပ်များကိုသာ ရယူပါ။",
+    cat_label:"ဝန်ဆောင်မှုအမျိုးအစားများ",cat_title:"ဘယ်သူတွေ မှတ်ပုံတင်နိုင်လဲ။",
+    cat_sub:"အိမ်ထောင်စုဝန်ထမ်းများ၊ ကျူရှင်ဆရာများ၊ ဆရာများနှင့် အခြားအရာများ — အားလုံးကို ကြိုဆိုပါသည်။",
+    cat1:"အိမ်အကူနှင့် ကလေးထိန်း",cat2:"အိမ်အကူနှင့် သန့်ရှင်းရေးဝန်ထမ်း",cat3:"ကိုယ်ပိုင်စားဖိုမှူးနှင့်ချက်ပြုတ်သူ",
+    cat4:"ယာဉ်မောင်းနှင့် ယာဉ်မောင်း",cat5:"ဥယျာဉ်မှူးနှင့် ရေကူးကန် စောင့်ရှောက်မှု",cat6:"သက်ကြီးရွယ်အို စောင့်ရှောက်ရေးနှင့် ပြုစုစောင့်ရှောက်သူ",cat7:"ကျူရှင်ဆရာနှင့် ဆရာ/မ",cat8:"အိမ်မွေးတိရစ္ဆာန်ထိန်းနှင့် ခွေးလမ်းလျှောက်သူ",
+    vid_label:"လက်တွေ့မှာ ကြည့်ပါ",vid_title:"တကယ့်လူတွေ။ တကယ့်အလုပ်တွေ။",
+    vid_sub:"ThaiHelper ဘယ်လိုအလုပ်လုပ်လဲဆိုတာ ကြည့်ပါ — မှတ်ပုံတင်ခြင်းမှသည် သင်၏ပထမဆုံးအလုပ်အထိ။",
+    vid1_title:"ThaiHelper မှ ကြိုဆိုပါတယ်",vid1_sub:"ကျွန်ုပ်တို့၏ တည်ထောင်သူထံမှ အမြန်မိတ်ဆက်စကား",vid1_badge:"🇬🇧 အင်္ဂလိပ်",
+    vid2_title:"วิธีสมัครงาน (မှတ်ပုံတင်နည်း)",vid2_sub:"ဝန်ဆောင်မှုပေးသူများအတွက် အဆင့်ဆင့်လမ်းညွှန်",vid2_badge:"🇵🇭 ဖိလစ်ပိုင် · 🇹🇭 ထိုင်း",
+    vid3_title:"ဝန်ဆောင်မှုပေးသူ ဇာတ်လမ်းများ",vid3_sub:"မကြာမီလာမည် — ကျွန်ုပ်တို့၏အသိုင်းအဝိုင်းမှ သတင်းကြားပါ",vid3_badge:"🎬 မကြာမီလာမည်",
+    cta_title:"ထိုင်းနိုင်ငံမှာ သင့်ရဲ့အလုပ်အကိုင်ကို စတင်ဖို့ အဆင်သင့်ဖြစ်ပြီလား။",
+    cta_sub:"သင့်ရဲ့ အခမဲ့ပရိုဖိုင်ကို ဖန်တီးပြီး မိသားစုတွေက သင့်ကို ရှာဖွေနိုင်အောင် လုပ်ပေးပါ။",
+    cta_btn1:"ယခုပဲ မှတ်ပုံတင်ပါ - အခမဲ့",cta_btn2:"ပိုမိုသိရှိရန်",
+    footer_desc:"ထိုင်းနိုင်ငံရှိ မိသားစုများနှင့် လွတ်လပ်သော ဝန်ဆောင်မှုပေးသူများကို ချိတ်ဆက်ပေးသည့် အခမဲ့ပလက်ဖောင်း။",
+    footer_app: "အခမဲ့အက်ပ်ကို ရယူပါ",
+    footer_disclaimer:"ThaiHelper.app ကို အခမဲ့အသုံးပြုနိုင်ပါသည်။ ကျွန်ုပ်တို့သည် အလုပ်ခန့်ထားရေးအေဂျင်စီမဟုတ်သလို အလုပ်နေရာချထားရေးဝန်ဆောင်မှုများကိုလည်း မပေးဆောင်ပါ။ ထိုင်းအလုပ်သမားနှင့် လူဝင်မှုကြီးကြပ်ရေးဥပဒေများကို လိုက်နာခြင်းသည် အသုံးပြုသူများ၏ တစ်ဦးတည်းသောတာဝန်ဖြစ်သည်။",
+    footer_product:"ထုတ်ကုန်",footer_company:"ကုမ္ပဏီ",footer_legal:"ဥပဒေရေးရာ",
+    footer_find:"အကျိုးကျေးဇူးများ",footer_hire:"အမျိုးအစားများ",footer_pricing:"ဈေးနှုန်း",footer_employers:"မိသားစုများအတွက်",footer_wizard:"အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်",footer_directory:"ကျွမ်းကျင်သူလမ်းညွှန်",
+    footer_contact:"ကြှနျုပျတို့ကိုဆကျသှယျရနျ",footer_line:"လိုင်း",footer_about:"ကြှနျုပျတို့အကွောငျး", footer_press: "သတင်းစာ",footer_faq:"အမြဲမေးလေ့ရှိသောမေးခွန်းများ",
+    footer_privacy:"ကိုယ်ရေးအချက်အလက်မူဝါဒ",footer_terms:"ဝန်ဆောင်မှုစည်းကမ်းချက်များ",
+  },
 };
 
 // Sample profiles for the landing-page preview. Shape mirrors the live
@@ -279,8 +338,8 @@ export default function Home({ initialRecentHelpers = null, initialTotalHelpers 
           {(() => {
             const navItems = [
               { href: '/employers',           label: t.nav_employers },
-              { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : 'Work Permit Wizard' },
-              { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : 'Expert Directory' },
+              { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : lang === 'my' ? "အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်" : 'Work Permit Wizard' },
+              { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : lang === 'my' ? "ကျွမ်းကျင်သူလမ်းညွှန်" : 'Expert Directory' },
               { href: '/about',               label: t.nav_about },
               { href: '/faq',                 label: t.nav_faq },
               { href: '/blog',                label: t.nav_blog },
@@ -362,13 +421,13 @@ export default function Home({ initialRecentHelpers = null, initialTotalHelpers 
                 <div className="hidden lg:block h-10 flex-shrink-0"></div>
                 <div className="relative z-10 bg-white rounded-3xl p-6 sm:p-7 shadow-2xl shadow-on-background/10 border border-gray-100 flex-1 flex flex-col">
                   <div className="flex justify-between items-center pb-4 border-b border-gray-100 flex-shrink-0">
-                    <span className="font-bold text-sm sm:text-base font-headline text-on-background">{lang === 'th' ? 'สมาชิกใหม่ล่าสุด' : 'Recently joined'}</span>
+                    <span className="font-bold text-sm sm:text-base font-headline text-on-background">{lang === 'th' ? 'สมาชิกใหม่ล่าสุด' : lang === 'my' ? "မကြာသေးမီက ပါဝင်ခဲ့သည်" : 'Recently joined'}</span>
                     <span className="flex items-center gap-2 text-xs font-semibold text-emerald-600">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                       </span>
-                      {lang === 'th' ? 'สด' : 'Live'}
+                      {lang === 'th' ? 'สด' : lang === 'my' ? "ယခု အပ်ဒိတ်လုပ်နေသည်" : 'Live'}
                     </span>
                   </div>
 
@@ -533,7 +592,7 @@ export default function Home({ initialRecentHelpers = null, initialTotalHelpers 
                     t={{
                       card_exp: t.preview_exp,
                       card_verified: (t.preview_badge || '').replace(/^✓\s*/, ''),
-                      card_phone_verified: lang === 'th' ? 'โทร' : 'Phone',
+                      card_phone_verified: lang === 'th' ? 'โทร' : lang === 'my' ? "ဖုန်း" : 'Phone',
                       card_signin: t.preview_signin,
                       card_signin_btn: t.preview_signin_btn,
                     }}
@@ -766,7 +825,7 @@ export default function Home({ initialRecentHelpers = null, initialTotalHelpers 
           className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-[#06C755] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all group"
         >
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-          <span className="hidden sm:inline font-semibold text-sm whitespace-nowrap">{lang === 'th' ? 'แชทกับเรา' : 'Chat on LINE'}</span>
+          <span className="hidden sm:inline font-semibold text-sm whitespace-nowrap">{lang === 'th' ? 'แชทกับเรา' : lang === 'my' ? "LINE မှာ စကားပြောပါ" : 'Chat on LINE'}</span>
         </a>
 
         <CookieBanner lang={lang} />
@@ -785,10 +844,12 @@ function CookieBanner({ lang }) {
       <span className="text-sm">
         {lang === 'th'
           ? <>เราใช้ local storage เพื่อบันทึกการตั้งค่าภาษาเท่านั้น ไม่มีการติดตาม อ่าน <Link href="/privacy" className="text-inverse-primary hover:underline">นโยบายความเป็นส่วนตัว</Link></>
+          : lang === 'my'
+          ? <>ကျွန်ုပ်တို့သည် သင်၏ဘာသာစကားဦးစားပေးမှုကို မှတ်မိရန်အတွက်သာ ဒေသတွင်းသိုလှောင်မှုကို အသုံးပြုပါသည် — ခြေရာခံခြင်း မရှိပါ။ ကျွန်ုပ်တို့၏ <Link href="/privacy" className="text-inverse-primary hover:underline">ကိုယ်ရေးအချက်အလက်မူဝါဒ</Link> ကို ဖတ်ရှုပါ။</>
           : <>We only use local storage to remember your language preference — no tracking. Read our <Link href="/privacy" className="text-inverse-primary hover:underline">Privacy Policy</Link>.</>
         }
       </span>
-      <button className="px-6 py-2 rounded-full bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container transition-colors whitespace-nowrap" onClick={accept}>{lang === 'th' ? 'รับทราบ' : 'Got it'}</button>
+      <button className="px-6 py-2 rounded-full bg-primary text-on-primary font-semibold text-sm hover:bg-primary-container transition-colors whitespace-nowrap" onClick={accept}>{lang === 'th' ? 'รับทราบ' : lang === 'my' ? "နားလည်ပြီ" : 'Got it'}</button>
     </div>
   );
 }

@@ -16,6 +16,7 @@ export const PLAY_STORE_URL =
 const COPY = {
   en: { label: 'Get ThaiHelper on Google Play' },
   th: { label: 'ดาวน์โหลด ThaiHelper บน Google Play' },
+  my: { label: "Google Play မှာ ThaiHelper ကို ရယူလိုက်ပါ" },
 };
 
 export default function PlayStoreBadge({ lang = 'en', className = '' }) {

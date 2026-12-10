@@ -245,7 +245,7 @@ export default function HelperCard({
             <div className="mt-2 flex flex-wrap gap-1.5">
               {helper.hasCertificates && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">
-                  📄 {lang === 'th' ? 'มีใบรับรอง' : 'Certificates'}
+                  📄 {lang === 'th' ? 'มีใบรับรอง' : lang === 'my' ? "လေ့ကျင့်ရေးလက်မှတ်များ" : 'Certificates'}
                 </span>
               )}
               {helper.referenceCount > 0 && (
@@ -282,7 +282,7 @@ export default function HelperCard({
           {helper.additionalCities && (() => {
             const extras = formatAdditionalCities(helper.additionalCities, helper.city);
             if (!extras) return null;
-            const alsoLabel = lang === 'th' ? 'ทำงานที่' : 'also';
+            const alsoLabel = lang === 'th' ? 'ทำงานที่' : lang === 'my' ? "လည်း" : 'also';
             return (
               <div className="text-xs text-gray-500 mt-0.5">
                 <span className="text-gray-400">↳ {alsoLabel}:</span> {extras}
@@ -297,8 +297,8 @@ export default function HelperCard({
             const ts = helper.lastActiveAt || helper.createdAt;
             const isActive = !!helper.lastActiveAt;
             const label = isActive
-              ? (lang === 'th' ? 'ใช้งานล่าสุด' : 'Last active')
-              : (lang === 'th' ? 'เข้าร่วมเมื่อ' : 'Joined');
+              ? (lang === 'th' ? 'ใช้งานล่าสุด' : lang === 'my' ? "နောက်ဆုံးတက်ကြွသော" : 'Last active')
+              : (lang === 'th' ? 'เข้าร่วมเมื่อ' : lang === 'my' ? "ဝင်ရောက်သည့်ရက်စွဲ" : 'Joined');
             return (
               <div className="text-xs text-gray-400 mt-1">
                 🕐 {label} {relativeTime(ts, lang)}
@@ -344,18 +344,18 @@ export default function HelperCard({
             if (!short) return null;
             return (
               <span className="px-2 py-1 rounded-md bg-amber-100 text-amber-900 font-medium">
-                📅 {lang === 'th' ? 'รับงานระยะสั้น' : 'Short jobs OK'}
+                📅 {lang === 'th' ? 'รับงานระยะสั้น' : lang === 'my' ? "ရေတိုအလုပ်တွေ အဆင်ပြေပါတယ်" : 'Short jobs OK'}
               </span>
             );
           })()}
           {helper.wpStatus === 'thai_national' && (
             <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 font-medium">
-              🇹🇭 {lang === 'th' ? 'คนไทย' : 'Thai National'}
+              🇹🇭 {lang === 'th' ? 'คนไทย' : lang === 'my' ? "ထိုင်းအမျိုးသား" : 'Thai National'}
             </span>
           )}
           {helper.wpStatus === 'valid_wp' && (
             <span className="px-2 py-1 rounded-md bg-blue-100 text-blue-800 font-medium">
-              ✅ {lang === 'th' ? 'มีใบอนุญาตทำงาน' : 'Work Permit'}
+              ✅ {lang === 'th' ? 'มีใบอนุญาตทำงาน' : lang === 'my' ? "အလုပ်လုပ်ခွင့်ပါမစ်" : 'Work Permit'}
             </span>
           )}
         </div>

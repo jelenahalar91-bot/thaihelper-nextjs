@@ -529,6 +529,237 @@ const T = {
     emp_profile_jobs: 'งานที่เปิดรับ',
     profile_location: 'สถานที่',
   },
+  my: {
+    page_title: "ဒိုင်ခွက် – ThaiHelper",
+    loading: "သင့်ဒက်ရှ်ဘုတ်ကို တင်နေသည်...",
+    logout: "ထွက်ရန်",
+    // Tabs
+    tab_dashboard: "ဒက်ရှ်ဘုတ်",
+    tab_messages: "မက်ဆေ့ချ်များ",
+    tab_profile: "ပရိုဖိုင်",
+    // Nav
+    nav_help: "ကူညီကြပါ",
+    menu_profile: "ပရိုဖိုင်",
+    menu_settings: "ဆက်တင်များ",
+    menu_directory: "ကျွမ်းကျင်သူလမ်းညွှန်",
+    // Availability toggle
+    avail_title: "သင့်ရရှိနိုင်မှု",
+    avail_subtitle: "အလုပ်နဲ့ပတ်သက်ပြီး မိသားစုတွေကို ဆက်သွယ်လို့ရမလားဆိုတာ ပြောပြပါ။",
+    avail_hint_available: "မိသားစုများသည် သင့်ပရိုဖိုင်ကို မြင်နိုင်ပြီး အလုပ်အကိုင်များအကြောင်း မက်ဆေ့ချ်ပို့နိုင်ပါသည်။",
+    avail_hint_open_to_offers: "“ကမ်းလှမ်းချက်များကို ဖွင့်လှစ်ထားပါသည်” ဟု အမှတ်အသားပြုထားဆဲဖြစ်ပြီး မိသားစုများက သင့်ထံ မက်ဆေ့ချ်ပို့နိုင်ပါသည်။",
+    avail_hint_working: "“အလုပ်လုပ်နေသည်” ဟု စာရင်းသွင်းထားဆဲဖြစ်ပြီး တံဆိပ်ကပ်ထားဆဲဖြစ်သည် — မိသားစုများသည် သင့်ထံ မက်ဆေ့ခ်ျပို့နိုင်ဆဲဖြစ်သည်။",
+    avail_hint_hidden: "မိသားစုများထံမှ သင့်ပရိုဖိုင်ကို ဝှက်ထားသည်။ မက်ဆေ့ချ်အသစ်များနှင့် အီးမေးလ်များ မရှိပါ။ အလုပ်တစ်ခု ထပ်မံလိုအပ်သည့်အခါတိုင်း \"အလုပ်ရှာဖွေနေသည်\" သို့ ပြန်ပြောင်းပါ။",
+    avail_hidden_banner: "သင့်ပရိုဖိုင်ကို ဝှက်ထားသည် — မိသားစုများက သင့်ကို မမြင်နိုင်၊ မက်ဆေ့ချ်ပို့၍မရပါ၊ ထို့အပြင် ကျွန်ုပ်တို့သည်လည်း အီးမေးလ်ပို့မည်မဟုတ်ပါ။ သင့်အကောင့်နှင့် သင့်မက်ဆေ့ချ်များကို သိမ်းဆည်းထားမည်ဖြစ်သည်။ အချိန်မရွေး အွန်လိုင်းပြန်ဝင်ရန် အထက်ပါ “အလုပ်ရှာဖွေနေသည်” ကို နှိပ်ပါ။",
+    notify_title: "အီးမေးလ်အကြောင်းကြားချက်များ",
+    notify_label: "မက်ဆေ့ချ်အသစ်တစ်ခုရရှိပါက ကျွန်ုပ်ထံ အီးမေးလ်ပို့ပါ",
+    notify_hint: "အလုပ်ရှင်တစ်ဦးမှ သင့်ထံ စာရေးသည့်အခါ ကျွန်ုပ်တို့ အီးမေးလ်ပို့ပေးပါမည်။ အီးမေးလ်တိုင်းရှိ လင့်ခ်မှ အချိန်မရွေး စာရင်းသွင်းမှု ရပ်ဆိုင်းနိုင်ပါသည်။",
+    notify_saving: "သိမ်းဆည်းနေသည်…",
+    notify_saved: "သိမ်းဆည်းပြီးပါပြီ",
+    menu_dashboard: "ဒက်ရှ်ဘုတ်",
+    // Dashboard
+    dash_hi_morning: "မင်္ဂလာနံနက်ခင်းပါ",
+    dash_hi_afternoon: "မင်္ဂလာနေ့လည်ခင်းပါ",
+    dash_hi_evening: "မင်္ဂလာညနေခင်းပါ",
+    dash_subtitle_live: "သင့်ပရိုဖိုင်ကို တိုက်ရိုက်ကြည့်ရှုနိုင်ပါပြီ — မိသားစုများက သင့်ကို ယခုချက်ချင်း ရှာဖွေနိုင်ပါသည်။",
+    dash_subtitle_incomplete: "နီးပြီ — မိသားစုများက သင့်ကို ရှာဖွေတွေ့ရှိနိုင်ရန် သင့်ပရိုဖိုင်ကို အပြီးသတ်ပါ။",
+    dash_status: "ပရိုဖိုင် အခြေအနေ",
+    dash_status_active: "တိုက်ရိုက်ထုတ်လွှင့်မှု",
+    dash_status_review: "ပြန်လည်သုံးသပ်နေဆဲ",
+    dash_stat_messages: "မက်ဆေ့ချ်များ",
+    dash_stat_documents: "စာရွက်စာတမ်းများ",
+    dash_stat_references: "ကိုးကားချက်များ",
+    dash_stat_unread: "မဖတ်ရသေးသော",
+    dash_tip_title: "ပရိုဖိုင် ပြည့်စုံမှု",
+    dash_tip_text: "ပရိုဖိုင်အပြည့်အစုံ (ဓာတ်ပုံ၊ အတ္ထုပ္ပတ္တိ၊ လက်မှတ်များ) ရှိသော အကူအညီပေးသူများသည် မိသားစုများထံမှ ဆက်သွယ်ရန် တောင်းဆိုမှု ၃ ဆ ပိုမိုရရှိမည်ဖြစ်သည်။",
+    dash_tip_btn: "ပရိုဖိုင်ကို တည်းဖြတ်ပါ",
+    dash_promo_title: "ပိုမိုမြန်ဆန်စွာ သတိပြုမိလာစေရန်",
+    dash_promo_tip1: "ဖော်ရွေသော ပရိုဖိုင်ဓာတ်ပုံ ထည့်ပါ",
+    dash_promo_tip2: "သင့်အကြောင်း အတ္ထုပ္ပတ္တိတိုတိုရေးပါ",
+    dash_promo_tip3: "လက်မှတ်များနှင့် ရည်ညွှန်းချက်များကို အပ်လုဒ်လုပ်ပါ",
+    dash_promo_cta: "ကျွန်ုပ်၏ပရိုဖိုင်ကို ပိုမိုကောင်းမွန်အောင်ပြုလုပ်ပါ",
+    // Messages
+    msg_title: "သင့်ရဲ့ မက်ဆေ့ချ်တွေ",
+    msg_empty_icon: '💬',
+    msg_empty_title: "မက်ဆေ့ချ်များ မရှိသေးပါ",
+    msg_empty_text: "မိသားစုများက သင့်ထံ ဆက်သွယ်သောအခါ ၎င်းတို့၏ မက်ဆေ့ချ်များကို ဤနေရာတွင် ပေါ်လာပါမည်။",
+    msg_coming_title: "မကြာမီလာမည်",
+    msg_coming_features: [
+      "မိသားစုများမှ တိုက်ရိုက်သတင်းစကားများ",
+      "အလုပ်အကိုင်ကမ်းလှမ်းချက်များနှင့် အင်တာဗျူးတောင်းဆိုမှုများ",
+      "အချိန်ဇယားညှိနှိုင်းခြင်း",
+      "တွန်းပို့အကြောင်းကြားချက်များ",
+    ],
+    // Profile
+    verified: "အတည်ပြုပြီး",
+    not_verified: "အတည်မပြုရသေးပါ",
+    verify_banner: "သင့်ပရိုဖိုင်ကို အသက်သွင်းရန် သင့်အီးမေးလ်ကို စစ်ဆေးပြီး အတည်ပြုချက်လင့်ခ်ကို နှိပ်ပါ။",
+    verify_resend: "အီးမေးလ်ပြန်ပို့ပါ",
+    ref_label: "ကိုးကားချက်",
+    edit_btn: "ပရိုဖိုင်ကို တည်းဖြတ်ပါ",
+    save_btn: "ပြောင်းလဲမှုများကို သိမ်းဆည်းပါ",
+    saving: "သိမ်းဆည်းနေသည်...",
+    cancel_btn: "ပယ်ဖျက်ရန်",
+    saved_msg: "ပရိုဖိုင်ကို အောင်မြင်စွာ အပ်ဒိတ်လုပ်လိုက်ပါပြီ။",
+    error_save: "ပြောင်းလဲမှုများကို သိမ်းဆည်း၍မရပါ။ ထပ်မံကြိုးစားပါ။",
+    section_personal: "ကိုယ်ပိုင်သတင်းအချက်အလက်များ",
+    section_work: "အလုပ်နှင့် အတွေ့အကြုံ",
+    section_contact: "ဆက်သွယ်ရန်အချက်အလက်များ",
+    label_name: "အမည်",
+    label_age: "အသက်အရွယ်",
+    label_city: "မြို့",
+    label_area: "ဧရိယာ / ခရိုင်",
+    label_extra_cities: "တွင်လည်း ရရှိနိုင်ပါသည်",
+    extra_cities_hint: "ရွေးချယ်နိုင်သည် — အခြားနေရာ ၅ ခုအထိ ကောက်ယူပါ။",
+    extra_cities_max: "အများဆုံး နောက်ထပ်နေရာ ၅ ခု။",
+    label_category: "အမျိုးအစား",
+    label_skills: "ကျွမ်းကျင်မှုများ",
+    label_experience: "အတွေ့အကြုံ",
+    label_languages: "ဘာသာစကားများ",
+    label_wp: "အလုပ်လုပ်ခွင့် အခြေအနေ",
+    wp_optional: "(ရွေးချယ်နိုင်သည်)",
+    wp_ph: "— လိုချင်ရင် ရွေးပါ —",
+    wp_hint: "ဒါက ရွေးချယ်နိုင်ပါတယ်။ သင့်အဖြေကို မိသားစုတွေက သင့်ကိုရှာတွေ့နိုင်အောင် ကူညီပေးဖို့အတွက်သာ အသုံးပြုပါတယ်။",
+    label_gender: "ကျား၊မ",
+    gender_ph: "— ရွေးချယ်ပါ —",
+    gender_hint: "မိသားစုများသည် အခန်းကဏ္ဍတစ်ခုအတွက် အမျိုးသမီးတစ်ဦး သို့မဟုတ် အမျိုးသားတစ်ဦးကို သီးသန့်ရှာဖွေလေ့ရှိသည် — ၎င်းသည် ၎င်းတို့အား သင့်အား ရှာတွေ့ရန် ကူညီပေးသည်။",
+    label_nationality: "နိုင်ငံသားဖြစ်မှု",
+    nat_ph: "— နိုင်ငံသား ရွေးချယ်ပါ —",
+    nat_hint: "အလုပ်လုပ်ခွင့်လိုအပ်ချက်များကို ဆုံးဖြတ်ရန်နှင့် မိသားစုများကို သင့်တော်သောကိုက်ညီမှုကို ရှာဖွေရန် ကူညီရန်အတွက် အသုံးပြုသည်။",
+    label_rate: "တစ်နာရီလျှင် နှုန်းထား",
+    label_durations: "သင်လက်ခံသောအလုပ်ကြာချိန်များ",
+    dur_hint: "မိသားစုများသည် ဤအရာဖြင့် စစ်ထုတ်ပါ — သင်သွားမည့် အရှည်တိုင်းကို အမှန်ခြစ်ပါ။",
+    label_education: "ပညာရေး",
+    label_certificates: "လက်မှတ်များ",
+    label_bio: "ကိုယ့်အကြောင်း",
+    label_phone: "ဖုန်း",
+    label_whatsapp: 'WhatsApp',
+    label_email: "အီးမေးလ်",
+    photo_size_err: "ဓာတ်ပုံသည် 5 MB ထက် သေးငယ်ရမည်။",
+    crop_title: "သင့်ဓာတ်ပုံကို နေရာချပါ",
+    crop_hint: "သင့်မျက်နှာကို စက်ဝိုင်းအလယ်တွင် ထားရှိရန် ဆွဲယူ၍ ဇူးမ်ဆွဲပါ။",
+    crop_zoom: "ဇူးမ်",
+    crop_cancel: "ပယ်ဖျက်ရန်",
+    crop_confirm: "ဓာတ်ပုံကိုသုံးပါ",
+    not_set: "မသတ်မှတ်ရသေးပါ",
+    yes: "ဟုတ်ကဲ့",
+    no: "မဟုတ်ပါ",
+    chars: "ဇာတ်ကောင်များ",
+    login_required: "သင့်ဒက်ရှ်ဘုတ်ကိုကြည့်ရှုရန် ကျေးဇူးပြု၍ လော့ဂ်အင်ဝင်ပါ။",
+    login_btn: "အကောင့်ဝင်ရန်သို့ သွားပါ",
+    back_home: "← အိမ်သို့ပြန်သွားပါ",
+    // Documents
+    doc_title: "စာရွက်စာတမ်းများနှင့် အသိအမှတ်ပြုလက်မှတ်များ",
+    doc_upload: "စာရွက်စာတမ်းကို အပ်လုဒ်လုပ်ပါ",
+    doc_uploading: "အပ်လုဒ်လုပ်နေသည်...",
+    doc_empty: "သင့်ပရိုဖိုင်ကို အားကောင်းစေရန်အတွက် လက်မှတ်များ၊ ID များ သို့မဟုတ် ရည်ညွှန်းစာများကို အပ်လုဒ်လုပ်ပါ။",
+    doc_type_certificate: "လက်မှတ်",
+    doc_type_id: "မှတ်ပုံတင်စာရွက်စာတမ်း",
+    doc_type_reference: "ရည်ညွှန်းစာ",
+    doc_type_resume: "CV / ကိုယ်ရေးရာဇဝင်အကျဉ်း",
+    doc_type_other: "အခြား",
+    doc_delete_confirm: "ဤစာရွက်စာတမ်းကို ဖျက်မလား။",
+    doc_max_size: "အများဆုံး ၁၀ MB · PDF၊ JPG၊ PNG၊ WEBP",
+    // References
+    ref_title: "ပရော်ဖက်ရှင်နယ် ကိုးကားချက်များ",
+    ref_add: "ကိုးကားချက်ထည့်ပါ",
+    ref_empty: "မိသားစုများနှင့် ယုံကြည်မှုတည်ဆောက်ရန်အတွက် ယခင်အလုပ်ရှင်များထံမှ ကိုးကားချက်များကို ထည့်ပါ။",
+    ref_name: "အမည်",
+    ref_relationship: "ဆက်ဆံရေး",
+    ref_contact: "ဆက်သွယ်ရန် အချက်အလက်",
+    ref_text: "ကိုးကားစာသား",
+    ref_rel_employer: "အလုပ်ရှင်",
+    ref_rel_colleague: "လုပ်ဖော်ကိုင်ဖက်",
+    ref_rel_trainer: "သင်တန်းဆရာ",
+    ref_rel_other: "အခြား",
+    ref_save: "သိမ်းဆည်းပါ",
+    ref_cancel: "ပယ်ဖျက်ရန်",
+    ref_delete_confirm: "ဤကိုးကားချက်ကို ဖျက်ပစ်မလား။",
+    // Messaging
+    msg_no_conv: "စကားပြောဆိုမှုများ မရှိသေးပါ",
+    msg_no_conv_text: "မိသားစုများက သင့်ထံ ဆက်သွယ်သောအခါ ၎င်းတို့၏ မက်ဆေ့ချ်များကို ဤနေရာတွင် ပေါ်လာပါမည်။",
+    msg_back: "နောက်သို့",
+    msg_placeholder: "မက်ဆေ့ချ်တစ်ခု ရိုက်ထည့်ပါ...",
+    msg_send: "ပို့ပါ",
+    msg_show_original: "မူရင်းကို ပြပါ",
+    msg_show_translated: "ဘာသာပြန်ဆိုထားသည်များကို ပြပါ",
+    msg_join_video_call: "ဗီဒီယိုခေါ်ဆိုမှုတွင် ပါဝင်ပါ",
+    msg_offplatform_title: "အလုပ်အသေးစိတ်အချက်အလက်များကို ဤချတ်တွင် သိမ်းဆည်းထားပါ",
+    msg_offplatform_body: "ဖုန်းနံပါတ်များ လဲလှယ်ခြင်းကို ခွင့်ပြုပါသည်။ သို့သော် အခြားနေရာတွင် သင်သဘောတူထားသည်များသည် ဤနေရာတွင် မှတ်တမ်းမချန်ထားခဲ့ပါ၊ ထို့ကြောင့် သင်တို့နှစ်ဦးစလုံး ကတိပေးထားသည့်အရာကို နောက်မှပြသနိုင်မည်မဟုတ်ပါ - တစ်စုံတစ်ခု မှားယွင်းသွားပါက ကျွန်ုပ်တို့ ကူညီနိုင်မည်မဟုတ်ပါ။ ချတ်တွင် ကမ်းလှမ်းချက်များ၊ နှုန်းထားများနှင့် ရက်စွဲများကို သိမ်းဆည်းထားပါ။",
+    msg_offplatform_confirm_title: "သင်သည် ဆက်သွယ်ရန် အသေးစိတ်အချက်အလက်များကို မျှဝေနေသည်",
+    msg_offplatform_confirm_body: "အဲဒါကို ခွင့်ပြုထားပြီး လူအတော်များများလည်း လုပ်ကြပါတယ်။ အလုပ်ရဲ့ နှုန်းထားတွေ၊ ရက်စွဲတွေနဲ့ သင်သဘောတူတာတွေကို ဒီချတ်မှာ သိမ်းထားလိုက်ရုံပါပဲ။ ဒါမှ နှစ်ယောက်စလုံး မှတ်တမ်းတစ်ခု သိမ်းထားနိုင်မှာပါ။",
+    msg_offplatform_confirm_send: "ပို့ပါ",
+    msg_offplatform_confirm_cancel: "ချတ်ထဲမှာ သိမ်းထားပါ",
+    msg_unread: "မဖတ်ရသေးသော",
+    msg_translation_failed: '',
+    msg_too_long: "မက်ဆေ့ချ်သည် အလွန်ရှည်သည် (အများဆုံး စာလုံး {n} လုံး)။",
+    msg_send_error: "မက်ဆေ့ချ်ပို့၍မရပါ။ ထပ်ကြိုးစားပါ။",
+    msg_delete_error: "စကားဝိုင်းကို ဖျက်၍မရပါ။ ထပ်ကြိုးစားပါ။",
+    msg_load_older: "မက်ဆေ့ချ်အဟောင်းများကို တင်ပါ",
+    msg_loading_older: "တင်နေသည်…",
+    err_profile_hidden: "သင့်ပရိုဖိုင်ကို ဝှက်ထားသောကြောင့် သင်သည် ချတ်အသစ်များ စတင်၍မရပါ။ သင်၏ရှိပြီးသား စကားဝိုင်းများသည် အလုပ်လုပ်နေဆဲဖြစ်သည်။ မိသားစုများကို ဆက်သွယ်ရန် သင့်ပရိုဖိုင်ကို ပြန်လည်မြင်သာအောင် ပြုလုပ်ပါ။",
+    msg_empty_title: "{name} ကို နှုတ်ဆက်လိုက်ပါ 👋",
+    msg_empty_hint: "စကားဝိုင်းစတင်ရန် သင့်ပထမဆုံးပြန်ကြားချက်ကို ပို့ပါ။",
+    msg_delete: "စကားဝိုင်းကို ဖျက်ပါ",
+    msg_delete_confirm: "ဖျက်မလား။",
+    msg_delete_yes: "ဟုတ်ကဲ့",
+    msg_delete_no: "မဟုတ်ပါ",
+    msg_contact_blocked: "သင့်လုံခြုံရေးအတွက် မက်ဆေ့ချ်များတွင် ဖုန်းနံပါတ်များ၊ အီးမေးလ်များ သို့မဟုတ် လင့်ခ်များကို မျှဝေခြင်းမပြုပါနှင့်။ ဤနည်းဖြင့် စကားဝိုင်းကို ဤနေရာတွင်ထားပါ - နှစ်ဖက်စလုံးကို ဤနည်းဖြင့် ကာကွယ်ထားပါသည်။",
+    msg_verify_required_title: "မက်ဆေ့ဂျ်ပို့ရန် သင့်အီးမေးလ်ကို အတည်ပြုပါ",
+    msg_verify_required_body: "သင့်အီးမေးလ်ကို အတည်ပြုပြီးသည်နှင့် သင့်ပရိုဖိုင်သည် မိသားစုများထံသာ ပေါ်လာမည်ဖြစ်ပြီး ထို့နောက်တွင် သင်သည် မက်ဆေ့ချ်များ ပေးပို့နိုင်ပါသည်။",
+    err_contact_spam: "လုံခြုံရေးအတွက်၊ ဆက်သွယ်ရန်အသေးစိတ်အချက်အလက်များကို ကန့်သတ်ထားသော ချတ်အရေအတွက်တွင်သာ မျှဝေနိုင်ပါသည်။ ဤအချက်ကို မေးမြန်းရန်လိုအပ်ပါက ပံ့ပိုးမှုဌာနကို ဆက်သွယ်ပါ။",
+    err_blocked_contact: "ဤဆက်သွယ်ရန်အသေးစိတ်အချက်အလက်သည် လိမ်လည်မှုလုပ်ဆောင်ချက်အတွက် ကျွန်ုပ်တို့ပိတ်ဆို့ထားသော အကောင့်နှင့်သက်ဆိုင်သောကြောင့် သင့်မက်ဆေ့ချ်ကို မပို့ခဲ့ပါ။ သင့်ကိုယ်ပိုင် LINE သို့မဟုတ် ဖုန်းနံပါတ်ကို မျှဝေရန် ရည်ရွယ်ပါက၊ သင်ကူးယူထားသော ဖုန်းနံပါတ်မှန်ကန်ကြောင်း စစ်ဆေးပါ။",
+    // Says the family cannot be reached, never that it is blocked or
+    // suspended — another account's moderation state is not hers to receive.
+    // Not her fault and not her problem to fix, so it does not ask her to do
+    // anything: it just stops her waiting for a reply that cannot come.
+    err_recipient_unavailable: "ဒီမိသားစုဟာ လောလောဆယ်မှာ မက်ဆေ့ချ်တွေကို လက်ခံရယူနိုင်ခြင်းမရှိတဲ့အတွက် သင့်ရဲ့မက်ဆေ့ချ်ကို မပို့နိုင်ခဲ့ပါဘူး။ ဒါဟာ သင်နဲ့ ဘာမှမဆိုင်ပါဘူး — သူတို့ပြန်လာရင် နောက်မှ ပြန်ကြားချက်ရနိုင်ပါတယ်။",
+    err_outreach_limit: "မကြာသေးမီက သင်သည် ချတ်အသစ်များစွာကို စတင်ခဲ့သည်။ လူတိုင်း ဘေးကင်းစေရန်အတွက်၊ လက်ရှိစကားပြောဆိုမှုများတွင် ဆက်လက်လုပ်ဆောင်ပါ။ ဤကိစ္စကို မေးမြန်းရန်လိုအပ်ပါက ပံ့ပိုးမှုကို ဆက်သွယ်ပါ။",
+    err_outreach_limit_phone: "မကြာသေးမီက သင်သည် ချတ်အသစ်များစွာကို စတင်ခဲ့သည်။ သင့်ဖုန်းနံပါတ်ကို အတည်ပြုခြင်းဖြင့် ဤကန့်သတ်ချက်ကို မြှင့်တင်လိုက်သည် — ဤစာမျက်နှာရှိ “ဖုန်းအတည်ပြုခြင်း” သို့ ဆင်းသွားပါ၊ ၎င်းသည် နှစ်မိနစ်ကြာပါသည်။",
+    msg_verify_resend: "အတည်ပြုချက်အီးမေးလ်ကို ပြန်ပို့ပါ",
+    msg_verify_resent: "အတည်ပြုအီးမေးလ်ပို့ပြီးပါပြီ — သင့်ဝင်စာပုံးကို စစ်ဆေးပါ။",
+    msg_verify_resend_error: "အီးမေးလ်ကို ပြန်ပို့၍မရပါ။ နောက်မှ ထပ်ကြိုးစားပါ။",
+    msg_quick_replies_label: "အမြန်ပြန်ကြားချက်များ",
+    msg_quick_reply_1: "မင်္ဂလာပါ။ အလုပ်ကို ကျွန်တော်တွေ့ပြီး ခင်ဗျားရဲ့မိသားစုကို ကူညီဖို့ အရမ်းစိတ်ဝင်စားပါတယ်။ ဘာကိုရှာနေလဲဆိုတာ ပိုပြောပြပေးနိုင်မလား။",
+    msg_quick_reply_2: "မင်္ဂလာပါ။ ကျွန်တော်/ကျွန်မ အကူအညီပေးဖို့ အသင့်ရှိနေပါတယ်။ အချိန်ဇယားနဲ့ စတင်မယ့်ရက်ကို ပြောပြပေးနိုင်မလား။",
+    msg_quick_reply_3: "မင်္ဂလာပါ။ ပို့စ်အတွက် ကျေးဇူးတင်ပါတယ်။ ထိုင်းနိုင်ငံက မိသားစုတွေနဲ့ အလုပ်လုပ်ဖူးတဲ့ အတွေ့အကြုံရှိပြီး ခင်ဗျားနဲ့ ခင်ဗျားလိုအပ်တဲ့ အလုပ်အကြောင်း ပိုသိချင်ပါတယ်။",
+    // Browse employers
+    tab_browse: "ကြည့်ရှုပါ",
+    match_panel_title: "သင့်ကိုရှာဖွေနေသော မိသားစုများ",
+    match_panel_sub: "မင်းအလုပ်လုပ်တဲ့မြို့မှာ မင်းလုပ်တဲ့အလုပ်ကို သူတို့လိုအပ်တယ်။ ပထမဆုံး မက်ဆေ့ချ်ကို မင်းရေးတယ်။",
+    match_panel_hint: "အလုပ်အကိုင်များကို သင့်ပရိုဖိုင်တွင် ဘယ်တော့မှ မထည့်သွင်းပါ — မိသားစုတစ်စုကို မက်ဆေ့ချ်ပို့ခြင်းဖြင့် ဆက်သွယ်နိုင်ပါသည်။",
+    match_panel_empty: "သင့်ပရိုဖိုင်နှင့် ကိုက်ညီသော မိသားစု လောလောဆယ်တွင် မရှိပါ။",
+    match_panel_empty_sub: "မိသားစုအသစ်များ နေ့စဉ်မှတ်ပုံတင်ပါသည်။ သင်ဘာလုပ်သည်ကို ရှာဖွေနေသည်နှင့် သင့်ထံ အီးမေးလ်ပို့ပါသည်။",
+    match_panel_see_all: "{n} အားလုံးကိုကြည့်ပါ",
+    match_panel_looking: "ကိုလိုက်ရှာသည်",
+    match_filter_mine: "ကျွန်မနဲ့ လိုက်ဖက်တဲ့ မိသားစုတွေသာ",
+    browse_title: "အလုပ်ရှင်များကို ကြည့်ရှုပါ",
+    browse_results: "အလုပ်ရှင်များတွေ့ရှိ",
+    browse_no_results: "အလုပ်ရှင်များ မတွေ့ရှိပါ",
+    browse_no_results_sub: "မကြာမီ ပြန်လည်စစ်ဆေးပါ — အလုပ်ရှင်အသစ်များသည် နေ့စဉ် မှတ်ပုံတင်ကြသည်။",
+    browse_filter_title: "စစ်ထုတ်ကိရိယာများ",
+    browse_filter_city: "မြို့အားလုံး",
+    browse_filter_city_label: "မြို့",
+    browse_filter_looking_label: "ကိုလိုက်ရှာသည်",
+    browse_filter_looking_all: "အမျိုးအစားအားလုံး",
+    browse_filter_area_label: "ဧရိယာ",
+    browse_filter_area_ph: "ဧရိယာအလိုက် ရှာဖွေရန်...",
+    browse_filter_reset: "စစ်ထုတ်မှုများကို ပြန်လည်သတ်မှတ်ပါ",
+    browse_filter_show: "စစ်ထုတ်ကိရိယာများ",
+    browse_filter_show_results: "ရလဒ် {n} ခု ပြပါ",
+    browse_card_looking: "ကိုလိုက်ရှာသည်",
+    browse_card_arrangement: "စီစဉ်မှု",
+    browse_card_age_pref: "နှစ်သက်ရာအသက်အရွယ်",
+    browse_card_message: "မက်ဆေ့ချ်ပို့ပါ",
+    browse_card_messaging: "ဖွင့်ပွဲ...",
+    browse_card_register: "ဆက်သွယ်ရန် အကူအညီပေးသူအဖြစ် မှတ်ပုံတင်ပါ",
+    browse_live_in: "နေထိုင်သူ",
+    browse_live_out: "တိုက်ရိုက်ထုတ်လွှင့်မှု",
+    browse_either: "တစ်ခုခု",
+    emp_profile_title: "အလုပ်ရှင်",
+    emp_profile_description: "လုပ်ငန်းတာဝန်သတ်မှတ်ချက်",
+    emp_profile_jobs: "အလုပ်အကိုင်များ",
+    profile_location: "တည်နေရာ",
+  },
 };
 
 export default function Profile() {
@@ -746,7 +977,7 @@ export default function Profile() {
       if (cleaned.length === 0) {
         setSaveError(lang === 'th'
           ? 'กรุณาเลือกอย่างน้อยหนึ่งประเภทบริการ'
-          : 'Please pick at least one service category before saving.');
+          : lang === 'my' ? "သိမ်းဆည်းခြင်းမပြုမီ ဝန်ဆောင်မှုအမျိုးအစား အနည်းဆုံး တစ်ခုကို ရွေးချယ်ပါ။" : 'Please pick at least one service category before saving.');
         return;
       }
       editData.category = cleaned.join(', ');
@@ -1761,14 +1992,14 @@ export default function Profile() {
                             onClick={() => { setRefInputMode('text'); setRefFile(null); }}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '6px', border: refInputMode === 'text' ? '2px solid #006a62' : '1px solid #e5e7eb', background: refInputMode === 'text' ? '#e6f5f3' : 'white', color: refInputMode === 'text' ? '#006a62' : '#666', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
                           >
-                            <IconType size={14} /> {lang === 'th' ? 'พิมพ์ข้อความ' : 'Type Text'}
+                            <IconType size={14} /> {lang === 'th' ? 'พิมพ์ข้อความ' : lang === 'my' ? "စာသားရိုက်ထည့်ပါ" : 'Type Text'}
                           </button>
                           <button
                             type="button"
                             onClick={() => { setRefInputMode('file'); setRefForm(prev => ({ ...prev, reference_text: '' })); }}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '6px', border: refInputMode === 'file' ? '2px solid #006a62' : '1px solid #e5e7eb', background: refInputMode === 'file' ? '#e6f5f3' : 'white', color: refInputMode === 'file' ? '#006a62' : '#666', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
                           >
-                            <IconUpload size={14} /> {lang === 'th' ? 'อัปโหลด PDF' : 'Upload PDF'}
+                            <IconUpload size={14} /> {lang === 'th' ? 'อัปโหลด PDF' : lang === 'my' ? "PDF ကို အပ်လုဒ်လုပ်ပါ" : 'Upload PDF'}
                           </button>
                         </div>
                         {refInputMode === 'text' ? (
@@ -1784,7 +2015,7 @@ export default function Profile() {
                             ) : (
                               <label style={{ cursor: 'pointer', display: 'block' }}>
                                 <div style={{ color: '#006a62', marginBottom: '6px', display: 'flex', justifyContent: 'center' }}><IconFolderOpen /></div>
-                                <span style={{ fontSize: '15px', color: '#006a62', fontWeight: 600 }}>{lang === 'th' ? 'เลือกไฟล์' : 'Choose file'}</span>
+                                <span style={{ fontSize: '15px', color: '#006a62', fontWeight: 600 }}>{lang === 'th' ? 'เลือกไฟล์' : lang === 'my' ? "ဖိုင်ကို ရွေးချယ်ပါ" : 'Choose file'}</span>
                                 <p style={{ fontSize: '13px', color: '#999', marginTop: '4px' }}>PDF, JPG, PNG (max 10 MB)</p>
                                 <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={e => setRefFile(e.target.files[0] || null)} style={{ display: 'none' }} />
                               </label>
@@ -1795,7 +2026,7 @@ export default function Profile() {
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
                       <button onClick={resetRefForm} style={{ padding: '6px 16px', borderRadius: '8px', border: '1px solid #e5e7eb', background: 'white', color: '#666', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>{t.ref_cancel}</button>
-                      <button onClick={handleRefSave} disabled={uploadingRef} style={{ padding: '6px 16px', borderRadius: '8px', border: 'none', background: '#006a62', color: 'white', fontSize: '13px', fontWeight: 600, cursor: uploadingRef ? 'wait' : 'pointer', opacity: uploadingRef ? 0.6 : 1 }}>{uploadingRef ? (lang === 'th' ? 'กำลังบันทึก...' : 'Saving...') : t.ref_save}</button>
+                      <button onClick={handleRefSave} disabled={uploadingRef} style={{ padding: '6px 16px', borderRadius: '8px', border: 'none', background: '#006a62', color: 'white', fontSize: '13px', fontWeight: 600, cursor: uploadingRef ? 'wait' : 'pointer', opacity: uploadingRef ? 0.6 : 1 }}>{uploadingRef ? (lang === 'th' ? 'กำลังบันทึก...' : lang === 'my' ? "သိမ်းဆည်းနေသည်..." : 'Saving...') : t.ref_save}</button>
                     </div>
                   </div>
                 )}
@@ -2121,12 +2352,12 @@ export default function Profile() {
                 }}>
                   <div style={{ fontSize: '14px', color: '#1e40af', lineHeight: 1.5 }}>
                     <strong>
-                      {lang === 'th' ? 'เพิ่มเพศของคุณในโปรไฟล์' : 'Add your gender to your profile'}
+                      {lang === 'th' ? 'เพิ่มเพศของคุณในโปรไฟล์' : lang === 'my' ? "သင့်ပရိုဖိုင်တွင် သင့်လိင်ကို ထည့်ပါ" : 'Add your gender to your profile'}
                     </strong>
                     <br/>
                     {lang === 'th'
                       ? 'ครอบครัวสามารถกรองการค้นหาตามเพศได้แล้ว หากคุณยังไม่ได้ระบุ โปรไฟล์ของคุณจะไม่ปรากฏในผลการค้นหาเหล่านั้น ใช้เวลาเพียงไม่กี่วินาที'
-                      : 'Families can now filter their search by gender. Until you fill this in, your profile won’t appear in those searches. It takes a few seconds.'}
+                      : lang === 'my' ? "မိသားစုများသည် ယခုအခါ ၎င်းတို့၏ ရှာဖွေမှုကို ကျား၊မ အလိုက် စစ်ထုတ်နိုင်ပါပြီ။ သင် ၎င်းကို မဖြည့်မချင်း သင်၏ ပရိုဖိုင်သည် ထိုရှာဖွေမှုများတွင် မပေါ်ပါ။ ၎င်းသည် စက္ကန့်အနည်းငယ် ကြာပါသည်။" : 'Families can now filter their search by gender. Until you fill this in, your profile won’t appear in those searches. It takes a few seconds.'}
                   </div>
                   <button
                     onClick={() => { startEditing(); }}
@@ -2136,7 +2367,7 @@ export default function Profile() {
                       fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
                     }}
                   >
-                    {lang === 'th' ? 'เพิ่มเดี๋ยวนี้' : 'Add it now'}
+                    {lang === 'th' ? 'เพิ่มเดี๋ยวนี้' : lang === 'my' ? "အခုပဲထည့်လိုက်ပါ" : 'Add it now'}
                   </button>
                 </div>
               )}
@@ -2170,12 +2401,12 @@ export default function Profile() {
                 }}>
                   <div style={{ fontSize: '14px', color: '#00534d', lineHeight: 1.5 }}>
                     <strong>
-                      {lang === 'th' ? 'ระบุว่าคุณรับงานระยะเวลาใดบ้าง' : 'Say which job lengths you take'}
+                      {lang === 'th' ? 'ระบุว่าคุณรับงานระยะเวลาใดบ้าง' : lang === 'my' ? "ဘယ်အလုပ်ကြာချိန်ယူလဲပြောပါ" : 'Say which job lengths you take'}
                     </strong>
                     <br/>
                     {lang === 'th'
                       ? 'ครอบครัวสามารถกรองหาผู้ช่วยที่รับงานระยะสั้นได้แล้ว เช่น งานช่วงวันหยุดไม่กี่สัปดาห์ หรืองานจ้างครั้งเดียว หากคุณยังไม่ได้ระบุ โปรไฟล์ของคุณจะไม่ปรากฏในผลการค้นหาเหล่านั้น ใช้เวลาเพียงไม่กี่วินาที'
-                      : 'Families can now filter for helpers who take short jobs — a few weeks of holiday cover, or a one-off booking. Until you answer, you won’t appear in those searches. It takes a few seconds.'}
+                      : lang === 'my' ? "မိသားစုများသည် ယခုအခါ အလုပ်တိုများယူသော အကူအညီပေးသူများကို စစ်ထုတ်နိုင်ပါပြီ - အားလပ်ရက် ရက်သတ္တပတ်အနည်းငယ် သို့မဟုတ် တစ်ကြိမ်တည်း ဘွတ်ကင်လုပ်ခြင်း။ သင်အဖြေမပေးရမချင်း ထိုရှာဖွေမှုများတွင် သင်ပေါ်လာမည်မဟုတ်ပါ။ ၎င်းသည် စက္ကန့်အနည်းငယ်ကြာပါသည်။" : 'Families can now filter for helpers who take short jobs — a few weeks of holiday cover, or a one-off booking. Until you answer, you won’t appear in those searches. It takes a few seconds.'}
                   </div>
                   <button
                     onClick={() => { startEditing(); }}
@@ -2185,7 +2416,7 @@ export default function Profile() {
                       fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
                     }}
                   >
-                    {lang === 'th' ? 'เพิ่มเดี๋ยวนี้' : 'Add it now'}
+                    {lang === 'th' ? 'เพิ่มเดี๋ยวนี้' : lang === 'my' ? "အခုပဲထည့်လိုက်ပါ" : 'Add it now'}
                   </button>
                 </div>
               )}
@@ -2208,12 +2439,12 @@ export default function Profile() {
                 }}>
                   <div style={{ fontSize: '14px', color: '#9a3412', lineHeight: 1.5 }}>
                     <strong>
-                      {lang === 'th' ? 'อัปเดตประเภทบริการของคุณ' : 'Please refine your category'}
+                      {lang === 'th' ? 'อัปเดตประเภทบริการของคุณ' : lang === 'my' ? "ကျေးဇူးပြု၍ သင့်အမျိုးအစားကို ပြန်လည်ပြင်ဆင်ပါ" : 'Please refine your category'}
                     </strong>
                     <br/>
                     {lang === 'th'
                       ? 'เราเลิกใช้ "Multiple Services" แล้ว — กรุณาเลือกบริการเฉพาะที่คุณให้ได้ เพื่อให้ครอบครัวค้นหาคุณเจอได้ดีขึ้น'
-                      : 'We no longer use "Multiple Services" — please pick the specific services you offer so families can find you more easily.'}
+                      : lang === 'my' ? "ကျွန်ုပ်တို့သည် \"ဝန်ဆောင်မှုများစွာ\" ကို အသုံးမပြုတော့ပါ — မိသားစုများက သင့်အား ပိုမိုလွယ်ကူစွာ ရှာဖွေနိုင်စေရန် သင်ပေးဆောင်သည့် သီးခြားဝန်ဆောင်မှုများကို ရွေးချယ်ပါ။" : 'We no longer use "Multiple Services" — please pick the specific services you offer so families can find you more easily.'}
                   </div>
                   <button
                     onClick={() => { setEditing(true); }}
@@ -2223,7 +2454,7 @@ export default function Profile() {
                       fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
                     }}
                   >
-                    {lang === 'th' ? 'อัปเดตเดี๋ยวนี้' : 'Update now'}
+                    {lang === 'th' ? 'อัปเดตเดี๋ยวนี้' : lang === 'my' ? "ယခု အပ်ဒိတ်လုပ်ပါ" : 'Update now'}
                   </button>
                 </div>
               )}
@@ -2239,7 +2470,7 @@ export default function Profile() {
                       <EditField label="Last Name" value={editData.lastName} onChange={v => handleFieldChange('lastName', v)} />
                     </div>
                     <EditField
-                      label={lang === 'th' ? 'วันเกิด' : 'Date of Birth'}
+                      label={lang === 'th' ? 'วันเกิด' : lang === 'my' ? "မွေးနေ့" : 'Date of Birth'}
                       type="date"
                       value={editData.dateOfBirth || ''}
                       onChange={v => handleFieldChange('dateOfBirth', v)}
@@ -2368,7 +2599,7 @@ export default function Profile() {
                         <option value="">{t.gender_ph}</option>
                         {GENDER_OPTIONS.map(o => (
                           <option key={o.value} value={o.value}>
-                            {o.emoji} {lang === 'th' ? o.th : o.en}
+                            {o.emoji} {(o[lang] || o.en)}
                           </option>
                         ))}
                       </select>
@@ -2388,7 +2619,7 @@ export default function Profile() {
                         <option value="">{t.nat_ph}</option>
                         {NATIONALITY_OPTIONS.map(o => (
                           <option key={o.value} value={o.value}>
-                            {o.flag} {lang === 'th' ? o.th : o.en}
+                            {o.flag} {(o[lang] || o.en)}
                           </option>
                         ))}
                       </select>
@@ -2413,7 +2644,7 @@ export default function Profile() {
                       >
                         <option value="">{t.wp_ph}</option>
                         {WP_STATUS_OPTIONS.map(o => (
-                          <option key={o.value} value={o.value}>{lang === 'th' ? o.th : o.en}</option>
+                          <option key={o.value} value={o.value}>{(o[lang] || o.en)}</option>
                         ))}
                       </select>
                       <div style={{ marginTop: 6, fontSize: '13px', color: '#bbb' }}>{t.wp_hint}</div>
@@ -2793,14 +3024,22 @@ function SectionTitle({ children }) {
 // string ("nanny, housekeeper") to match how the API stores category.
 function CategoryChips({ label, lang, value, onChange }) {
   const OPTIONS = [
-    { value: 'nanny',       en: 'Nanny & Babysitter',    th: 'พี่เลี้ยงเด็ก' },
-    { value: 'housekeeper', en: 'Housekeeper & Cleaner', th: 'แม่บ้าน / ทำความสะอาด' },
-    { value: 'chef',        en: 'Private Chef & Cook',   th: 'พ่อครัว / แม่ครัว' },
-    { value: 'driver',      en: 'Driver & Chauffeur',    th: 'คนขับรถ' },
-    { value: 'gardener',    en: 'Gardener & Pool Care',  th: 'ดูแลสวน / สระน้ำ' },
-    { value: 'elder_care',  en: 'Elder Care',            th: 'ดูแลผู้สูงอายุ' },
-    { value: 'tutor',       en: 'Tutor & Teacher',       th: 'ติวเตอร์' },
-    { value: 'petsitter',   en: 'Pet Sitter & Dog Walker', th: 'ดูแลสัตว์เลี้ยง / พาสุนัขเดินเล่น' },
+    { value: 'nanny',       en: 'Nanny & Babysitter',    th: 'พี่เลี้ยงเด็ก',
+    my: "အိမ်အကူနှင့် ကလေးထိန်း", },
+    { value: 'housekeeper', en: 'Housekeeper & Cleaner', th: 'แม่บ้าน / ทำความสะอาด',
+    my: "အိမ်အကူနှင့် သန့်ရှင်းရေးဝန်ထမ်း", },
+    { value: 'chef',        en: 'Private Chef & Cook',   th: 'พ่อครัว / แม่ครัว',
+    my: "ကိုယ်ပိုင်စားဖိုမှူးနှင့်ချက်ပြုတ်သူ", },
+    { value: 'driver',      en: 'Driver & Chauffeur',    th: 'คนขับรถ',
+    my: "ယာဉ်မောင်းနှင့် ယာဉ်မောင်း", },
+    { value: 'gardener',    en: 'Gardener & Pool Care',  th: 'ดูแลสวน / สระน้ำ',
+    my: "ဥယျာဉ်မှူးနှင့် ရေကူးကန် စောင့်ရှောက်မှု", },
+    { value: 'elder_care',  en: 'Elder Care',            th: 'ดูแลผู้สูงอายุ',
+    my: "သက်ကြီးရွယ်အိုစောင့်ရှောက်ရေး", },
+    { value: 'tutor',       en: 'Tutor & Teacher',       th: 'ติวเตอร์',
+    my: "ကျူရှင်ဆရာနှင့် ဆရာ/မ", },
+    { value: 'petsitter',   en: 'Pet Sitter & Dog Walker', th: 'ดูแลสัตว์เลี้ยง / พาสุนัขเดินเล่น',
+    my: "အိမ်မွေးတိရစ္ဆာန်ထိန်းနှင့် ခွေးလမ်းလျှောက်သူ", },
   ];
   const selected = String(value || '')
     .split(/[,]+/)
@@ -3202,7 +3441,7 @@ function EmployerCard({ employer, t, arrangementLabel, onMessage, isStarting, la
   // Thai viewers always see the original.
   const jobEntries = jobDetailEntries(e.jobDetails, lang);
   // See readableText() — a Russian job post is unreadable to a Thai helper too.
-  const jobDesc = readableText(e.jobDescription, e.jobDescriptionEn, lang);
+  const jobDesc = readableText(e.jobDescription, e.jobDescriptionEn, lang, e.jobDescriptionMy);
   return (
     <div style={{
       background: 'white', borderRadius: '16px',

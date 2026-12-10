@@ -1127,10 +1127,12 @@ export default async function handler(req, res) {
           ? {
               en: `📹 Video call invite from ${senderName}`,
               th: `📹 ${senderName} เชิญคุณเข้าร่วมวิดีโอคอล`,
+              my: `📹 ${senderName} မှ ဗီဒီယိုခေါ်ဆိုမှု ဖိတ်ကြားချက်`,
             }
           : {
               en: `New message from ${senderName}`,
               th: `ข้อความใหม่จาก ${senderName}`,
+              my: `${senderName} မှ မက်ဆေ့ချ်အသစ်`,
             };
         await sendPushToUser(recipientRole, recipientRef, {
           title: titleByLang[recipientLang] || titleByLang.en,

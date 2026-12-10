@@ -19,7 +19,8 @@ const TONE = {
   info: { bg: '#EDF5F4', border: '#006a62', title: '#00524C', icon: 'ℹ️' },
 };
 
-const MORE = { en: 'Read the full work-permit guide', th: 'อ่านคู่มือใบอนุญาตทำงานฉบับเต็ม' };
+const MORE = { en: 'Read the full work-permit guide', th: 'อ่านคู่มือใบอนุญาตทำงานฉบับเต็ม',
+my: "အလုပ်လုပ်ခွင့်လမ်းညွှန်အပြည့်အစုံကို ဖတ်ရှုပါ", };
 
 export default function WorkPermitNotice({ nationality, categories, lang = 'en' }) {
   const notices = getWorkPermitGuidance(nationality, categories);

@@ -83,6 +83,7 @@ function getLanguageLabels(langStr) {
 const EXP_MAP = {
   en: { '0': 'Less than 1 year', '1': '1–2 years', '3': '3–5 years', '6': '6–10 years', '10': '10+ years' },
   th: { '0': 'น้อยกว่า 1 ปี', '1': '1–2 ปี', '3': '3–5 ปี', '6': '6–10 ปี', '10': '10+ ปี' },
+  my: { '0': "၁ နှစ်အောက်", '1': "၁–၂ နှစ်", '3': "၃–၅ နှစ်", '6': "၆–၁၀ နှစ်", '10': "၁၀ နှစ်ကျော်" },
 };
 
 function getExperienceLabel(exp, lang = 'en') {
@@ -106,14 +107,17 @@ const RATE_NUDGE = {
   not_messaged: {
     en: 'You can leave a rating once you and the helper have messaged each other.',
     th: 'คุณจะให้คะแนนได้เมื่อคุณกับผู้ช่วยได้ส่งข้อความถึงกันแล้ว',
+    my: "သင်နှင့် အကူအညီပေးသူ အပြန်အလှန် မက်ဆေ့ချ်ပို့ပြီးသည်နှင့် အဆင့်သတ်မှတ်ချက် ချန်ထားခဲ့နိုင်ပါသည်။",
   },
   too_few_messages: {
     en: 'You can leave a rating once you have really talked — a few messages each way.',
     th: 'คุณจะให้คะแนนได้เมื่อได้พูดคุยกันจริง ๆ คือมีข้อความหลายข้อความจากทั้งสองฝ่าย',
+    my: "တကယ်စကားပြောပြီးသည်နှင့် အဆင့်သတ်မှတ်ချက်ချန်ထားခဲ့နိုင်သည် — တစ်ဖက်လျှင် မက်ဆေ့ချ်အနည်းငယ်။",
   },
   too_recent: {
     en: 'You can leave a rating a day after your conversation starts.',
     th: 'คุณจะให้คะแนนได้หนึ่งวันหลังจากเริ่มการสนทนา',
+    my: "စကားဝိုင်းစတင်ပြီး တစ်ရက်အကြာမှာ အဆင့်သတ်မှတ်ချက်ချန်ထားနိုင်ပါတယ်။",
   },
 };
 
@@ -409,7 +413,7 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
                   }
                 }) : undefined}
                 aria-label={helper.photo
-                  ? `${displayName} — ${lang === 'th' ? 'ดูรูปขนาดเต็ม' : 'view photo full size'}`
+                  ? `${displayName} — ${lang === 'th' ? 'ดูรูปขนาดเต็ม' : lang === 'my' ? "ဓာတ်ပုံကို အရွယ်အစားအပြည့်ကြည့်ရန်" : 'view photo full size'}`
                   : undefined}
                 style={{
                   width: '96px', height: '96px', borderRadius: '50%',
@@ -522,7 +526,7 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
               {(() => {
                 const extras = formatAdditionalCities(helper.additionalCities, helper.city);
                 if (!extras) return null;
-                const alsoLabel = lang === 'th' ? 'ทำงานที่' : 'also';
+                const alsoLabel = lang === 'th' ? 'ทำงานที่' : lang === 'my' ? "လည်း" : 'also';
                 return (
                   <span style={{ display: 'block', fontSize: '13px', color: '#6b7280', fontWeight: 400, marginTop: '2px' }}>
                     ↳ {alsoLabel}: {extras}
@@ -551,7 +555,7 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
                 the helpers who have not answered yet rather than shown as
                 "any", which would be a guess on their behalf. */}
             {helper.acceptedDurations && (
-              <InfoRow icon="📅" label={t?.profile_durations || (lang === 'th' ? 'ระยะเวลางาน' : 'Job lengths')}>
+              <InfoRow icon="📅" label={t?.profile_durations || (lang === 'th' ? 'ระยะเวลางาน' : lang === 'my' ? "အလုပ်အရှည်များ" : 'Job lengths')}>
                 {formatDurations(helper.acceptedDurations, lang)}
               </InfoRow>
             )}
@@ -642,7 +646,7 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
               visibility both come from /api/ratings: it returns an empty
               list until the helper has minPublicReviews reviews, so one
               angry family cannot be someone's whole reputation. */}
-          <Section title={lang === 'th' ? 'รีวิว' : 'Reviews'}>
+          <Section title={lang === 'th' ? 'รีวิว' : lang === 'my' ? "သုံးသပ်ချက်များ" : 'Reviews'}>
             {ratingsLoading ? (
               <p style={{ fontSize: '13px', color: '#9ca3af', margin: 0 }}>Loading...</p>
             ) : (
@@ -655,10 +659,10 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
                     {pendingReviewCount > 0
                       ? (lang === 'th'
                           ? `รีวิวจะแสดงเมื่อมีครบ ${minPublicReviews} รายการ เพื่อไม่ให้ความเห็นเดียวตัดสินคนคนหนึ่ง`
-                          : `Reviews appear once there are ${minPublicReviews}, so that no single opinion decides someone's reputation.`)
+                          : lang === 'my' ? `${minPublicReviews} ရှိသည်နှင့် သုံးသပ်ချက်များ ပေါ်လာသောကြောင့် တစ်ခုတည်းသော ထင်မြင်ယူဆချက်ကမျှ တစ်စုံတစ်ယောက်၏ ဂုဏ်သတင်းကို မဆုံးဖြတ်ပါ။` : `Reviews appear once there are ${minPublicReviews}, so that no single opinion decides someone's reputation.`)
                       : (lang === 'th'
                           ? 'ยังไม่มีรีวิว — เป็นครอบครัวแรกที่ให้คะแนน'
-                          : 'No reviews yet — be the first family to rate.')}
+                          : lang === 'my' ? "သုံးသပ်ချက်များ မရှိသေးပါ — ပထမဆုံး အဆင့်သတ်မှတ်ပေးသူ မိသားစု ဖြစ်ပါစေ။" : 'No reviews yet — be the first family to rate.')}
                   </p>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -681,7 +685,7 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                       <span style={{ fontSize: '20px' }}>⭐</span>
                       <div style={{ fontSize: '14px', fontWeight: 700, color: '#92400e' }}>
-                        {lang === 'th' ? 'ให้คะแนนผู้ช่วยคนนี้' : 'Share your experience'}
+                        {lang === 'th' ? 'ให้คะแนนผู้ช่วยคนนี้' : lang === 'my' ? "သင့်အတွေ့အကြုံကို မျှဝေပါ" : 'Share your experience'}
                       </div>
                     </div>
                     <RateForm

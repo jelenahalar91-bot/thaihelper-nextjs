@@ -2,7 +2,7 @@ import { useEffect, createContext, useContext } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Script from 'next/script';
-import { Plus_Jakarta_Sans, Manrope, Sarabun } from 'next/font/google';
+import { Plus_Jakarta_Sans, Manrope, Sarabun, Noto_Sans_Myanmar } from 'next/font/google';
 import '../styles/globals.css';
 import { getOrganizationSchema, getWebSiteSchema } from '@/components/SEOHead';
 import { GA_ID, FB_PIXEL_ID, pageview, fbPageview } from '@/lib/analytics';
@@ -32,6 +32,19 @@ const sarabun = Sarabun({
   weight: ['400', '600', '700'],
   display: 'swap',
   variable: '--font-thai',
+});
+
+// Burmese has no system font we can rely on. macOS ships Myanmar Sangam MN
+// and Windows Myanmar Text, but plenty of the Android phones our Myanmar
+// helpers actually use carry either nothing (tofu boxes) or a Zawgyi-era
+// font that renders Unicode text with the wrong glyph order. Shipping
+// Noto Sans Myanmar ourselves is the only way the Burmese pages read
+// correctly on the devices they were translated for.
+const notoMyanmar = Noto_Sans_Myanmar({
+  subsets: ['myanmar'],
+  weight: ['400', '600', '700'],
+  display: 'swap',
+  variable: '--font-myanmar',
 });
 
 // Language context — derived from the Next.js router locale.
@@ -179,7 +192,13 @@ export default function App({ Component, pageProps }) {
           }}
         />
       </Head>
-      <div className={`${plusJakarta.variable} ${manrope.variable} ${sarabun.variable}`}>
+      {/* Die Sprachklasse MUSS auf dasselbe Element wie die next/font-
+          Variablen: eine CSS-Variable gilt nur ab dem Element, das sie
+          setzt, und abwärts. Eine Regel auf <html> oder <body> — beide
+          liegen darüber — sieht --font-myanmar nicht, und eine
+          font-family mit undefinierter var() ist komplett ungültig:
+          der Fließtext fiel dadurch auf Times zurück. */}
+      <div className={`${plusJakarta.variable} ${manrope.variable} ${sarabun.variable} ${notoMyanmar.variable}${lang === 'my' ? ' lang-my' : ''}`}>
         <Component {...pageProps} />
       </div>
     </LangContext.Provider>

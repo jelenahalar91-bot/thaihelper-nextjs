@@ -29,6 +29,7 @@ function toPublicCard(row) {
     childAgeGroups: row.child_age_groups || '',
     jobDescription: row.job_description || '',
     jobDescriptionEn: row.job_description_en || '',
+    jobDescriptionMy: row.job_description_my || '',
     jobDetails: row.job_details || null,
     photo: row.photo_url || '',
     arrangementPreference: row.arrangement_preference || null,
@@ -65,7 +66,7 @@ export default async function handler(req, res) {
           'employer_ref, first_name, last_name, city, area, area_slugs, ' +
           'looking_for, needed_skills, schedule_days, schedule_time, duration, ' +
           'child_age_groups, arrangement_preference, start_timing, preferred_age_range, ' +
-          'job_description, job_description_en, job_details, photo_url, search_status, status, created_at, updated_at, ' +
+          'job_description, job_description_en, job_description_my, job_details, photo_url, search_status, status, created_at, updated_at, ' +
           // Same trust signals helpers already publish on their cards
           // (pages/api/helpers.js). A helper deciding whether to answer a
           // stranger needs these more than a family does: every scam this

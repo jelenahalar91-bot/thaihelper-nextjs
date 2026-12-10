@@ -31,6 +31,18 @@ const T = {
     have_account: "มีบัญชีอยู่แล้ว?",
     login_link: "เข้าสู่ระบบ",
   },
+  my: {
+    page_title: "စာရင်းသွင်းပါ – ThaiHelper",
+    h1: "ဝင်ရောက်ပါ",
+    sub: "အရင်ဆုံး သင်ဘယ်သူလဲဆိုတာ ပြောပြပါ။ တစ်မိနစ်ပဲကြာပြီး အခမဲ့ပါ။",
+    family_title: "ငှားရမ်းဖို့ ရှာနေပါတယ်",
+    family_desc: "မိသားစုများ၊ လူပုဂ္ဂိုလ်များနှင့် စီးပွားရေးလုပ်ငန်းများ — ယုံကြည်စိတ်ချရသော အိမ်ထောင်စုအကူအညီကို ရှာဖွေပါ။",
+    helper_title: "ကျွန်တော်က အကူအညီပေးသူပါ",
+    helper_desc: "ကျွန်တော်/ကျွန်မ အလုပ်ရှာနေပါတယ်။",
+    cta: "ဆက်လုပ်ပါ",
+    have_account: "အကောင့်တစ်ခု ရှိပြီးသားလား။",
+    login_link: "လော့ဂ်အင်",
+  },
 };
 
 export default function SignupChooserPage() {
@@ -58,16 +70,16 @@ export default function SignupChooserPage() {
             <LangSwitcher value={lang} onChange={changeLang} languages={['en', 'th']} />
             <MobileMenu
               items={[
-                { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : 'Home' },
-                { href: '/employers',           label: lang === 'th' ? 'สำหรับครอบครัว' : 'For Families' },
-                { href: '/helpers',             label: lang === 'th' ? 'ดูผู้ช่วย' : 'Browse Helpers' },
-                { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : 'Work Permit Wizard' },
-                { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : 'Expert Directory' },
-                { href: '/about',               label: lang === 'th' ? 'เกี่ยวกับเรา' : 'About' },
-                { href: '/faq',                 label: lang === 'th' ? 'คำถามที่พบบ่อย' : 'FAQ' },
-                { href: '/blog',                label: lang === 'th' ? 'บล็อก' : 'Blog' },
+                { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : lang === 'my' ? "ပင်မစာမျက်နှာ" : 'Home' },
+                { href: '/employers',           label: lang === 'th' ? 'สำหรับครอบครัว' : lang === 'my' ? "မိသားစုများအတွက်" : 'For Families' },
+                { href: '/helpers',             label: lang === 'th' ? 'ดูผู้ช่วย' : lang === 'my' ? "အကူအညီပေးသူများကို ကြည့်ရှုပါ" : 'Browse Helpers' },
+                { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : lang === 'my' ? "အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်" : 'Work Permit Wizard' },
+                { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : lang === 'my' ? "ကျွမ်းကျင်သူလမ်းညွှန်" : 'Expert Directory' },
+                { href: '/about',               label: lang === 'th' ? 'เกี่ยวกับเรา' : lang === 'my' ? "အကြောင်း" : 'About' },
+                { href: '/faq',                 label: lang === 'th' ? 'คำถามที่พบบ่อย' : lang === 'my' ? "အမြဲမေးလေ့ရှိသောမေးခွန်းများ" : 'FAQ' },
+                { href: '/blog',                label: lang === 'th' ? 'บล็อก' : lang === 'my' ? "ဘလော့ဂ်" : 'Blog' },
               ]}
-              secondaryCta={{ href: '/login', label: lang === 'th' ? 'เข้าสู่ระบบ' : 'Login' }}
+              secondaryCta={{ href: '/login', label: lang === 'th' ? 'เข้าสู่ระบบ' : lang === 'my' ? "လော့ဂ်အင်" : 'Login' }}
             />
           </div>
         </nav>

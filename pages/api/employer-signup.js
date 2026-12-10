@@ -13,7 +13,7 @@ import {
 } from '../../lib/send-confirmation-email';
 import { verifyTurnstile } from '../../lib/turnstile';
 import { formatAttributionString } from '../../lib/utm';
-import { translateToEnglish } from '../../lib/translate';
+import { translateToEnglish, translateToBurmese } from '../../lib/translate';
 import { looksLikeFullAddress } from '../../lib/address-guard';
 import { emailDeliveryError } from '../../lib/email-domain';
 import { buildJobDetailsPatch, missingJobTexts, MIN_TEXT_LENGTH } from '../../lib/employer-job-details';
@@ -205,6 +205,11 @@ export default async function handler(req, res) {
   const jobDescriptionEn = hasJobDetails
     ? null
     : await translateToEnglish(sanitizedJobDesc).then((r) => (r.status === 'translated' ? r.text : null));
+  // The Burmese side, so a helper reading in Burmese sees the post in her
+  // own language — nearly all of these are written in English.
+  const jobDescriptionMy = hasJobDetails
+    ? null
+    : await translateToBurmese(sanitizedJobDesc).then((r) => (r.status === 'translated' ? r.text : null));
 
   const supabase = getServiceSupabase();
 
@@ -271,6 +276,7 @@ export default async function handler(req, res) {
         preferred_age_range: preferredAgeRange || null,
         job_description: hasJobDetails ? jobDetailsPatch.job_description : (sanitizedJobDesc || null),
         job_description_en: hasJobDetails ? jobDetailsPatch.job_description_en : (jobDescriptionEn || null),
+        job_description_my: hasJobDetails ? jobDetailsPatch.job_description_my : (jobDescriptionMy || null),
         job_details: hasJobDetails ? jobDetailsPatch.job_details : null,
         preferred_language: preferredLanguage || 'en',
         // Consent to be emailed agency suggestions later, with the moment it
