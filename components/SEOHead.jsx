@@ -28,6 +28,7 @@ export default function SEOHead({
   lang = 'en',
   jsonLd,
   noindex = false,
+  noImageIndex = false,
   canonicalOverride,
   ogImage,
   ogUrl,
@@ -74,11 +75,44 @@ export default function SEOHead({
       <meta name="apple-itunes-app" content="app-id=6801794164" />
       <link rel="canonical" href={canonicalUrl} />
 
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      {/* Three mutually exclusive states, in order of strength:
+
+           1. noindex        — keep the whole page out of the index.
+           2. noImageIndex   — index the page and its text as usual, but keep
+                               the images on it out of image search. Set by
+                               every public page that renders a user's face
+                               (2026-12-10): /helpers, /hire/*, / and
+                               /employers. Helpers agree to a profile that is
+                               "visible to families on ThaiHelper"; a portrait
+                               sitting in Google Images, reverse-searchable by
+                               anyone with no account and no job to offer, is
+                               not that. The text pages keep ranking — only the
+                               pictures drop out.
+
+                               This has to be set on EVERY page carrying a
+                               given photo: the directive applies to images on
+                               the page it is served with, so one page left
+                               open re-indexes the same Supabase URL. That is
+                               why the homepage is on the list for its 40px
+                               avatar strip, and it costs us our own marketing
+                               images in image search — a deliberate trade.
+           3. neither        — the default, large previews and all. */}
+      {noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : noImageIndex ? (
+        <meta name="robots" content="index, follow, max-snippet:-1, noimageindex, max-image-preview:none" />
+      ) : null}
 
       {/* Bing-specific meta tags — Bing powers ChatGPT search */}
       <meta name="msnbot" content="index, follow" />
-      <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+      <meta
+        name="bingbot"
+        content={
+          noImageIndex
+            ? 'index, follow, max-snippet:-1, noimageindex, max-image-preview:none'
+            : 'index, follow, max-snippet:-1, max-image-preview:large'
+        }
+      />
 
       {/* hreflang alternates — tells search engines about the EN/TH pair.
          x-default points at the EN version since that's the marketplace

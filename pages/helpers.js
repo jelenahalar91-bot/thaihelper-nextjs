@@ -763,6 +763,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
         description={shareMeta ? shareMeta.description : 'Browse verified household staff profiles in Thailand. Find nannies, housekeepers, private chefs, drivers, gardeners, caregivers and tutors.'}
         path={canonicalPath}
         lang={lang}
+        noImageIndex
         ogImage={shareMeta?.image}
         ogUrl={shareMeta?.url}
         jsonLd={getBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Browse Helpers', path: '/helpers' }])}
