@@ -10,6 +10,7 @@ import { createToken, setSessionCookie } from '../../lib/auth';
 import { sendHelperConfirmation, sendAdminNotification } from '../../lib/send-confirmation-email';
 import { readPhoneProof } from '../../lib/phone-signup-token';
 import { numberTakenBy } from '../../lib/phone-identity';
+import { existingHelperAccount } from '../../lib/duplicate-identity';
 import { verifyTurnstile } from '../../lib/turnstile';
 import { romanizeThaiName, translateForeignText, translateToEnglish } from '../../lib/translate';
 import { formatAttributionString } from '../../lib/utm';
@@ -227,6 +228,29 @@ export default async function handler(req, res) {
   const bioEn = bioResult.status === 'translated' ? bioResult.text : null;
   if (bioResult.status === 'failed' && sanitizedBio) {
     console.error(`[register] bio translation unavailable for ${ref} — backfill needed`);
+  }
+
+  // Has she been here before? See lib/duplicate-identity.js for why name and
+  // birthday, and why this refuses instead of attaching the new number to the
+  // account it found. It sits after the romanisation rather than with the
+  // other validation at the top because it compares the names as they would be
+  // stored — a name typed in Thai script is "Orawan (อรวรรณ)" by the time it
+  // reaches a row. The cost is a translation call spent on a signup we then
+  // turn away, which at four of these a week is not worth reordering for.
+  const twin = await existingHelperAccount(supabase, {
+    firstName: cleanFirstName,
+    lastName: cleanLastName,
+    dob: date_of_birth,
+  });
+  if (twin.found) {
+    console.warn(`[register] refused: same name and birthday as ${twin.ref}`);
+    return res.status(409).json({
+      error: twin.suspended ? 'account_blocked' : 'account_exists',
+      // Only for 'account_exists'. A suspended account is told nothing about
+      // itself — see lib/phone-identity.js, same reasoning one step earlier.
+      via: twin.suspended ? undefined : twin.via,
+      hint: twin.suspended ? undefined : twin.masked,
+    });
   }
 
   try {

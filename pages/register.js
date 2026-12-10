@@ -177,6 +177,11 @@ const T = {
     submit_error:    'Something went wrong. Please try again or contact hello@thaihelper.com',
     captcha_error:   'Please complete the "I\'m human" check, then try again.',
     duplicate_email: 'An account with this email already exists. Please log in instead.',
+    account_exists:  'You already have a ThaiHelper account under this name and date of birth. Please log in instead of registering again.',
+    account_exists_email: 'You already have a ThaiHelper account under this name and date of birth. Log in with the email address you used ({h}). If you cannot open that inbox, write to support@thaihelper.app and we will help you back in.',
+    account_exists_phone: 'You already have a ThaiHelper account under this name and date of birth. Log in with the phone number you verified ({h}). If you cannot get in, write to support@thaihelper.app and we will help you.',
+    account_blocked: 'This name and date of birth cannot be registered. If you think that is a mistake, write to support@thaihelper.app.',
+    go_to_login:     'Go to login →',
     email_undeliverable: 'That email address cannot receive mail, so your confirmation link would never arrive. Please check the spelling.',
     email_did_you_mean: 'Did you mean {d}?',
     name_not_allowed: 'Please register under your own name. Words like "Support" or "Admin", and the name ThaiHelper itself, are reserved so that nobody can pretend to write to families on our behalf.',
@@ -341,6 +346,11 @@ const T = {
     submit_error:    'เกิดข้อผิดพลาด กรุณาลองใหม่หรือติดต่อ hello@thaihelper.com',
     captcha_error:   'กรุณายืนยัน "ฉันไม่ใช่โปรแกรมอัตโนมัติ" แล้วลองใหม่',
     duplicate_email: 'อีเมลนี้มีบัญชีอยู่แล้ว กรุณาเข้าสู่ระบบแทน',
+    account_exists:  'คุณมีบัญชี ThaiHelper ด้วยชื่อและวันเกิดนี้อยู่แล้ว กรุณาเข้าสู่ระบบแทนการสมัครใหม่',
+    account_exists_email: 'คุณมีบัญชี ThaiHelper ด้วยชื่อและวันเกิดนี้อยู่แล้ว กรุณาเข้าสู่ระบบด้วยอีเมลที่เคยใช้ ({h}) หากเปิดอีเมลนั้นไม่ได้ กรุณาเขียนถึง support@thaihelper.app แล้วเราจะช่วยคุณ',
+    account_exists_phone: 'คุณมีบัญชี ThaiHelper ด้วยชื่อและวันเกิดนี้อยู่แล้ว กรุณาเข้าสู่ระบบด้วยเบอร์โทรที่ยืนยันไว้ ({h}) หากเข้าไม่ได้ กรุณาเขียนถึง support@thaihelper.app แล้วเราจะช่วยคุณ',
+    account_blocked: 'ชื่อและวันเกิดนี้ไม่สามารถสมัครใหม่ได้ หากคิดว่าไม่ถูกต้อง กรุณาเขียนถึง support@thaihelper.app',
+    go_to_login:     'ไปหน้าเข้าสู่ระบบ →',
     email_undeliverable: 'อีเมลนี้ไม่สามารถรับจดหมายได้ ลิงก์ยืนยันจะไม่ถูกส่งถึงคุณ กรุณาตรวจสอบการสะกดอีกครั้ง',
     email_did_you_mean: 'คุณหมายถึง {d} ใช่ไหม',
     name_not_allowed: 'กรุณาสมัครด้วยชื่อจริงของคุณ คำว่า "Support" หรือ "Admin" รวมถึงชื่อ ThaiHelper นั้นสงวนไว้ เพื่อไม่ให้ใครแอบอ้างเป็นเราในการติดต่อครอบครัว',
@@ -512,6 +522,11 @@ const T = {
     submit_error:    'တစ်ခုခု မှားယွင်းသွားသည်။ ထပ်မံ ကြိုးစားပါ သို့မဟုတ် hello@thaihelper.com သို့ ဆက်သွယ်ပါ',
     captcha_error:   '"ကျွန်ုပ်သည် လူသားဖြစ်သည်" စစ်ဆေးမှုကို ပြီးအောင်လုပ်ပြီး ထပ်ကြိုးစားပါ။',
     duplicate_email: 'ဤအီးမေးလ်ဖြင့် အကောင့် ရှိနှင့်ပြီးဖြစ်သည်။ အကောင့်ဝင်ပါ။',
+    account_exists:  'ဤအမည်နှင့် မွေးနေ့ဖြင့် ThaiHelper အကောင့် ရှိနှင့်ပြီးဖြစ်သည်။ အသစ်ထပ်မှတ်ပုံတင်မည့်အစား အကောင့်ဝင်ပါ။',
+    account_exists_email: 'ဤအမည်နှင့် မွေးနေ့ဖြင့် ThaiHelper အကောင့် ရှိနှင့်ပြီးဖြစ်သည်။ သုံးခဲ့သော အီးမေးလ် ({h}) ဖြင့် အကောင့်ဝင်ပါ။ ထိုအီးမေးလ်ကို မဖွင့်နိုင်ပါက support@thaihelper.app သို့ စာရေးပါ၊ ကျွန်ုပ်တို့ ကူညီပါမည်။',
+    account_exists_phone: 'ဤအမည်နှင့် မွေးနေ့ဖြင့် ThaiHelper အကောင့် ရှိနှင့်ပြီးဖြစ်သည်။ အတည်ပြုထားသော ဖုန်းနံပါတ် ({h}) ဖြင့် အကောင့်ဝင်ပါ။ မဝင်နိုင်ပါက support@thaihelper.app သို့ စာရေးပါ၊ ကျွန်ုပ်တို့ ကူညီပါမည်။',
+    account_blocked: 'ဤအမည်နှင့် မွေးနေ့ကို ပြန်လည်မှတ်ပုံတင်၍ မရပါ။ အမှားဟု ထင်ပါက support@thaihelper.app သို့ စာရေးပါ။',
+    go_to_login:     'အကောင့်ဝင်ရန် →',
     email_undeliverable: 'ထိုအီးမေးလ်လိပ်စာသည် စာလက်ခံနိုင်ခြင်း မရှိပါ။ အတည်ပြုလင့်ခ် ရောက်လာမည် မဟုတ်ပါ။ စာလုံးပေါင်းကို ပြန်စစ်ပါ။',
     email_did_you_mean: '{d} ကို ဆိုလိုတာလား။',
     name_not_allowed: 'ကိုယ်ပိုင်အမည်ဖြင့် မှတ်ပုံတင်ပါ။ "Support" သို့မဟုတ် "Admin" ကဲ့သို့ စကားလုံးများနှင့် ThaiHelper အမည်ကို သီးသန့်ထားသည် — မည်သူမျှ ကျွန်ုပ်တို့ကိုယ်စား မိသားစုများထံ စာရေးသယောင် မပြုလုပ်နိုင်စေရန် ဖြစ်သည်။',
@@ -676,6 +691,11 @@ const T = {
     submit_error:    'មានបញ្ហាកើតឡើង។ សូមព្យាយាមម្តងទៀត ឬទាក់ទង hello@thaihelper.com',
     captcha_error:   'សូមបំពេញការត្រួតពិនិត្យ "ខ្ញុំជាមនុស្ស" រួចព្យាយាមម្តងទៀត។',
     duplicate_email: 'មានគណនីជាមួយអ៊ីមែលនេះរួចហើយ។ សូមចូលគណនីវិញ។',
+    account_exists:  'អ្នកមានគណនី ThaiHelper ដែលប្រើឈ្មោះ និងថ្ងៃខែឆ្នាំកំណើតនេះរួចហើយ។ សូមចូលគណនីវិញ ជំនួសឱ្យការចុះឈ្មោះថ្មី។',
+    account_exists_email: 'អ្នកមានគណនី ThaiHelper ដែលប្រើឈ្មោះ និងថ្ងៃខែឆ្នាំកំណើតនេះរួចហើយ។ សូមចូលគណនីដោយប្រើអ៊ីមែលដែលអ្នកធ្លាប់ប្រើ ({h})។ បើអ្នកមិនអាចបើកអ៊ីមែលនោះបានទេ សូមសរសេរទៅ support@thaihelper.app យើងនឹងជួយអ្នក។',
+    account_exists_phone: 'អ្នកមានគណនី ThaiHelper ដែលប្រើឈ្មោះ និងថ្ងៃខែឆ្នាំកំណើតនេះរួចហើយ។ សូមចូលគណនីដោយប្រើលេខទូរស័ព្ទដែលអ្នកបានបញ្ជាក់ ({h})។ បើអ្នកមិនអាចចូលគណនីបានទេ សូមសរសេរទៅ support@thaihelper.app យើងនឹងជួយអ្នក។',
+    account_blocked: 'ឈ្មោះ និងថ្ងៃខែឆ្នាំកំណើតនេះមិនអាចចុះឈ្មោះម្តងទៀតបានទេ។ បើអ្នកគិតថាមានកំហុស សូមសរសេរទៅ support@thaihelper.app។',
+    go_to_login:     'ទៅទំព័រចូលគណនី →',
     email_undeliverable: 'អាសយដ្ឋានអ៊ីមែលនេះមិនអាចទទួលសំបុត្របានទេ ដូច្នេះតំណបញ្ជាក់នឹងមិនទៅដល់អ្នកឡើយ។ សូមពិនិត្យអក្ខរាវិរុទ្ធឡើងវិញ។',
     email_did_you_mean: 'តើអ្នកចង់សរសេរ {d} មែនទេ?',
     name_not_allowed: 'សូមចុះឈ្មោះក្រោមឈ្មោះពិតរបស់អ្នក។ ពាក្យដូចជា "Support" ឬ "Admin" និងឈ្មោះ ThaiHelper ត្រូវបានរក្សាទុក ដើម្បីកុំឱ្យនរណាម្នាក់ធ្វើពុតជាសរសេរទៅគ្រួសារជំនួសយើង។',
@@ -840,6 +860,11 @@ const T = {
     submit_error:    'ມີບາງຢ່າງຜິດພາດ. ກະລຸນາລອງໃໝ່ ຫຼື ຕິດຕໍ່ hello@thaihelper.com',
     captcha_error:   'ກະລຸນາເຮັດການກວດສອບ "ຂ້ອຍເປັນມະນຸດ" ແລ້ວລອງໃໝ່.',
     duplicate_email: 'ມີບັນຊີດ້ວຍອີເມວນີ້ແລ້ວ. ກະລຸນາເຂົ້າລະບົບແທນ.',
+    account_exists:  'ທ່ານມີບັນຊີ ThaiHelper ດ້ວຍຊື່ ແລະ ວັນເກີດນີ້ແລ້ວ. ກະລຸນາເຂົ້າລະບົບແທນການລົງທະບຽນໃໝ່.',
+    account_exists_email: 'ທ່ານມີບັນຊີ ThaiHelper ດ້ວຍຊື່ ແລະ ວັນເກີດນີ້ແລ້ວ. ກະລຸນາເຂົ້າລະບົບດ້ວຍອີເມວທີ່ເຄີຍໃຊ້ ({h}). ຖ້າເປີດອີເມວນັ້ນບໍ່ໄດ້ ກະລຸນາຂຽນຫາ support@thaihelper.app ພວກເຮົາຈະຊ່ວຍທ່ານ.',
+    account_exists_phone: 'ທ່ານມີບັນຊີ ThaiHelper ດ້ວຍຊື່ ແລະ ວັນເກີດນີ້ແລ້ວ. ກະລຸນາເຂົ້າລະບົບດ້ວຍເບີໂທທີ່ຢືນຢັນໄວ້ ({h}). ຖ້າເຂົ້າບໍ່ໄດ້ ກະລຸນາຂຽນຫາ support@thaihelper.app ພວກເຮົາຈະຊ່ວຍທ່ານ.',
+    account_blocked: 'ຊື່ ແລະ ວັນເກີດນີ້ບໍ່ສາມາດລົງທະບຽນໃໝ່ໄດ້. ຖ້າທ່ານຄິດວ່າຜິດພາດ ກະລຸນາຂຽນຫາ support@thaihelper.app.',
+    go_to_login:     'ໄປໜ້າເຂົ້າລະບົບ →',
     email_undeliverable: 'ອີເມວນີ້ບໍ່ສາມາດຮັບຈົດໝາຍໄດ້ ລິ້ງຢືນຢັນຈະບໍ່ໄປເຖິງທ່ານ. ກະລຸນາກວດການສະກົດຄືນ.',
     email_did_you_mean: 'ທ່ານໝາຍເຖິງ {d} ບໍ?',
     name_not_allowed: 'ກະລຸນາລົງທະບຽນດ້ວຍຊື່ຈິງຂອງທ່ານ. ຄຳວ່າ "Support" ຫຼື "Admin" ແລະ ຊື່ ThaiHelper ຖືກສະຫງວນໄວ້ ເພື່ອບໍ່ໃຫ້ຜູ້ໃດປອມເປັນພວກເຮົາຂຽນຫາຄອບຄົວ.',
@@ -970,6 +995,7 @@ export default function Register() {
   }, []);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
+  const [showLoginLink, setShowLoginLink] = useState(false);
 
   const t = T[lang] || T.en;
 
@@ -1098,6 +1124,7 @@ export default function Register() {
     if (!validate(3)) return;
     setSubmitting(true);
     setSubmitError('');
+    setShowLoginLink(false);
 
     const data = {
       first_name: firstname.trim(),
@@ -1165,8 +1192,18 @@ export default function Register() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       console.error('Submit error:', err);
+      // She already has an account (lib/duplicate-identity.js). `via` says
+      // which contact it answers to and `hint` is that contact, masked —
+      // naming it is the difference between "log in" and knowing where.
+      const accountExists = err.via === 'phone' && err.hint
+        ? t.account_exists_phone.replace('{h}', err.hint)
+        : err.via === 'email' && err.hint
+          ? t.account_exists_email.replace('{h}', err.hint)
+          : t.account_exists;
       const knownErrors = {
         duplicate_email: t.duplicate_email,
+        account_exists: accountExists,
+        account_blocked: t.account_blocked,
         area_full_address: t.area_full_address,
         name_not_allowed: t.name_not_allowed,
         // Both doors the domain check (lib/email-domain.js) closes. Naming
@@ -1184,6 +1221,10 @@ export default function Register() {
       // "something went wrong".
       if (!msg && /captcha/i.test(err.message || '')) msg = t.captcha_error;
       setSubmitError(msg || t.submit_error);
+      // The one error whose answer is a different page. Without the link she
+      // is told to log in while looking at a filled-in signup form, which is
+      // how the second account got made in the first place.
+      setShowLoginLink(err.message === 'account_exists');
     } finally {
       setSubmitting(false);
     }
@@ -2072,6 +2113,16 @@ export default function Register() {
                     fontSize: '14px',
                   }}>
                     {submitError}
+                    {showLoginLink && (
+                      <div style={{ marginTop: '10px' }}>
+                        <Link
+                          href="/login"
+                          style={{ color: '#991b1b', fontWeight: 700, textDecoration: 'underline' }}
+                        >
+                          {t.go_to_login}
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 )}
 
