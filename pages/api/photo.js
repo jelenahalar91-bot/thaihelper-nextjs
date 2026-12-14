@@ -1,5 +1,7 @@
 // POST /api/photo — Upload profile photo to Supabase Storage
-// Returns the public URL to store in Google Sheets
+// Returns the public URL to store in helper_profiles.photo_url. Public is
+// deliberate — the browse page serves the photo straight from this address.
+// Those pages carry noimageindex so the picture stays out of image search.
 
 import { getSession } from '../../lib/auth';
 import { getServiceSupabase } from '../../lib/supabase';

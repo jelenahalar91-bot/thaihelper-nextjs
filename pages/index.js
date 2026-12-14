@@ -310,6 +310,7 @@ export default function Home({ initialRecentHelpers = null, initialTotalHelpers 
         description="ThaiHelper connects families and expats in Thailand with trusted nannies, housekeepers, cooks, drivers and more. Direct connections, no middleman fees."
         path="/"
         lang={lang}
+        noImageIndex
         jsonLd={[getServiceSchema(), getFAQSchema(homeFaqs), getSpeakableSchema('/')]}
       />
 
