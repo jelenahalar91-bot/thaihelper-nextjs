@@ -1,4 +1,5 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
+import { SITE_LOCALES } from '../lib/constants/locales';
 
 // Locale-aware <html lang> — uses ctx.locale from Next.js i18n routing.
 // Without this, /th/* pages would still render with lang="en" and
@@ -10,7 +11,11 @@ class MyDocument extends Document {
   }
 
   render() {
-    const locale = this.props.locale === 'th' ? 'th' : 'en';
+    // Jede Sprache, die die Seite wirklich ausliefert — nicht nur th.
+    // Stand 10.12.2026 hängt daran mehr als Vorleseprogramme: die
+    // burmesischen Schrift- und Zeilenhöhen-Regeln in globals.css
+    // greifen über html[lang="my"], und mit lang="en" griffen sie nie.
+    const locale = SITE_LOCALES.includes(this.props.locale) ? this.props.locale : 'en';
     return (
       <Html lang={locale}>
         <Head>

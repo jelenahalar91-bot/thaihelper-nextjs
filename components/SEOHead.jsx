@@ -12,6 +12,7 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 const LANG_MAP = {
   en: { hreflang: 'en', label: 'English' },
   th: { hreflang: 'th', label: 'Thai' },
+  my: { hreflang: 'en', label: "အင်္ဂလိပ်" },
 };
 
 /**

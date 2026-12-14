@@ -19,6 +19,7 @@ export const APP_STORE_URL = 'https://apps.apple.com/app/thaihelper-app/id680179
 const COPY = {
   en: { label: 'Download ThaiHelper on the App Store', tagline: 'Get the free iPhone app' },
   th: { label: 'ดาวน์โหลด ThaiHelper บน App Store', tagline: 'รับแอป iPhone ฟรี' },
+  my: { label: "App Store မှာ ThaiHelper ကို ဒေါင်းလုဒ်လုပ်ပါ", tagline: "အခမဲ့ iPhone အက်ပ်ကို ရယူပါ" },
 };
 
 export default function AppStoreBadge({ lang = 'en', showTagline = false, className = '' }) {

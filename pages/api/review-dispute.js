@@ -24,13 +24,15 @@ async function loadReview(supabase, token) {
 
   const { data: rating } = await supabase
     .from('helper_ratings')
-    .select('id, helper_ref, employer_ref, employer_first_name, stars, comment, created_at, disputed_at')
+    .select('id, helper_ref, employer_ref, employer_first_name, stars, comment, created_at, disputed_at, hidden_at')
     .eq('id', claim.ratingId)
     .single();
 
   // Gone means it was already removed — the best possible outcome, and the
-  // page says so rather than showing an error.
-  if (!rating) return { removed: true };
+  // page says so rather than showing an error. A hidden review reads the
+  // same way from here: it is off her profile, and inviting her to argue
+  // against something nobody can see would only worry her for nothing.
+  if (!rating || rating.hidden_at) return { removed: true };
 
   // The token names the helper as well as the review, so a token can never be
   // pointed at someone else's review even if the id were guessed.

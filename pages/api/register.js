@@ -11,7 +11,7 @@ import { sendHelperConfirmation, sendAdminNotification } from '../../lib/send-co
 import { readPhoneProof } from '../../lib/phone-signup-token';
 import { numberTakenBy } from '../../lib/phone-identity';
 import { verifyTurnstile } from '../../lib/turnstile';
-import { romanizeThaiName, translateForeignText } from '../../lib/translate';
+import { romanizeThaiName, translateForeignText, translateToEnglish } from '../../lib/translate';
 import { formatAttributionString } from '../../lib/utm';
 import {
   generateLinkToken as generateLineLinkToken,
@@ -20,6 +20,7 @@ import {
 import { WP_STATUS_VALUES } from '../../lib/constants/work-permit';
 import { NATIONALITY_VALUES, deriveWpStatusFromNationality } from '../../lib/constants/nationalities';
 import { GENDER_VALUES } from '../../lib/constants/gender';
+import { serializeDurations } from '../../lib/constants/durations';
 import { VALID_CITY_SLUGS } from '../../lib/constants/cities';
 import { looksLikeFullAddress } from '../../lib/address-guard';
 import { emailDeliveryError } from '../../lib/email-domain';
@@ -58,6 +59,7 @@ export default async function handler(req, res) {
   const {
     first_name, last_name, date_of_birth, category, skills,
     city, area, area_other, additional_cities, experience, languages, rate,
+    accepted_durations,
     education, certificates, bio, email, phoneToken,
     notify_via_line, notify_via_whatsapp,
     work_permit_status, nationality, gender,
@@ -211,13 +213,21 @@ export default async function handler(req, res) {
   // for the bio: store an English translation in `bio_en` so we can render
   // the right version based on the viewer's language. Falls back to raw
   // input if the Translate API is unavailable.
-  const [cleanFirstName, cleanLastName, bioEn, areaEn, educationEn] = await Promise.all([
+  const [cleanFirstName, cleanLastName, bioResult, areaEn, educationEn] = await Promise.all([
     romanizeThaiName(first_name),
     romanizeThaiName(last_name),
-    translateForeignText(sanitizedBio),
+    translateToEnglish(sanitizedBio),
     translateForeignText(areaStored.area),
     translateForeignText(education),
   ]);
+
+  // `failed` and `not_needed` both store null here — there is no older
+  // translation to protect on an insert. scripts/backfill-bio-en.js picks
+  // the failures up afterwards.
+  const bioEn = bioResult.status === 'translated' ? bioResult.text : null;
+  if (bioResult.status === 'failed' && sanitizedBio) {
+    console.error(`[register] bio translation unavailable for ${ref} — backfill needed`);
+  }
 
   try {
     // Insert into helper_profiles
@@ -244,6 +254,16 @@ export default async function handler(req, res) {
         experience: experience || null,
         languages: languages || null,
         rate: rate || null,
+        // Which engagement lengths she accepts. serializeDurations drops
+        // anything outside the shared value list and returns null for an
+        // empty selection, so an optional field left untouched stores NULL
+        // rather than an empty string the browse filter would have to
+        // special-case.
+        accepted_durations: serializeDurations(
+          typeof accepted_durations === 'string'
+            ? accepted_durations.split(',')
+            : accepted_durations
+        ),
         education: education?.trim() || null,
         education_en: educationEn || null,
         certificates: certificates?.trim() || null,
@@ -287,8 +307,16 @@ export default async function handler(req, res) {
     // step is skipped). We derive a sensible default from the languages the
     // helper picked at signup: if they didn't select English, assume they
     // need messages translated into Thai.
+    // English first: if she reads English there is nothing to translate and
+    // no machine-translation loss to take. Otherwise Burmese, which she only
+    // ever appears in this list by having ticked it, and which is the native
+    // language of most of our Myanmar helpers — Thai is the fallback for
+    // everyone else. Changeable afterwards in the dashboard (/api/settings).
+    const spokenLanguages = String(languages || '').toLowerCase();
     const helperPreferredLanguage =
-      String(languages || '').toLowerCase().includes('english') ? 'en' : 'th';
+      spokenLanguages.includes('english') ? 'en'
+        : spokenLanguages.includes('burmese') ? 'my'
+          : 'th';
     await supabase
       .from('user_preferences')
       .upsert(

@@ -69,13 +69,22 @@ const nextConfig = {
   // is disabled so visitors aren't auto-redirected based on browser
   // Accept-Language — the LangSwitcher gives explicit control instead.
   i18n: {
-    // en/th serve the whole site. my/km/lo (Burmese, Khmer, Lao) were added
+    // en/th/my serve the whole site. km/lo (Khmer, Lao) were added
     // 2026-10-05 for the MOU helper campaign: Thailand only issues household
     // work permits to nationals of Myanmar, Laos and Cambodia, and most of
     // them read neither Thai nor English — 111 of our 117 Myanmar helpers
-    // speak Burmese, only 45 speak Thai. They cover the HELPER funnel only
-    // (landing + registration); every other page falls back to English via
-    // `T[lang] || T.en`, which is why that fallback is now mandatory.
+    // speak Burmese, only 45 speak Thai. km/lo still cover the HELPER funnel
+    // only (landing + registration); every other page falls back to English
+    // via `T[lang] || T.en`, which is why that fallback is now mandatory.
+    //
+    // Burmese outgrew that on 2026-12-10: every page carries a `my` block,
+    // and family job texts are stored translated too (job_description_my).
+    // See lib/constants/locales.js — SITE_LOCALES is what the switcher, the
+    // hreflang tags and the sitemap promise, and it is the list to edit.
+    //
+    // localeDetection stays false: nobody is auto-routed by browser language,
+    // so a helper who registered in Burmese still lands on the English page
+    // unless she picks Burmese or follows a /my link.
     locales: ['en', 'th', 'my', 'km', 'lo'],
     defaultLocale: 'en',
     localeDetection: false,

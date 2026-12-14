@@ -29,7 +29,13 @@ export default async function handler(req, res) {
   // UPDATE settings
   if (req.method === 'PUT') {
     const { preferred_language } = req.body || {};
-    const validLangs = ['en', 'th'];
+    // Which language incoming chat messages get translated INTO. Burmese
+    // joined on 2026-12-09: a Myanmar helper used to be stuck choosing
+    // between English and Thai here, and /api/messages translates to
+    // whatever this says, so an employer's English message reached her in
+    // a language she may not read either. Keep in sync with
+    // SUPPORTED_LANGS in pages/_app.js.
+    const validLangs = ['en', 'th', 'my'];
 
     if (!validLangs.includes(preferred_language)) {
       return res.status(400).json({ error: 'Invalid language' });

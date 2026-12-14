@@ -113,10 +113,16 @@ export default async function handler(req, res) {
     const helperRef = String(req.query.helper || '').trim().toUpperCase();
     if (!helperRef) return res.status(400).json({ error: 'helper required' });
 
+    // hidden_at is moderation's undo-able delete: the row stays, with its id
+    // and the helper's dispute on it, but it is gone from every reader and
+    // from the ★-average (scripts/supabase-rating-hidden.sql). Filtering here
+    // covers the public list, the count that decides visibility and the
+    // author's own myRating in one place.
     const { data, error } = await supabase
       .from('helper_ratings')
       .select('stars, comment, employer_first_name, employer_ref, created_at, updated_at')
       .eq('helper_ref', helperRef)
+      .is('hidden_at', null)
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -219,6 +225,23 @@ export default async function handler(req, res) {
       return res.status(403).json({
         error: 'You can only rate helpers after you have exchanged messages with them.',
         reason: eligibility.reason,
+      });
+    }
+
+    // A review taken down by ThaiHelper must not come back through the form.
+    // The upsert below would otherwise UPDATE the hidden row and leave
+    // hidden_at set — the family would write a new review, be told it saved,
+    // and nobody would ever see it. Refusing says so out loud instead.
+    const { data: existing } = await supabase
+      .from('helper_ratings')
+      .select('hidden_at')
+      .eq('helper_ref', cleanHelperRef)
+      .eq('employer_ref', employer_ref)
+      .maybeSingle();
+    if (existing?.hidden_at) {
+      return res.status(403).json({
+        error: 'This review was taken down by ThaiHelper. Please contact support@thaihelper.app.',
+        reason: 'hidden',
       });
     }
 

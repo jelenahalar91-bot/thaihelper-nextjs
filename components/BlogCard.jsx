@@ -4,8 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { useLang } from '@/pages/_app';
 
 const CATEGORY_LABELS = {
-  families: { en: 'FAMILIES', th: 'ครอบครัว' },
-  helpers: { en: 'HELPERS', th: 'ผู้ช่วย' },
+  families: { en: 'FAMILIES', th: 'ครอบครัว',
+  my: "မိသားစုများ", },
+  helpers: { en: 'HELPERS', th: 'ผู้ช่วย',
+  my: "အကူအညီပေးသူများ", },
 };
 
 export default function BlogCard({ post }) {

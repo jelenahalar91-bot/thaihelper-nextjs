@@ -20,6 +20,7 @@ import { helperShareUrl, SHARE_SITE_URL } from '@/lib/share-profile';
 import { GENDER_FILTER_OPTIONS } from '@/lib/constants/gender';
 import AreaFilter from '@/components/AreaFilter';
 import { areaFilterMatches } from '@/lib/constants/areas';
+import { HELPER_DURATIONS, acceptsDuration } from '@/lib/constants/durations';
 
 // How many helper cards to render at once. Used both for the server-rendered
 // first page (keeps initial HTML small) and as the client-side "reveal" step
@@ -54,6 +55,7 @@ const T = {
     filter_exp_label:   'Experience (years)',
     filter_lang_label:  'Languages',
     filter_gender_label: 'Gender',
+    filter_dur_label:   'Job length',
     filter_nat_label:   'Nationality',
     filter_wp_label:    'Work Permit',
     filter_rating_label:'Rating',
@@ -120,6 +122,7 @@ const T = {
     filter_exp_label:   'ประสบการณ์ (ปี)',
     filter_lang_label:  'ภาษา',
     filter_gender_label: 'เพศ',
+    filter_dur_label:   'ระยะเวลางาน',
     filter_nat_label:   'สัญชาติ',
     filter_wp_label:    'ใบอนุญาตทำงาน',
     filter_rating_label:'คะแนนรีวิว',
@@ -154,6 +157,73 @@ const T = {
     footer_company: 'บริษัท', footer_contact: 'ติดต่อ', footer_line: 'LINE', footer_about: 'เกี่ยวกับเรา', footer_press: 'สำหรับสื่อมวลชน', footer_faq: 'คำถามที่พบบ่อย',
     footer_legal: 'กฎหมาย', footer_privacy: 'นโยบายความเป็นส่วนตัว', footer_terms: 'ข้อกำหนดการใช้งาน',
     footer_disclaimer: 'ThaiHelper.app ใช้งานฟรี เราไม่ใช่บริษัทจัดหางานและไม่ได้ให้บริการจัดหางาน การปฏิบัติตามกฎหมายแรงงานและกฎหมายตรวจคนเข้าเมืองของไทยเป็นความรับผิดชอบของผู้ใช้แต่เพียงผู้เดียว',
+  },
+  my: {
+    nav_employers:  "မိသားစုများအတွက်",
+    nav_employers_q:"အိမ်အကူငှားဖို့ ရှာနေလား။",
+    nav_resources:  "အရင်းအမြစ်များ",
+    nav_wizard:     "အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်",
+    nav_directory:  "ကျွမ်းကျင်သူလမ်းညွှန်",
+    nav_about:      "အကြောင်း",
+    nav_faq:        "အမြဲမေးလေ့ရှိသောမေးခွန်းများ",
+    nav_home:       "အိမ်",
+    nav_blog:       "ဘလော့ဂ်",
+    nav_login:      "လော့ဂ်အင်",
+    nav_cta:        "အခမဲ့မှတ်ပုံတင်ပါ",
+    hero_badge:     "🇹🇭 ထိုင်းနိုင်ငံတွင် အကူအညီရှာဖွေပါ",
+    hero_h1:        "ယုံကြည်စိတ်ချရသော အကူအညီပေးသူများကို ကြည့်ရှုပါ",
+    hero_sub:       "ကလေးထိန်းများ၊ အိမ်အကူများ၊ စားဖိုမှူးများ၊ ယာဉ်မောင်းများနှင့် အခြားအရာများကို တိုက်ရိုက်ရှာဖွေပါ၊ ကြားခံမရှိပါ။",
+    launch_banner:  "🎉 အကူအညီပေးသူများအတွက် အမြဲတမ်း အခမဲ့ဖြစ်သည် — မိသားစုများအတွက်လည်း အခမဲ့ဖြစ်သည်။ အကူအညီပေးသူများထံ တိုက်ရိုက် မက်ဆေ့ချ်ပို့ပါ၊ အခကြေးငွေမရှိ၊ ကော်မရှင်မရှိပါ။",
+    filter_title:   "စစ်ထုတ်ကိရိယာများ",
+    filter_show_filters: "စစ်ထုတ်ကိရိယာများ",
+    filter_show_results: "ရလဒ် {n} ခု ပြပါ",
+    filter_city_label:  "မြို့",
+    filter_cat_label:   "အမျိုးအစား",
+    filter_area_label:  "ဧရိယာ",
+    filter_age_label:   "အသက်အရွယ်",
+    filter_exp_label:   "အတွေ့အကြုံ (နှစ်)",
+    filter_lang_label:  "ဘာသာစကားများ",
+    filter_gender_label: "ကျား၊မ",
+    filter_dur_label:   "အလုပ်ကြာချိန်",
+    filter_nat_label:   "နိုင်ငံသားဖြစ်မှု",
+    filter_wp_label:    "အလုပ်လုပ်ခွင့်ပါမစ်",
+    filter_rating_label:"အဆင့်သတ်မှတ်ချက်",
+    filter_rating_any:  "မည်သည့်အဆင့်သတ်မှတ်ချက်မဆို",
+    filter_rating_rated:"အဆင့်သတ်မှတ်ထားသည်",
+    filter_city:    "မြို့အားလုံး",
+    filter_cat:     "အမျိုးအစားအားလုံး",
+    filter_area_ph: "ဧရိယာအလိုက် ရှာဖွေရန်...",
+    filter_reset:   "စစ်ထုတ်မှုများကို ပြန်လည်သတ်မှတ်ပါ",
+    load_more:      "အကူအညီပေးသူများကို ပိုမိုပြသပါ",
+    sort_label:     "အလိုက်စဥ်သည်",
+    sort_active:    "မကြာသေးမီက လှုပ်ရှားခဲ့သည်",
+    sort_newest:    "အသစ်ဆုံး",
+    sort_rating:    "အဆင့်သတ်မှတ်ချက် အမြင့်ဆုံး",
+    results:        "ကူညီသူများတွေ့ရှိ",
+    no_results:     "ကူညီသူများ မတွေ့ရ",
+    no_results_sub: "သင့်စစ်ထုတ်မှုများကို ချိန်ညှိကြည့်ပါ သို့မဟုတ် မကြာမီ ပြန်လည်စစ်ဆေးပါ — အကူအညီပေးသူအသစ်များသည် နေ့စဉ် မှတ်ပုံတင်ကြသည်။",
+    card_exp:       "အတွေ့အကြုံနှစ်",
+    // "Phone" alone reads as "has a phone number"; the claim is that an SMS
+    // code actually reached it.
+    card_phone_verified: "ဖုန်းကို အတည်ပြုပြီးပါပြီ",
+    // "connected", not "verified": adding a bot as a friend proves somebody
+    // has a LINE account, which is free and unlimited. Calling both badges
+    // "verified" would read as two equivalent checks — see HelperCard.
+    card_line_connected: "LINE ချိတ်ဆက်ပြီးပါပြီ",
+    card_signin:    "မက်ဆေ့ချ်သို့ ဝင်ရောက်ပါ",
+    card_signin_btn:"ဝင်ရောက်ရန် / မှတ်ပုံတင်ရန်",
+    fav_add:        "အကြိုက်ဆုံးများသို့ သိမ်းဆည်းပါ",
+    fav_remove:     "အကြိုက်ဆုံးများမှ ဖယ်ရှားရန်",
+    fav_login:      "အကြိုက်ဆုံးများကို သိမ်းဆည်းရန် အလုပ်ရှင်အဖြစ် ဝင်ရောက်ပါ",
+    cta_title:      "သင်ဟာ အလုပ်ရှာနေတဲ့ အိမ်အကူတစ်ယောက်လား။",
+    cta_sub:        "သင့်ရဲ့ အခမဲ့ပရိုဖိုင်ကို ဖန်တီးပြီး မိသားစုတွေက သင့်ကို ရှာဖွေနိုင်အောင် လုပ်ပေးပါ။",
+    cta_btn:        "ယခုပဲ မှတ်ပုံတင်ပါ — အခမဲ့ →",
+    footer_desc: "ThaiHelper သည် ထိုင်းနိုင်ငံရှိ မိသားစုများနှင့် နိုင်ငံခြားသားများကို ယုံကြည်စိတ်ချရသော အိမ်ထောင်စုဝန်ထမ်းများနှင့် ချိတ်ဆက်ပေးသည်။",
+    footer_app: "အခမဲ့အက်ပ်ကို ရယူပါ",
+    footer_product: "ထုတ်ကုန်", footer_find: "အကျိုးကျေးဇူးများ", footer_hire: "အမျိုးအစားများ", footer_pricing: "ဈေးနှုန်း", footer_employers: "မိသားစုများအတွက်",
+    footer_company: "ကုမ္ပဏီ", footer_contact: "ဆက်သွယ်ရန်", footer_line: "လိုင်း", footer_about: "အကြောင်း", footer_press: "သတင်းစာ", footer_faq: "အမြဲမေးလေ့ရှိသောမေးခွန်းများ",
+    footer_legal: "ဥပဒေရေးရာ", footer_privacy: "ကိုယ်ရေးအချက်အလက်မူဝါဒ", footer_terms: "ဝန်ဆောင်မှုစည်းကမ်းချက်များ",
+    footer_disclaimer: "ThaiHelper.app ကို အခမဲ့အသုံးပြုနိုင်ပါသည်။ ကျွန်ုပ်တို့သည် အလုပ်ခန့်ထားရေးအေဂျင်စီမဟုတ်သလို အလုပ်နေရာချထားရေးဝန်ဆောင်မှုများကိုလည်း မပေးဆောင်ပါ။ ထိုင်းအလုပ်သမားနှင့် လူဝင်မှုကြီးကြပ်ရေးဥပဒေများကို လိုက်နာခြင်းသည် အသုံးပြုသူများ၏ တစ်ဦးတည်းသောတာဝန်ဖြစ်သည်။",
   },
 };
 
@@ -368,6 +438,9 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
   const [filterLanguages, setFilterLanguages] = useState([]);
   const [filterWp, setFilterWp] = useState('');
   const [filterGender, setFilterGender] = useState('');
+  // Which engagement length the family needs — matched against the helper's
+  // accepted_durations. Single choice: a family is hiring for one job.
+  const [filterDuration, setFilterDuration] = useState('');
   const [filterNationality, setFilterNationality] = useState('');
   const [filterMinRating, setFilterMinRating] = useState(''); // '' | 'rated' | '3' | '4' | '4.5'
   // Default 'active' so helpers who log in regularly rank above ones who
@@ -380,7 +453,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
   const [visibleCount, setVisibleCount] = useState(SSR_INITIAL_PAGE);
   useEffect(() => {
     setVisibleCount(SSR_INITIAL_PAGE);
-  }, [filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterMinRating, sortBy]);
+  }, [filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterDuration, filterMinRating, sortBy]);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // The server rendered only the first page (see SSR_INITIAL_PAGE) for a fast,
@@ -632,6 +705,12 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     // which is what the /profile banner is there to fix.
     if (filterGender && h.gender !== filterGender) return false;
 
+    // Job length — exclusive for the same reason as gender: a family that
+    // needs three weeks of cover does not want the helpers who never said
+    // mixed in. The control only appears once some helper has answered, so
+    // this can never silently empty the list.
+    if (filterDuration && !acceptsDuration(h.acceptedDurations, filterDuration)) return false;
+
     // Rating filter — unrated helpers are excluded as soon as any rating
     // filter is active ('rated' = has at least one review, numbers = min avg).
     if (filterMinRating) {
@@ -640,7 +719,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     }
 
     return true;
-  }), [helpers, filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterMinRating]);
+  }), [helpers, filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterDuration, filterMinRating]);
 
   // Sorted view — 'active' (default) ranks recent logins first and pushes
   // helpers who never come back to the bottom (missing lastActiveAt = the
@@ -676,6 +755,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     setFilterWp('');
     setFilterNationality('');
     setFilterGender('');
+    setFilterDuration('');
     setFilterMinRating('');
   };
 
@@ -695,10 +775,20 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     [helpers]
   );
 
+  // Same rule for the job-length filter: every helper who registered before
+  // the field existed has it empty, and a filter where every option returns
+  // zero results reads as broken rather than as empty. It appears by itself
+  // once the first helper has answered.
+  const hasDurationHelpers = useMemo(
+    () => helpers.some(h => !!h.acceptedDurations),
+    [helpers]
+  );
+
   const activeFilterCount =
     (filterCity ? 1 : 0) + (filterCat ? 1 : 0) + (filterArea ? 1 : 0) +
     (filterAgeRange ? 1 : 0) + (filterMinExp ? 1 : 0) + filterLanguages.length +
     (filterWp ? 1 : 0) + (filterNationality ? 1 : 0) + (filterGender ? 1 : 0) +
+    (filterDuration ? 1 : 0) +
     (filterMinRating ? 1 : 0);
 
   // Point the canonical URL at the matching /hire/ landing page when the
@@ -801,7 +891,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                     <Link href="/login" className="text-sm font-semibold text-gray-700 hover:text-[#006a62] transition-colors">
                       {t.nav_login}
                     </Link>
-                    <LangSwitcher languages={['en', 'th']} />
+                    <LangSwitcher />
                     <Link
                       href="/signup"
                       className="px-5 py-2.5 rounded-full bg-gradient-to-br from-[#006a62] to-[#004d47] text-white text-sm font-semibold hover:shadow-lg transition-all whitespace-nowrap"
@@ -860,6 +950,8 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                 filterWp={filterWp} setFilterWp={setFilterWp}
                 filterNationality={filterNationality} setFilterNationality={setFilterNationality}
                 filterGender={filterGender} setFilterGender={setFilterGender}
+                filterDuration={filterDuration} setFilterDuration={setFilterDuration}
+                hasDurationHelpers={hasDurationHelpers}
                 filterMinRating={filterMinRating} setFilterMinRating={setFilterMinRating}
                 hasRatedHelpers={hasRatedHelpers}
                 activeFilterCount={activeFilterCount}
@@ -1030,6 +1122,8 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                     filterWp={filterWp} setFilterWp={setFilterWp}
                     filterNationality={filterNationality} setFilterNationality={setFilterNationality}
                     filterGender={filterGender} setFilterGender={setFilterGender}
+                    filterDuration={filterDuration} setFilterDuration={setFilterDuration}
+                    hasDurationHelpers={hasDurationHelpers}
                     filterMinRating={filterMinRating} setFilterMinRating={setFilterMinRating}
                     hasRatedHelpers={hasRatedHelpers}
                     activeFilterCount={activeFilterCount}
@@ -1165,6 +1259,8 @@ function FilterSidebar({
   filterWp, setFilterWp,
   filterNationality, setFilterNationality,
   filterGender, setFilterGender,
+  filterDuration, setFilterDuration,
+  hasDurationHelpers,
   filterMinRating, setFilterMinRating,
   hasRatedHelpers,
   activeFilterCount, onResetFilters,
@@ -1329,11 +1425,30 @@ function FilterSidebar({
               onClick={() => setFilterGender(filterGender === o.value ? '' : o.value)}
             >
               <span style={{ marginRight: '4px' }}>{o.emoji}</span>
-              {lang === 'th' ? o.th : o.en}
+              {(o[lang] || o.en)}
             </ChipButton>
           ))}
         </div>
       </FilterGroup>
+
+      {/* Job length — only once some helper has answered (see
+          hasDurationHelpers). Chips, not a dropdown: four short options, and
+          it is the control a family hiring for a holiday reaches for first. */}
+      {hasDurationHelpers && (
+      <FilterGroup label={t.filter_dur_label}>
+        <div style={chipRowStyle}>
+          {HELPER_DURATIONS.map(o => (
+            <ChipButton
+              key={o.value}
+              active={filterDuration === o.value}
+              onClick={() => setFilterDuration(filterDuration === o.value ? '' : o.value)}
+            >
+              {o[lang] || o.en}
+            </ChipButton>
+          ))}
+        </div>
+      </FilterGroup>
+      )}
 
       {/* Nationality */}
       <FilterField label={t.filter_nat_label}>
@@ -1344,7 +1459,7 @@ function FilterSidebar({
         >
           {NATIONALITY_FILTER_OPTIONS.map(o => (
             <option key={o.value || 'all'} value={o.value}>
-              {o.flag ? `${o.flag} ` : ''}{lang === 'th' ? o.th : o.en}
+              {o.flag ? `${o.flag} ` : ''}{(o[lang] || o.en)}
             </option>
           ))}
         </select>
@@ -1359,7 +1474,7 @@ function FilterSidebar({
         >
           {WP_FILTER_OPTIONS.map(o => (
             <option key={o.value || 'all'} value={o.value}>
-              {lang === 'th' ? o.th : o.en}
+              {(o[lang] || o.en)}
             </option>
           ))}
         </select>

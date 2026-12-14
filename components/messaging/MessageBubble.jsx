@@ -22,7 +22,13 @@ import { sharesContactDetails } from '../../lib/contact-warning';
 const VIDEO_CALL_URL_RE = /https:\/\/meet\.(?:jit\.si|ffmuc\.net)\/ThaiHelper-[A-Za-z0-9]+/;
 
 export default function MessageBubble({ message, isOwn, t, onUpgrade }) {
-  const [showOriginal, setShowOriginal] = useState(false);
+  // `content_translated` holds the message in the RECIPIENT's language, so
+  // defaulting to it showed senders their own words translated away: a
+  // helper writing Burmese saw her sent message in English and could not
+  // tell whether it had gone out in the wrong language. Own messages
+  // therefore open on what was actually typed, and the toggle reveals what
+  // the other side reads.
+  const [showOriginal, setShowOriginal] = useState(isOwn);
 
   // ── Locked variant ──────────────────────────────────────────────────────
   if (message.is_locked) {

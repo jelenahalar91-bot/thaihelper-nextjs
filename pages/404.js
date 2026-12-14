@@ -19,6 +19,14 @@ const T = {
     cta_helpers: '\u0E14\u0E39\u0E1C\u0E39\u0E49\u0E0A\u0E48\u0E27\u0E22',
     cta_register: '\u0E2A\u0E21\u0E31\u0E04\u0E23\u0E1F\u0E23\u0E35',
   },
+  my: {
+    title: "စာမျက်နှာမတွေ့ပါ – ThaiHelper",
+    heading: "စာမျက်နှာကို ရှာမတွေ့ပါ",
+    text: "သင်ရှာဖွေနေသော စာမျက်နှာသည် မရှိပါ သို့မဟုတ် ရွှေ့ပြောင်းပြီးဖြစ်သည်။",
+    cta_home: "မူလစာမျက်နှာသို့ ပြန်သွားပါ",
+    cta_helpers: "အကူအညီပေးသူများကို ကြည့်ရှုပါ",
+    cta_register: "အခမဲ့မှတ်ပုံတင်ပါ",
+  },
 };
 
 export default function Custom404() {

@@ -30,6 +30,15 @@ const T = {
     none_found: 'ไม่มีในรายการ? เลือก “อื่นๆ”',
     max: (n) => `เลือกได้สูงสุด ${n} ย่าน`,
   },
+  my: {
+    anywhere: (city) => `${city} မှာ ဘယ်နေရာမဆို`,
+    other: "အခြား",
+    other_ph: "သင့်ဧရိယာကို ရိုက်ထည့်ပါ",
+    plain_ph: "ဥပမာ- ရပ်ကွက် သို့မဟုတ် ခရိုင်",
+    search_ph: "ဧရိယာရှာဖွေရန် ရိုက်ထည့်ပါ",
+    none_found: "စာရင်းထဲမှာ မရှိဘူးလား။ “အခြား” ကိုသုံးပါ။",
+    max: (n) => `${n} အထိ ကောက်ယူနိုင်ပါသည်။`,
+  },
 };
 
 const SEARCH_FROM = 16; // lists longer than this get a find-as-you-type line

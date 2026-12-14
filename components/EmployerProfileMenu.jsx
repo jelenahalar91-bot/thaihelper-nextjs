@@ -30,6 +30,13 @@ const T = {
     menu_directory: 'รายชื่อผู้เชี่ยวชาญ',
     logout: 'ออกจากระบบ',
   },
+  my: {
+    menu_dashboard: "ဒက်ရှ်ဘုတ်",
+    menu_profile: "ပရိုဖိုင်",
+    menu_settings: "ဆက်တင်များ",
+    menu_directory: "ကျွမ်းကျင်သူလမ်းညွှန်",
+    logout: "လော့ဂ်အောက်ထွက်ရန်",
+  },
 };
 
 export default function EmployerProfileMenu({ profile, lang = 'en', current }) {

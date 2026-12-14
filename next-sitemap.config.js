@@ -1,6 +1,14 @@
+// Kept in step with lib/constants/locales.js by hand: that file is an ES
+// module and this config is CommonJS, so it cannot be imported here.
+// SITE_LOCALES is the list that gets hreflang alternates; ALL_LOCALES is
+// every prefix Next.js serves, all of which stay out of <loc>.
+const SITE_LOCALES = ['en', 'th', 'my'];
+const ALL_LOCALES = ['en', 'th', 'my', 'km', 'lo'];
+const SITE = 'https://thaihelper.app';
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://thaihelper.app',
+  siteUrl: SITE,
   // robots.txt is managed manually in public/robots.txt (see commit
   // 413204b — bot-blocking strategy from the May 2026 Egress overage).
   // next-sitemap was silently overwriting the manual file on every
@@ -23,9 +31,11 @@ module.exports = {
   // hreflang alternates linking each to its /th/ pendant. Done by
   // excluding /th/* paths below and returning null for them in transform.
   alternateRefs: [
-    { href: 'https://thaihelper.app',       hreflang: 'en' },
-    { href: 'https://thaihelper.app/th',    hreflang: 'th' },
-    { href: 'https://thaihelper.app',       hreflang: 'x-default' },
+    ...SITE_LOCALES.map((l) => ({
+      href: l === 'en' ? SITE : `${SITE}/${l}`,
+      hreflang: l,
+    })),
+    { href: SITE, hreflang: 'x-default' },
   ],
 
   // Do NOT index auth, dashboard, or user-specific pages.
@@ -41,18 +51,13 @@ module.exports = {
     '/employer-profile',
     '/employer-register',
     '/api/*',
-    '/th',
-    '/th/*',
-    // my/km/lo (added 2026-10-05) translate the helper funnel only. Every
-    // other page renders English under those prefixes, so letting them into
-    // the sitemap would hand Google three duplicate copies of the whole site.
-    // They are reached from the ads by direct link, which needs no sitemap.
-    '/my',
-    '/my/*',
-    '/km',
-    '/km/*',
-    '/lo',
-    '/lo/*',
+    // Every non-default locale prefix is kept out of <loc>. A fully
+    // translated one is carried as an hreflang alternate on the EN entry
+    // instead (see alternateRefs); a funnel-only one is not declared at
+    // all, because the pages under it render English and claiming
+    // otherwise would hand Google a duplicate copy of the whole site.
+    // Those are reached from the ads by direct link, which needs no sitemap.
+    ...ALL_LOCALES.filter((l) => l !== 'en').flatMap((l) => [`/${l}`, `/${l}/*`]),
   ],
 
   // Pages that next-sitemap can't discover on its own:
@@ -123,7 +128,7 @@ module.exports = {
     // Belt-and-suspenders: even with /th/* in exclude, return null here
     // for any /th-prefixed path that slips through. Prevents the
     // /th/th/ alternateRef bug from ever recurring.
-    for (const loc of ['th', 'my', 'km', 'lo']) {
+    for (const loc of ALL_LOCALES.filter((l) => l !== 'en')) {
       if (path === `/${loc}` || path.startsWith(`/${loc}/`)) {
         return null;
       }

@@ -117,6 +117,55 @@ const T = {
     why: 'ทำไม?',
     why_text: 'การยืนยันเบอร์โทรช่วยให้ครอบครัวมั่นใจว่าบัญชีของคุณเป็นของบุคคลจริง โปรไฟล์ที่มีเครื่องหมายยืนยันได้รับการติดต่อมากกว่าอย่างมีนัยสำคัญ',
   },
+  my: {
+    title: "ဖုန်းအတည်ပြုခြင်း",
+    // Prompt variant — shown at the TOP of the helper dashboard to anyone who
+    // has no number yet. The settings-card wording below sells a checkmark
+    // badge, which is our concern, not hers. These two lines name the two
+    // things she actually loses without a number: she cannot get back in
+    // without her email, and she never hears that a family wrote.
+    prompt_title: "သင့်ဖုန်းနံပါတ်ကို ထည့်ပါ",
+    prompt_sub: "ဒါကြောင့် သင့်အီးမေးလ်မပါဘဲ အကောင့်ဝင်နိုင်ပါတယ် — မိသားစုတစ်စုက သင့်ဆီစာရေးတဲ့အခါ ကျွန်ုပ်တို့က သင့်ဆီစာပို့နိုင်ပါတယ်။",
+    prompt_cta: "နံပါတ်ထည့်ပါ",
+    sub_unverified: "သင့်အကောင့်သည် အစစ်အမှန်ဖြစ်ကြောင်း မိသားစုများသိရှိစေရန် သင့်ဖုန်းနံပါတ်ကို အတည်ပြုပါ။ သင့်နံပါတ်ကို ဘယ်သောအခါမှ အများသူငှာ မပြသပါ — အစိမ်းရောင် အမှန်ခြစ်တံဆိပ်သာ သင့်ပရိုဖိုင်တွင် ပေါ်ပါသည်။",
+    sub_verified_helper: "သင့်နံပါတ်ကို အတည်ပြုပြီးပါပြီ။ အစိမ်းရောင် အမှန်ခြစ်တံဆိပ်ကို ယခု သင့်ပရိုဖိုင်တွင် မြင်နိုင်ပါပြီ။",
+    sub_verified_employer: "သင့်နံပါတ်ကို အတည်ပြုပြီးပါပြီ။",
+    label_country: "နိုင်ငံ",
+    label_number: "ဖုန်းနံပါတ်",
+    placeholder_number: "ဥပမာ - 089 123 4567",
+    btn_send: "အတည်ပြုကုဒ်ပို့ပါ",
+    btn_sending: "ပို့နေသည်…",
+    btn_resend: "ကုဒ်ပြန်ပို့ပါ",
+    btn_verify: "ကုဒ်ကို အတည်ပြုပါ",
+    btn_verifying: "အတည်ပြုနေသည်…",
+    btn_change: "နံပါတ်ပြောင်းပါ",
+    label_code: "SMS မှ ဂဏန်း ၆ လုံးပါ ကုဒ်ကို ရိုက်ထည့်ပါ။",
+    placeholder_code: '123456',
+    msg_sent: "ကုဒ်ပို့ပြီးပါပြီ။ သင့် SMS ကို စစ်ဆေးပါ။",
+    msg_expires: "ကုဒ်သည် ၁၀ မိနစ်အတွင်း သက်တမ်းကုန်ဆုံးပါမည်။",
+    msg_attempts_left: "{n} ကြိမ် ကြိုးစားရန် ကျန်ရှိသည်။",
+    badge_verified: "ဖုန်းကို အတည်ပြုပြီးပါပြီ",
+    privacy: "သင့်နံပါတ်ကို လုံခြုံစွာသိမ်းဆည်းထားပြီး မည်သူမျှမပြပါ။",
+    err_invalid_phone: "အဲဒါ တရားဝင်ဖုန်းနံပါတ်နဲ့ တူပုံမပေါ်ဘူး။",
+    err_rate_limited: "တောင်းဆိုမှုများလွန်းပါသည်။ မိနစ် {n} အတွင်း ထပ်မံကြိုးစားပါ။",
+    // Deliberately vague about WHOSE account holds the number: saying "this
+    // number already belongs to TH-XXXX" would turn the form into a lookup
+    // tool for finding out who is on the platform.
+    err_phone_in_use: "ထိုနံပါတ်ကို အခြားအကောင့်တွင် အတည်ပြုပြီးဖြစ်သည်။ နံပါတ်တစ်ခုစီကို တစ်ကြိမ်သာ အသုံးပြုနိုင်ပါသည်။",
+    err_phone_blocked: "အဲဒီနံပါတ်ကို အသုံးပြုလို့မရပါဘူး။ ဒါက အမှားအယွင်းတစ်ခုလို့ သင်ထင်ရင် support@thaihelper.app ကို ဆက်သွယ်ပါ။",
+    // Reachable right after signup: the account is logged in before the
+    // confirmation link has been clicked. Name the next step rather than
+    // just refusing, so nobody is left tapping a button that does nothing.
+    err_email_not_verified: "သင့်အီးမေးလ်ကို ဦးစွာအတည်ပြုပါ — ကျွန်ုပ်တို့ပေးပို့ထားသောလင့်ခ်ကို သင့်ဝင်စာပုံးတွင် စစ်ဆေးပါ။ ထို့နောက် ပြန်လာပြီး သင့်ဖုန်းကို အတည်ပြုပါ။",
+    err_sms_failed: "ထိုနံပါတ်သို့ SMS ပို့၍မရပါ။ စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ၊ သို့မဟုတ် support@thaihelper.app သို့ ဆက်သွယ်ပါ။",
+    err_wrong_code: "ကုဒ်မှားနေသည်။ {n} ကြိုးစားရန် ကျန်သေးသည်။",
+    err_too_many_attempts: "မှားယွင်းသောကြိုးပမ်းမှု အကြိမ်ရေများလွန်းပါသည်။ ကုဒ်အသစ်တစ်ခု တောင်းဆိုပါ။",
+    err_expired: "ကုဒ်သက်တမ်းကုန်ဆုံးသွားပါပြီ။ အသစ်တစ်ခုတောင်းဆိုပါ။",
+    err_generic: "တစ်ခုခု မှားသွားတယ်။ ထပ်ကြိုးစားပါ။",
+    line_already: "LINE ချိတ်ဆက်ပြီးပါပြီ ✓",
+    why: "ဘာကြောင့်လဲ။",
+    why_text: "အတည်ပြုထားသော ဖုန်းနံပါတ်သည် မိသားစုများအား အကောင့်သည် အမှန်တကယ် ဆက်သွယ်နိုင်သော ပုဂ္ဂိုလ်တစ်ဦး၏ အကောင့်ဖြစ်ကြောင်း ညွှန်ပြသည်။ အစိမ်းရောင် အမှန်ခြစ်တံဆိပ်ပါသော ပရိုဖိုင်များသည် ဆက်သွယ်ရန် တောင်းဆိုမှုများ သိသိသာသာ များပြားလာပါသည်။",
+  },
 };
 
 export default function PhoneVerificationCard({

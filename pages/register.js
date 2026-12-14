@@ -13,6 +13,7 @@ import AreaPicker from '@/components/AreaPicker';
 import { WP_STATUS_OPTIONS } from '@/lib/constants/work-permit';
 import { NATIONALITY_OPTIONS } from '@/lib/constants/nationalities';
 import { GENDER_OPTIONS } from '@/lib/constants/gender';
+import { HELPER_DURATIONS } from '@/lib/constants/durations';
 import WorkPermitNotice from '@/components/WorkPermitNotice';
 import { suggestEmail } from '@/lib/email-typo';
 import { computeAge, validateDob } from '@/lib/age';
@@ -114,6 +115,8 @@ const T = {
     edu_ph:          'e.g. High School, Bachelor\'s Degree, Vocational Training…',
     cert_label:      'Certificates & Qualifications (optional)',
     cert_ph:         'e.g. First Aid, Childcare Certificate, Food Safety, Cooking Diploma…',
+    dur_label:       'Job lengths you accept',
+    dur_hint:        'Optional — tick every length you would take. Families who need help for only a few weeks can find you only if you tick it.',
     bio_label:       'About You',
     bio_ph:          'e.g. I have 5 years of experience as a nanny for a Thai-expat family in Phuket. I speak English and some Thai. I love working with children and am patient, caring and reliable.',
     bio_generate:    '✨ Write bio for me',
@@ -281,6 +284,8 @@ const T = {
     edu_ph:          'เช่น มัธยมปลาย, ปริญญาตรี, อาชีวศึกษา…',
     cert_label:      'ใบรับรอง / คุณสมบัติ (ไม่จำเป็น)',
     cert_ph:         'เช่น ปฐมพยาบาล, ใบรับรองดูแลเด็ก, อาหารปลอดภัย, ประกาศนียบัตรทำอาหาร…',
+    dur_label:       'ระยะเวลางานที่คุณรับ',
+    dur_hint:        'ไม่บังคับ — เลือกได้หลายข้อ ครอบครัวที่ต้องการคนช่วยงานเพียงไม่กี่สัปดาห์จะค้นหาคุณเจอก็ต่อเมื่อคุณเลือกไว้',
     bio_label:       'เกี่ยวกับคุณ',
     bio_ph:          'เช่น ฉันมีประสบการณ์ 5 ปีในการดูแลเด็กให้กับครอบครัวชาวต่างชาติในภูเก็ต พูดภาษาอังกฤษได้และไทยได้บ้าง ฉันรักการทำงานกับเด็กและมีความอดทน ใส่ใจ และน่าเชื่อถือ',
     bio_generate:    '✨ เขียน Bio ให้ฉัน',
@@ -455,6 +460,8 @@ const T = {
     edu_ph:          'ဥပမာ အထက်တန်း၊ ဘွဲ့၊ အသက်မွေးပညာ သင်တန်း…',
     cert_label:      'လက်မှတ်များနှင့် အရည်အချင်းများ (မဖြည့်လည်းရသည်)',
     cert_ph:         'ဥပမာ ရှေးဦးသူနာပြုစု၊ ကလေးထိန်းသိမ်းမှု လက်မှတ်၊ အစားအစာ ဘေးကင်းရေး…',
+    dur_label:       'အလုပ်တစ်ခု ဘယ်လောက်ကြာကြာ လုပ်နိုင်မလဲ',
+    dur_hint:        'ရွေးချယ်နိုင်သည် — သင်လိုချင်သော အလုပ်ကြာချိန်တိုင်းကို ရွေးချယ်ပါ။ ရက်သတ္တပတ်အနည်းငယ်သာ အကူအညီလိုအပ်သော မိသားစုများသည် သင်ရွေးချယ်မှသာ သင့်အား ရှာဖွေနိုင်ပါသည်။',
     bio_label:       'သင့်အကြောင်း',
     bio_ph:          'ဥပမာ ဖူးခက်ရှိ မိသားစုတစ်ခုတွင် ကလေးထိန်းအဖြစ် ၅ နှစ် အတွေ့အကြုံ ရှိပါသည်။ အင်္ဂလိပ်နှင့် ထိုင်းစကား အနည်းငယ် ပြောတတ်သည်။ ကလေးများနှင့် အလုပ်လုပ်ရသည်ကို နှစ်သက်ပြီး စိတ်ရှည်၊ ဂရုစိုက်၊ ယုံကြည်ရသူ ဖြစ်ပါသည်။',
     bio_generate:    '✨ ကိုယ်ရေးအကျဉ်း ရေးပေးပါ',
@@ -464,7 +471,7 @@ const T = {
     bio_hint3:       'ယခင် ဘယ်မှာ အလုပ်လုပ်ခဲ့သလဲ?',
     bio_notice:      'ဖုန်းနံပါတ်၊ အီးမေးလ် သို့မဟုတ် ဆိုရှယ်မီဒီယာ လင့်ခ်များ ဤနေရာတွင် မထည့်ပါနှင့်။',
     chars_label:     'စာလုံး',
-    bio_error:       'အကျဉ်းချုပ် ရေးပါ (အနည်းဆုံး စာလုံး ၃၀)။',
+    bio_error:       'အတိုချုံးဖော်ပြချက်ရေးပါ။ အနည်းဆုံး အက္ခရာ ၃၀ ရှိရမည်။',
     btn_back:        '← နောက်သို့',
     btn_next2:       'ဆက်လက် — ပြီးဆုံးရန် →',
     step3_title:     'နီးပါးပြီးပါပြီ',
@@ -622,6 +629,8 @@ const T = {
     edu_ph:          'ឧ. វិទ្យាល័យ បរិញ្ញាបត្រ វគ្គបណ្តុះបណ្តាលវិជ្ជាជីវៈ…',
     cert_label:      'វិញ្ញាបនបត្រ និងសមត្ថភាព (មិនចាំបាច់)',
     cert_ph:         'ឧ. បឋមសិក្សាសង្គ្រោះ វិញ្ញាបនបត្រថែទាំកុមារ សុវត្ថិភាពចំណីអាហារ…',
+    dur_label:       'រយៈពេលការងារដែលអ្នកទទួលយក',
+    dur_hint:        'ជាជម្រើស — ជ្រើសរើសរយៈពេលការងារនីមួយៗដែលអ្នកចង់បាន។ គ្រួសារដែលត្រូវការជំនួយត្រឹមតែពីរបីសប្តាហ៍អាចរកអ្នកបានលុះត្រាតែអ្នកជ្រើសរើសវា។',
     bio_label:       'អំពីអ្នក',
     bio_ph:          'ឧ. ខ្ញុំមានបទពិសោធន៍ ៥ ឆ្នាំ ជាអ្នកមើលថែកុមារនៅ Phuket។ ខ្ញុំនិយាយភាសាអង់គ្លេស និងថៃបន្តិច។ ខ្ញុំចូលចិត្តធ្វើការជាមួយកុមារ មានចិត្តអត់ធ្មត់ និងអាចទុកចិត្តបាន។',
     bio_generate:    '✨ សរសេរប្រវត្តិរូបឱ្យខ្ញុំ',
@@ -789,6 +798,8 @@ const T = {
     edu_ph:          'ຕົວຢ່າງ ມັດທະຍົມ, ປະລິນຍາຕີ, ຝຶກອົບຮົມວິຊາຊີບ…',
     cert_label:      'ໃບຢັ້ງຢືນ ແລະ ຄຸນວຸດທິ (ບໍ່ຈຳເປັນ)',
     cert_ph:         'ຕົວຢ່າງ ປະຖົມພະຍາບານ, ໃບຢັ້ງຢືນການລ້ຽງເດັກ, ຄວາມປອດໄພອາຫານ…',
+    dur_label:       'ຄວາມຍາວຂອງວຽກທີ່ທ່ານຍອມຮັບ',
+    dur_hint:        'ບໍ່ຈຳເປັນ — ເລືອກໄລຍະເວລາຂອງວຽກແຕ່ລະອັນທີ່ທ່ານຕ້ອງການ. ຄອບຄົວທີ່ຕ້ອງການຄວາມຊ່ວຍເຫຼືອພຽງແຕ່ສອງສາມອາທິດສາມາດຊອກຫາທ່ານໄດ້ກໍ່ຕໍ່ເມື່ອທ່ານເລືອກມັນເທົ່ານັ້ນ.',
     bio_label:       'ກ່ຽວກັບທ່ານ',
     bio_ph:          'ຕົວຢ່າງ ຂ້ອຍມີປະສົບການ 5 ປີ ເປັນຜູ້ລ້ຽງເດັກຢູ່ພູເກັດ. ຂ້ອຍເວົ້າພາສາອັງກິດ ແລະ ພາສາໄທໄດ້ໜ້ອຍໜຶ່ງ. ຂ້ອຍມັກເຮັດວຽກກັບເດັກ ມີຄວາມອົດທົນ ເອົາໃຈໃສ່ ແລະ ເຊື່ອຖືໄດ້.',
     bio_generate:    '✨ ຂຽນປະຫວັດໃຫ້ຂ້ອຍ',
@@ -952,6 +963,9 @@ export default function Register() {
   const [rate,        setRate]        = useState('');
   const [education,   setEducation]   = useState('');
   const [certificates,setCertificates]= useState('');
+  // Which engagement lengths she accepts — CSV of lib/constants/durations
+  // values. Optional and multi-select; empty means "not answered".
+  const [durations,   setDurations]   = useState([]);
   const [bio,         setBio]         = useState('');
   const [email,       setEmail]       = useState('');
   const [emailSuggestion, setEmailSuggestion] = useState('');
@@ -991,6 +1005,10 @@ export default function Register() {
   // Toggle a category slug in/out of the selection. Skills not in any of
   // the still-selected categories get pruned so we never submit irrelevant
   // skills (e.g. helper unchecks "nanny" → infant_care drops).
+  const toggleDuration = (val) => {
+    setDurations(prev => prev.includes(val) ? prev.filter(d => d !== val) : [...prev, val]);
+  };
+
   const toggleCategoryChip = (val) => {
     setErrors(e => ({ ...e, category: '' }));
     setCategories(prev => {
@@ -1131,6 +1149,7 @@ export default function Register() {
       gender,
       work_permit_status: wpStatus || null,
       rate,
+      accepted_durations: durations.join(', '),
       education:    education.trim(),
       certificates: certificates.trim(),
       bio:        bio.trim(),
@@ -1218,7 +1237,9 @@ export default function Register() {
   return (
     <>
       <SEOHead
-        title="Register as a Helper – Create Your Free Profile"
+        // Nur Burmesisch bekommt den übersetzten Titel: der englische steht so
+        // in der Search Console und wird hier nicht angefasst.
+        title={lang === 'my' ? t.page_title : "Register as a Helper – Create Your Free Profile"}
         description="Create your free profile on ThaiHelper. Get discovered by families in Thailand looking for nannies, housekeepers, chefs, drivers and more."
         path="/register"
         lang={lang}
@@ -1235,16 +1256,16 @@ export default function Register() {
             <Link className="nav-back hidden sm:inline" href="/">{t.nav_back}</Link>
             <MobileMenu
               items={[
-                { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : 'Home' },
-                { href: '/employers',           label: lang === 'th' ? 'สำหรับครอบครัว' : 'For Families' },
-                { href: '/helpers',             label: lang === 'th' ? 'ดูผู้ช่วย' : 'Browse Helpers' },
-                { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : 'Work Permit Wizard' },
-                { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : 'Expert Directory' },
-                { href: '/about',               label: lang === 'th' ? 'เกี่ยวกับเรา' : 'About' },
-                { href: '/faq',                 label: lang === 'th' ? 'คำถามที่พบบ่อย' : 'FAQ' },
-                { href: '/blog',                label: lang === 'th' ? 'บล็อก' : 'Blog' },
+                { href: '/',                    label: lang === 'th' ? 'หน้าแรก' : lang === 'my' ? "ပင်မစာမျက်နှာ" : 'Home' },
+                { href: '/employers',           label: lang === 'th' ? 'สำหรับครอบครัว' : lang === 'my' ? "မိသားစုများအတွက်" : 'For Families' },
+                { href: '/helpers',             label: lang === 'th' ? 'ดูผู้ช่วย' : lang === 'my' ? "အကူအညီပေးသူများကို ကြည့်ရှုပါ" : 'Browse Helpers' },
+                { href: '/work-permit-wizard',  label: lang === 'th' ? 'ตัวช่วยใบอนุญาตทำงาน' : lang === 'my' ? "အလုပ်လုပ်ခွင့်ပါမစ် ဝီဇတ်" : 'Work Permit Wizard' },
+                { href: '/directory',           label: lang === 'th' ? 'รายชื่อผู้เชี่ยวชาญ' : lang === 'my' ? "ကျွမ်းကျင်သူလမ်းညွှန်" : 'Expert Directory' },
+                { href: '/about',               label: lang === 'th' ? 'เกี่ยวกับเรา' : lang === 'my' ? "အကြောင်း" : 'About' },
+                { href: '/faq',                 label: lang === 'th' ? 'คำถามที่พบบ่อย' : lang === 'my' ? "အမြဲမေးလေ့ရှိသောမေးခွန်းများ" : 'FAQ' },
+                { href: '/blog',                label: lang === 'th' ? 'บล็อก' : lang === 'my' ? "ဘလော့ဂ်" : 'Blog' },
               ]}
-              secondaryCta={{ href: '/login', label: lang === 'th' ? 'เข้าสู่ระบบ' : 'Login' }}
+              secondaryCta={{ href: '/login', label: lang === 'th' ? 'เข้าสู่ระบบ' : lang === 'my' ? "လော့ဂ်အင်" : 'Login' }}
             />
           </div>
         </nav>
@@ -1273,9 +1294,14 @@ export default function Register() {
               </div>
               <div style={{ fontFamily: "var(--font-thai), 'Sarabun', sans-serif", fontWeight: 700, color: '#006a62', fontSize: '15px', lineHeight: 1.55, marginTop: '6px' }}>
                 ที่นี่คุณสร้างบัญชีผู้ช่วยฟรี เพื่อให้ครอบครัวและบุคคลทั่วไปติดต่อคุณได้ — หรือคุณสามารถสมัครงานได้
+              {lang === 'my' && (
+                <div style={{ fontFamily: "var(--font-myanmar), 'Noto Sans Myanmar', sans-serif", fontWeight: 700, color: '#006a62', fontSize: '15px', lineHeight: 1.6, marginTop: '6px' }}>
+                  မိသားစုများနှင့် လူပုဂ္ဂိုလ်များက သင့်ထံ ဆက်သွယ်နိုင်စေရန် သို့မဟုတ် အလုပ်လျှောက်ထားနိုင်ရန် ဤနေရာတွင် သင်၏ အခမဲ့ helper account ကို ဖန်တီးပါ။
+                </div>
+              )}
               </div>
               <Link href="/employer-register" style={{ display: 'inline-block', marginTop: '8px', color: '#8a6d1a', fontWeight: 700, fontSize: '13.5px', textDecoration: 'underline' }}>
-                Want to hire a helper instead? · ต้องการจ้างผู้ช่วย? →
+                {lang === 'my' ? 'အိမ်အကူငှားဖို့ ရှာနေပါသလား။ →' : 'Want to hire a helper instead? · ต้องการจ้างผู้ช่วย? →'}
               </Link>
             </div>
           </div>
@@ -1465,7 +1491,7 @@ export default function Register() {
                           onClick={() => toggleSkill(s.value)}
                         >
                           <div className="check-mark">{skills.includes(s.value) ? '✓' : ''}</div>
-                          {lang === 'th' ? s.th : s.en}
+                          {(s[lang] || s.en)}
                         </label>
                       ))}
                     </div>
@@ -1673,7 +1699,7 @@ export default function Register() {
                     <option value="">{t.nat_ph}</option>
                     {NATIONALITY_OPTIONS.map(o => (
                       <option key={o.value} value={o.value}>
-                        {o.flag} {lang === 'th' ? o.th : o.en}
+                        {o.flag} {(o[lang] || o.en)}
                       </option>
                     ))}
                   </select>
@@ -1700,7 +1726,7 @@ export default function Register() {
                   <select id="f-wpstatus" value={wpStatus} onChange={e => setWpStatus(e.target.value)}>
                     <option value="">{t.wp_ph}</option>
                     {WP_STATUS_OPTIONS.map(o => (
-                      <option key={o.value} value={o.value}>{lang === 'th' ? o.th : o.en}</option>
+                      <option key={o.value} value={o.value}>{(o[lang] || o.en)}</option>
                     ))}
                   </select>
                   <div style={{ marginTop: 6, fontSize: '0.85rem', color: 'var(--gray-500)' }}>
@@ -1714,9 +1740,43 @@ export default function Register() {
                   <select id="f-rate" value={rate} onChange={e => setRate(e.target.value)}>
                     <option value="">{t.rate_ph}</option>
                     {RATES.map(r => (
-                      <option key={r.value} value={r.value}>{lang === 'th' ? r.th : r.en}</option>
+                      <option key={r.value} value={r.value}>{(r[lang] || r.en)}</option>
                     ))}
                   </select>
+                </div>
+
+                {/* Job lengths she accepts (optional, multi-select).
+                    Sits right under the rate because both are about the terms
+                    of the work rather than about her — and because a family
+                    filtering for short cover reads them together. */}
+                <div className="field">
+                  <label>{t.dur_label}</label>
+                  <p className="field-hint" style={{ marginBottom: '10px' }}>{t.dur_hint}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {HELPER_DURATIONS.map(o => {
+                      const selected = durations.includes(o.value);
+                      return (
+                        <button
+                          key={o.value}
+                          type="button"
+                          onClick={() => toggleDuration(o.value)}
+                          style={{
+                            padding: '8px 14px',
+                            borderRadius: '999px',
+                            border: `1.5px solid ${selected ? '#006a62' : '#e5e7eb'}`,
+                            background: selected ? '#e6f5f3' : 'white',
+                            color: selected ? '#006a62' : '#4b5563',
+                            fontSize: '13px',
+                            fontWeight: selected ? 600 : 500,
+                            cursor: 'pointer',
+                            transition: 'all 0.15s',
+                          }}
+                        >
+                          {selected ? '✓ ' : '+ '}{o[lang] || o.en}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Education (optional) */}

@@ -8,12 +8,18 @@ import CompanyListingForm from '@/components/CompanyListingForm';
 
 // Order the channels appear in under the two totals.
 const CHANNELS = [
-  { key: 'website',  en: 'Website',  th: 'เว็บไซต์' },
-  { key: 'phone',    en: 'Phone',    th: 'โทรศัพท์' },
-  { key: 'whatsapp', en: 'WhatsApp', th: 'WhatsApp' },
-  { key: 'line',     en: 'LINE',     th: 'LINE' },
-  { key: 'email',    en: 'Email',    th: 'อีเมล' },
-  { key: 'maps',     en: 'Map',      th: 'แผนที่' },
+  { key: 'website',  en: 'Website',  th: 'เว็บไซต์',
+  my: "ဝက်ဘ်ဆိုက်", },
+  { key: 'phone',    en: 'Phone',    th: 'โทรศัพท์',
+  my: "ဖုန်း", },
+  { key: 'whatsapp', en: 'WhatsApp', th: 'WhatsApp',
+  my: 'WhatsApp', },
+  { key: 'line',     en: 'LINE',     th: 'LINE',
+  my: "လိုင်း", },
+  { key: 'email',    en: 'Email',    th: 'อีเมล',
+  my: "အီးမေးလ်", },
+  { key: 'maps',     en: 'Map',      th: 'แผนที่',
+  my: "မြေပုံ", },
 ];
 
 export default function BusinessDashboard() {

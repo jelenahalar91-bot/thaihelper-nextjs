@@ -5,11 +5,12 @@
 import { getSession, clearSessionCookie } from '../../lib/auth';
 import { inviteCodeFor } from '../../lib/invite-code';
 import { getServiceSupabase } from '../../lib/supabase';
-import { translateForeignText } from '../../lib/translate';
+import { translateForeignText, translateToEnglish } from '../../lib/translate';
 import { getDisplayAge, validateDob } from '../../lib/age';
 import { WP_STATUS_VALUES } from '../../lib/constants/work-permit';
 import { NATIONALITY_VALUES, deriveWpStatusFromNationality } from '../../lib/constants/nationalities';
 import { GENDER_VALUES } from '../../lib/constants/gender';
+import { serializeDurations, DURATION_VALUES } from '../../lib/constants/durations';
 import { notifyEmployersOfNewHelper } from '../../lib/match-notifications';
 import { looksLikeFullAddress } from '../../lib/address-guard';
 import { areaFields, resolveAreaInput, touchesArea } from '../../lib/constants/areas';
@@ -66,6 +67,7 @@ function toFrontend(row) {
     experience: row.experience || '',
     languages: row.languages || '',
     rate: row.rate || '',
+    acceptedDurations: row.accepted_durations || '',
     education: row.education || '',
     educationEn: row.education_en || '',
     certificates: row.certificates || '',
@@ -110,6 +112,7 @@ const fieldMap = {
   experience: 'experience',
   languages: 'languages',
   rate: 'rate',
+  acceptedDurations: 'accepted_durations',
   education: 'education',
   educationEn: 'education_en',
   certificates: 'certificates',
@@ -203,6 +206,21 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid gender' });
       }
 
+      // Accepted engagement lengths — a CSV of shared values, so it is
+      // validated by whitelist like the single-value fields above rather
+      // than trusted. Clearing every box is legitimate ("I'd rather not
+      // say"), so an empty selection is allowed and stores NULL.
+      if (incoming.acceptedDurations !== undefined && incoming.acceptedDurations !== null) {
+        const wanted = String(incoming.acceptedDurations)
+          .split(',')
+          .map((d) => d.trim())
+          .filter(Boolean);
+        if (wanted.some((d) => !DURATION_VALUES.includes(d))) {
+          return res.status(400).json({ error: 'Invalid job length' });
+        }
+        incoming.acceptedDurations = serializeDurations(wanted);
+      }
+
       // Age gate — same rule as registration. Editing the DOB must not be a
       // way around the 18+ requirement (the form check is browser-side only).
       if (incoming.dateOfBirth !== undefined && incoming.dateOfBirth !== '') {
@@ -239,7 +257,7 @@ export default async function handler(req, res) {
             // helpers can't route families around on-platform messaging by
             // editing their profile after signup.
             updates[dbKey] = sanitizeFreeText(value);
-          } else if (frontKey === 'wpStatus' || frontKey === 'nationality' || frontKey === 'gender') {
+          } else if (frontKey === 'wpStatus' || frontKey === 'nationality' || frontKey === 'gender' || frontKey === 'acceptedDurations') {
             // Empty string would violate the CHECK constraint — store as null.
             updates[dbKey] = value || null;
           } else {
@@ -281,10 +299,17 @@ export default async function handler(req, res) {
       // last_login_at so the public card stays fresh even between logins.
       updates.last_login_at = new Date().toISOString();
 
-      // If bio changed, re-translate. Pass null when the new bio has no Thai
-      // script so we don't leave a stale English translation lying around.
+      // If bio changed, re-translate, whatever language it is written in —
+      // German bios are Latin script and used to slip through untranslated.
+      // Clear bio_en when the new bio is already English, so a stale
+      // translation of the old one can't linger. On a Translate outage we
+      // leave bio_en untouched rather than wiping a good translation: the
+      // backfill script repairs the gap once the API answers again.
       if ('bio' in updates) {
-        updates.bio_en = await translateForeignText(updates.bio);
+        const result = await translateToEnglish(updates.bio);
+        if (result.status === 'translated') updates.bio_en = result.text;
+        else if (result.status === 'not_needed') updates.bio_en = null;
+        else console.error(`[profile] bio translation unavailable for ${session.ref} — bio_en left as is`);
       }
 
       // Same for area — translate to English when the helper updates it

@@ -58,6 +58,36 @@ html[lang="th"] .leading-tight {
   line-height: 1.25;
 }
 
+/* Burmese, same problem as Thai but worse: a syllable stacks medials and
+   vowel signs both above and below the base letter, so a line of Burmese
+   is physically taller than a line of Latin at the same font-size. At the
+   leading we use for Latin headlines the stacks of one line overlap the
+   next outright. 1.4 is what it takes for the tallest stacks to clear. */
+.lang-my {
+  font-family: var(--font-myanmar), 'Noto Sans Myanmar', 'Padauk', sans-serif;
+}
+/* Jede Seite legt unter den Wrapper ein <div class="... font-sans">, und
+   Tailwinds Utility schlägt die Vererbung von oben. Thai braucht das nicht
+   — praktisch jedes Gerät hat eine Thai-Systemschrift. Burmesisch ist
+   genau der Fall, wo es keine gibt: ohne diese Regel bekommen Android-
+   Geräte ohne Myanmar-Schrift leere Kästchen statt Text. */
+.lang-my .font-sans,
+.lang-my .font-headline {
+  font-family: var(--font-myanmar), 'Noto Sans Myanmar', 'Padauk', sans-serif;
+}
+html[lang="my"] .font-headline,
+html[lang="my"] h1,
+html[lang="my"] h2,
+html[lang="my"] h3 {
+  font-family: var(--font-myanmar), 'Noto Sans Myanmar', 'Padauk', sans-serif;
+  line-height: 1.4;
+}
+html[lang="my"] .leading-\[1\.0\],
+html[lang="my"] .leading-none,
+html[lang="my"] .leading-tight {
+  line-height: 1.4;
+}
+
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }

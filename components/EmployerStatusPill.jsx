@@ -14,9 +14,12 @@
  */
 
 const LABELS = {
-  searching: { en: 'Actively hiring',   th: 'กำลังหาผู้ช่วย' },
-  paused:    { en: 'Not hiring now',    th: 'ตอนนี้ยังไม่หา' },
-  hidden:    { en: 'Hidden',            th: 'ซ่อนอยู่' },
+  searching: { en: 'Actively hiring',   th: 'กำลังหาผู้ช่วย',
+  my: "တက်ကြွစွာ အလုပ်ခန့်ထားနေပါသည်", },
+  paused:    { en: 'Not hiring now',    th: 'ตอนนี้ยังไม่หา',
+  my: "အခုအလုပ်မခန့်ထားပါဘူး", },
+  hidden:    { en: 'Hidden',            th: 'ซ่อนอยู่',
+  my: "ဝှက်ထားသည်", },
 };
 
 const STYLES = {

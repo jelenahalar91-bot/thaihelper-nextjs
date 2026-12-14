@@ -7,6 +7,7 @@ import { SUPABASE_IMAGE_OPTIMIZER_DISABLED } from '../lib/utils';
 import AvailabilityPill from './AvailabilityPill';
 import { StarRatingDisplay } from './StarRating';
 import { readableText } from '@/lib/recent-helpers-display';
+import { parseDurations } from '@/lib/constants/durations';
 
 // Thai / CJK / other non-Latin script ranges — used to detect data
 // quality issues where helpers typed text into structured fields
@@ -244,7 +245,7 @@ export default function HelperCard({
             <div className="mt-2 flex flex-wrap gap-1.5">
               {helper.hasCertificates && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">
-                  📄 {lang === 'th' ? 'มีใบรับรอง' : 'Certificates'}
+                  📄 {lang === 'th' ? 'มีใบรับรอง' : lang === 'my' ? "လေ့ကျင့်ရေးလက်မှတ်များ" : 'Certificates'}
                 </span>
               )}
               {helper.referenceCount > 0 && (
@@ -281,7 +282,7 @@ export default function HelperCard({
           {helper.additionalCities && (() => {
             const extras = formatAdditionalCities(helper.additionalCities, helper.city);
             if (!extras) return null;
-            const alsoLabel = lang === 'th' ? 'ทำงานที่' : 'also';
+            const alsoLabel = lang === 'th' ? 'ทำงานที่' : lang === 'my' ? "လည်း" : 'also';
             return (
               <div className="text-xs text-gray-500 mt-0.5">
                 <span className="text-gray-400">↳ {alsoLabel}:</span> {extras}
@@ -296,8 +297,8 @@ export default function HelperCard({
             const ts = helper.lastActiveAt || helper.createdAt;
             const isActive = !!helper.lastActiveAt;
             const label = isActive
-              ? (lang === 'th' ? 'ใช้งานล่าสุด' : 'Last active')
-              : (lang === 'th' ? 'เข้าร่วมเมื่อ' : 'Joined');
+              ? (lang === 'th' ? 'ใช้งานล่าสุด' : lang === 'my' ? "နောက်ဆုံးတက်ကြွသော" : 'Last active')
+              : (lang === 'th' ? 'เข้าร่วมเมื่อ' : lang === 'my' ? "ဝင်ရောက်သည့်ရက်စွဲ" : 'Joined');
             return (
               <div className="text-xs text-gray-400 mt-1">
                 🕐 {label} {relativeTime(ts, lang)}
@@ -332,14 +333,29 @@ export default function HelperCard({
               🗣 {helper.languages}
             </span>
           )}
+          {/* Short-work badge. Only the short end of accepted_durations gets
+              a badge: "takes permanent work" is what a family already
+              assumes, while "will take a two-week job" is the thing they
+              currently have to ask four helpers to find out. Showing all
+              four buckets would be four badges saying almost nothing. */}
+          {(() => {
+            const accepted = parseDurations(helper.acceptedDurations);
+            const short = accepted.includes('one_time') || accepted.includes('short_term');
+            if (!short) return null;
+            return (
+              <span className="px-2 py-1 rounded-md bg-amber-100 text-amber-900 font-medium">
+                📅 {lang === 'th' ? 'รับงานระยะสั้น' : lang === 'my' ? "ရေတိုအလုပ်တွေ အဆင်ပြေပါတယ်" : 'Short jobs OK'}
+              </span>
+            );
+          })()}
           {helper.wpStatus === 'thai_national' && (
             <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 font-medium">
-              🇹🇭 {lang === 'th' ? 'คนไทย' : 'Thai National'}
+              🇹🇭 {lang === 'th' ? 'คนไทย' : lang === 'my' ? "ထိုင်းအမျိုးသား" : 'Thai National'}
             </span>
           )}
           {helper.wpStatus === 'valid_wp' && (
             <span className="px-2 py-1 rounded-md bg-blue-100 text-blue-800 font-medium">
-              ✅ {lang === 'th' ? 'มีใบอนุญาตทำงาน' : 'Work Permit'}
+              ✅ {lang === 'th' ? 'มีใบอนุญาตทำงาน' : lang === 'my' ? "အလုပ်လုပ်ခွင့်ပါမစ်" : 'Work Permit'}
             </span>
           )}
         </div>
