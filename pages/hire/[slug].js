@@ -306,7 +306,12 @@ export default function HirePage({ page, matchingHelpers = [] }) {
               ? h.languages.split(',').map((l) => l.trim()).filter(Boolean)
               : undefined,
             description: (h.bioEn || h.bio || '').slice(0, 200) || undefined,
-            image: h.photo || undefined,
+            // No `image` here on purpose (2026-12-10). The page carries
+            // noimageindex, and handing Google a Person entity with a portrait
+            // attached is the one signal that could still pull a helper's face
+            // into image search or a knowledge panel. The photo stays on the
+            // card for human visitors; it just isn't declared as this person's
+            // picture to a machine.
           },
         })),
       }
@@ -319,6 +324,7 @@ export default function HirePage({ page, matchingHelpers = [] }) {
         description={description}
         path={`/hire/${page.slug}`}
         lang={lang}
+        noImageIndex
         jsonLd={[
           faqSchema,
           serviceSchema,

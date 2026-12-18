@@ -587,6 +587,7 @@ export default function Employers({ featuredHelpers = [] }) {
         description="Find and hire verified nannies, housekeepers, chefs, drivers and more in Thailand. Direct communication with candidates, no middleman fees."
         path="/employers"
         lang={lang}
+        noImageIndex
         jsonLd={[
           getBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'For Families', path: '/employers' }]),
           getServiceSchema(),
