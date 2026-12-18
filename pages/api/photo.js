@@ -1,13 +1,15 @@
 // POST /api/photo — Upload profile photo to Supabase Storage
-// Returns the public URL to store in helper_profiles.photo_url. Public is
-// deliberate — the browse page serves the photo straight from this address.
-// Those pages carry noimageindex so the picture stays out of image search.
+// Returns the address to store in helper_profiles.photo_url: our own
+// /p/<path>, not the bucket's public URL. The bytes still live in Supabase;
+// only the address browsers are pointed at changed (2026-12-18), so that the
+// photo is served with X-Robots-Tag: noindex. See lib/photo-url.js.
 
 import { getSession } from '../../lib/auth';
 import { getServiceSupabase } from '../../lib/supabase';
 import Busboy from 'busboy';
 import { bufferMatchesMime } from '../../lib/file-magic';
 import { shrinkImage } from '../../lib/image-resize';
+import { photoUrlForPath } from '../../lib/photo-url';
 
 export const config = { api: { bodyParser: false } };
 
@@ -108,12 +110,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Get public URL
-    const { data: urlData } = supabase.storage
-      .from(BUCKET)
-      .getPublicUrl(storagePath);
-
-    return res.status(200).json({ url: urlData.publicUrl });
+    return res.status(200).json({ url: photoUrlForPath(storagePath) });
   } catch (err) {
     return res.status(400).json({ error: err.message });
   }
