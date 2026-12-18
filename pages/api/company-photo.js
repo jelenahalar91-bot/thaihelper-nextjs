@@ -8,6 +8,7 @@ import { getServiceSupabase } from '../../lib/supabase';
 import Busboy from 'busboy';
 import { bufferMatchesMime } from '../../lib/file-magic';
 import { shrinkImage } from '../../lib/image-resize';
+import { photoUrlForPath } from '../../lib/photo-url';
 import { refreshListingPages } from '../../lib/directory-revalidate';
 
 export const config = { api: { bodyParser: false } };
@@ -105,8 +106,12 @@ export default async function handler(req, res) {
       if (removeErr) console.warn('Company logo cleanup failed:', removeErr.message);
     }
 
-    const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(storagePath);
-    const publicUrl = urlData.publicUrl;
+    // Company logos share the profile-photos bucket, so they take the same
+    // /p/ address as the portraits. They are not the reason that route
+    // exists — a cleaning company's logo in image search harms nobody — but
+    // one rule for the whole bucket means the bucket can be made private
+    // later without a second set of URLs to find. See lib/photo-url.js.
+    const publicUrl = photoUrlForPath(storagePath);
 
     const { error: dbError } = await supabase
       .from('directory_listings')

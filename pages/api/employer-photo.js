@@ -9,6 +9,7 @@ import { getServiceSupabase } from '../../lib/supabase';
 import Busboy from 'busboy';
 import { bufferMatchesMime } from '../../lib/file-magic';
 import { shrinkImage } from '../../lib/image-resize';
+import { photoUrlForPath } from '../../lib/photo-url';
 
 export const config = { api: { bodyParser: false } };
 
@@ -101,12 +102,10 @@ export default async function handler(req, res) {
       }
     }
 
-    // Get public URL and save it on the employer record
-    const { data: urlData } = supabase.storage
-      .from(BUCKET)
-      .getPublicUrl(storagePath);
-
-    const publicUrl = urlData.publicUrl;
+    // Saved on the employer record as our own /p/ address rather than the
+    // bucket's public URL — same reason as the helper photos, see
+    // lib/photo-url.js.
+    const publicUrl = photoUrlForPath(storagePath);
 
     const { error: dbError } = await supabase
       .from('employer_accounts')

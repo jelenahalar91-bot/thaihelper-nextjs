@@ -191,6 +191,18 @@ const nextConfig = {
         source: '/helper/:ref',
         destination: '/helpers?helper=:ref',
       },
+      {
+        // Profile photos. The route lives at /api/p/ because it is an API
+        // route; the address written into helper_profiles.photo_url is the
+        // short one, because that string is what ends up in page source, in
+        // the native app and in Google's image index, and it should read
+        // like part of the site rather than like plumbing.
+        //
+        // See pages/api/p/[...path].js for why photos stopped being served
+        // from the Supabase address at all.
+        source: '/p/:path*',
+        destination: '/api/p/:path*',
+      },
     ];
   },
 
