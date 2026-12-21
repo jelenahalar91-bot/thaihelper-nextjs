@@ -246,6 +246,11 @@ const MESSAGES_PER_PAGE = 200;
 // prevents abuse (dumping huge blobs into the DB, bloating translation cost).
 const MAX_MESSAGE_LENGTH = 4000;
 
+// How long the notification mail waits to see whether the message is read
+// anyway. Runs after the response (waitUntil), hence maxDuration.
+const READ_GRACE_MS = 15_000;
+export const config = { maxDuration: 60 };
+
 // Look up the current employer's live access state from the database.
 // We never trust the JWT for access state — it's 30 days old.
 async function loadEmployer(supabase, employerRef) {
@@ -981,6 +986,8 @@ export default async function handler(req, res) {
         last_message_at: new Date().toISOString(),
         deleted_by_helper_at: null,
         deleted_by_employer_at: null,
+        archived_by_helper_at: null,
+        archived_by_employer_at: null,
       })
       .eq('id', conversation_id);
 
@@ -991,8 +998,18 @@ export default async function handler(req, res) {
     // We gate on the recipient's `notify_on_message` flag so opted-out users
     // don't get any more notifications, and we include a signed one-click
     // unsubscribe URL in every email + RFC 8058 List-Unsubscribe headers.
-    const notifyRecipient = async () => {
+    const emailRecipient = async () => {
     try {
+      // Somebody with the chat open marks this read within one poll (8-10s),
+      // and needs no mail about a message they are looking at.
+      await new Promise((resolve) => setTimeout(resolve, READ_GRACE_MS));
+      const { data: current } = await supabase
+        .from('messages')
+        .select('is_read')
+        .eq('id', message.id)
+        .maybeSingle();
+      if (current?.is_read) return;
+
       // One email per burst. If the recipient still has an unread message
       // from this same sender in this thread, they were already emailed about
       // it and haven't been back since — a second, third, fourth mail adds
@@ -1008,7 +1025,9 @@ export default async function handler(req, res) {
           .eq('conversation_id', conversation_id)
           .eq('sender_type', session.role)
           .eq('is_read', false)
-          .neq('id', message.id);
+          // Earlier ones only: two messages inside the grace period would
+          // otherwise each see the other and neither would send a mail.
+          .lt('created_at', message.created_at);
         alreadyEmailedThisBurst = (unreadFromSender || 0) > 0;
       }
 
@@ -1074,6 +1093,9 @@ export default async function handler(req, res) {
       console.error('Message notification email failed (non-critical):', notifyErr.message);
     }
 
+    };
+
+    const pushRecipient = async () => {
     // Send web push notification to recipient's subscribed devices
     // (non-blocking — same reasoning as email above).
     // We reuse the same opt-out: if the recipient has notify_on_message=false
@@ -1146,7 +1168,7 @@ export default async function handler(req, res) {
     }
     };
 
-    const notifyPromise = notifyRecipient();
+    const notifyPromise = Promise.all([emailRecipient(), pushRecipient()]);
     try {
       // Only available on Vercel's runtime — guarantees the deferred work
       // completes after the response. Locally the promise runs best-effort.

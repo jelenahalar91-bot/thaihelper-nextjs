@@ -36,6 +36,7 @@ import {
   startConversation,
   markAsRead,
   deleteConversation,
+  archiveConversation,
 } from '@/lib/api/messages';
 import ConversationList from '@/components/messaging/ConversationList';
 import ConversationDetail from '@/components/messaging/ConversationDetail';
@@ -151,6 +152,13 @@ const T = {
     profile_pdf_open: 'PDF — tap to open',
     profile_pdf_locked: 'PDF — send a message to open',
     msg_delete: 'Delete conversation',
+    msg_read: 'Read',
+    msg_sent: 'Sent',
+    msg_open_maps: 'Open in Maps',
+    msg_archive: 'Archive',
+    msg_unarchive: 'Back to inbox',
+    msg_archived: 'Archived',
+    msg_archive_error: 'Could not archive the conversation. Please try again.',
     msg_delete_confirm: 'Delete?',
     msg_delete_yes: 'Yes',
     msg_delete_no: 'No',
@@ -273,6 +281,13 @@ const T = {
     profile_pdf_open: 'แตะเพื่อเปิดไฟล์ PDF',
     profile_pdf_locked: 'PDF — ส่งข้อความเพื่อเปิดดู',
     msg_delete: 'ลบบทสนทนา',
+    msg_read: 'อ่านแล้ว',
+    msg_sent: 'ส่งแล้ว',
+    msg_open_maps: 'เปิดในแผนที่',
+    msg_archive: 'เก็บถาวร',
+    msg_unarchive: 'ย้ายกลับไปที่กล่องข้อความ',
+    msg_archived: 'ที่เก็บถาวร',
+    msg_archive_error: 'เก็บบทสนทนาถาวรไม่สำเร็จ กรุณาลองอีกครั้ง',
     msg_delete_confirm: 'ลบ?',
     msg_delete_yes: 'ใช่',
     msg_delete_no: 'ไม่',
@@ -397,6 +412,13 @@ const T = {
     profile_pdf_open: "PDF — ဖွင့်ရန် နှိပ်ပါ",
     profile_pdf_locked: "PDF — ဖွင့်ရန် မက်ဆေ့ချ်ပို့ပါ",
     msg_delete: "စကားဝိုင်းကို ဖျက်ပါ",
+    msg_read: 'ဖတ်ပြီး',
+    msg_sent: 'ပို့ပြီး',
+    msg_open_maps: 'မြေပုံတွင် ဖွင့်ပါ',
+    msg_archive: 'သိမ်းဆည်းပါ',
+    msg_unarchive: 'စာဝင်ပုံးသို့ ပြန်ရွှေ့ပါ',
+    msg_archived: 'သိမ်းဆည်းထားသည်များ',
+    msg_archive_error: 'စကားဝိုင်းကို သိမ်းဆည်း၍မရပါ။ ထပ်ကြိုးစားပါ။',
     msg_delete_confirm: "ဖျက်မလား။",
     msg_delete_yes: "ဟုတ်ကဲ့",
     msg_delete_no: "မဟုတ်ပါ",
@@ -678,10 +700,11 @@ export default function EmployerDashboard() {
         const res = await fetchMessages(selectedConv.id, 1, 'employer');
         setMessages(prev => {
           if (!res.messages) return prev;
-          // Merge polling results with local state, removing duplicates by ID
-          const existingIds = new Set(prev.map(m => m.id));
-          const newMessages = res.messages.filter(m => !existingIds.has(m.id));
-          return [...prev, ...newMessages].sort((a, b) =>
+          // The fresh copy wins, or a message read by the other side would
+          // stay on "sent" here until the page is reloaded.
+          const byId = new Map(prev.map(m => [m.id, m]));
+          for (const m of res.messages) byId.set(m.id, m);
+          return [...byId.values()].sort((a, b) =>
             new Date(a.created_at) - new Date(b.created_at)
           );
         });
@@ -1083,6 +1106,16 @@ export default function EmployerDashboard() {
     }
   }
 
+  async function handleArchiveConversation(conversationId, archived) {
+    try {
+      await archiveConversation(conversationId, archived, 'employer');
+      setConversations(prev => prev.map(c => c.id === conversationId ? { ...c, archived } : c));
+    } catch (err) {
+      console.error('Archive conversation failed:', err);
+      setErrorBanner(t.msg_archive_error);
+    }
+  }
+
   // Open the full helper profile modal from the conversation header.
   // We look the helper up in the already-loaded `helpers` state (from the
   // Browse tab) so there's no extra round-trip. Falls back to a lookup by
@@ -1428,6 +1461,8 @@ export default function EmployerDashboard() {
                     conversations={conversations}
                     onSelect={openConversation}
                     onDelete={handleDeleteConversation}
+                    onArchive={handleArchiveConversation}
+                    lang={lang}
                     t={t}
                   />
                 )

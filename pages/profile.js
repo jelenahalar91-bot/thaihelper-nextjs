@@ -50,7 +50,7 @@ import { logout } from '@/lib/api/auth-client';
 import { useLang } from '@/pages/_app';
 import { fetchDocuments, uploadDocument, deleteDocument } from '@/lib/api/documents';
 import { fetchReferences, addReference, updateReference, deleteReference } from '@/lib/api/references';
-import { fetchConversations, fetchMessages, fetchOlderMessages, sendMessage, markAsRead, startConversationAsHelper, deleteConversation } from '@/lib/api/messages';
+import { fetchConversations, fetchMessages, fetchOlderMessages, sendMessage, markAsRead, startConversationAsHelper, deleteConversation, archiveConversation } from '@/lib/api/messages';
 import { fetchSettings } from '@/lib/api/settings';
 import { fetchEmployers } from '@/lib/api/employers';
 import { matchingEmployersFor } from '@/lib/matching';
@@ -248,6 +248,13 @@ const T = {
     msg_empty_title: 'Say hi to {name} 👋',
     msg_empty_hint: 'Send your first reply to get the conversation started.',
     msg_delete: 'Delete conversation',
+    msg_read: 'Read',
+    msg_sent: 'Sent',
+    msg_open_maps: 'Open in Maps',
+    msg_archive: 'Archive',
+    msg_unarchive: 'Back to inbox',
+    msg_archived: 'Archived',
+    msg_archive_error: 'Could not archive the conversation. Please try again.',
     msg_delete_confirm: 'Delete?',
     msg_delete_yes: 'Yes',
     msg_delete_no: 'No',
@@ -473,6 +480,13 @@ const T = {
     msg_empty_title: 'ทักทาย {name} กันเถอะ 👋',
     msg_empty_hint: 'ส่งข้อความตอบกลับแรกเพื่อเริ่มการสนทนา',
     msg_delete: 'ลบบทสนทนา',
+    msg_read: 'อ่านแล้ว',
+    msg_sent: 'ส่งแล้ว',
+    msg_open_maps: 'เปิดในแผนที่',
+    msg_archive: 'เก็บถาวร',
+    msg_unarchive: 'ย้ายกลับไปที่กล่องข้อความ',
+    msg_archived: 'ที่เก็บถาวร',
+    msg_archive_error: 'เก็บบทสนทนาถาวรไม่สำเร็จ กรุณาลองอีกครั้ง',
     msg_delete_confirm: 'ลบ?',
     msg_delete_yes: 'ใช่',
     msg_delete_no: 'ไม่',
@@ -700,6 +714,13 @@ const T = {
     msg_empty_title: "{name} ကို နှုတ်ဆက်လိုက်ပါ 👋",
     msg_empty_hint: "စကားဝိုင်းစတင်ရန် သင့်ပထမဆုံးပြန်ကြားချက်ကို ပို့ပါ။",
     msg_delete: "စကားဝိုင်းကို ဖျက်ပါ",
+    msg_read: 'ဖတ်ပြီး',
+    msg_sent: 'ပို့ပြီး',
+    msg_open_maps: 'မြေပုံတွင် ဖွင့်ပါ',
+    msg_archive: 'သိမ်းဆည်းပါ',
+    msg_unarchive: 'စာဝင်ပုံးသို့ ပြန်ရွှေ့ပါ',
+    msg_archived: 'သိမ်းဆည်းထားသည်များ',
+    msg_archive_error: 'စကားဝိုင်းကို သိမ်းဆည်း၍မရပါ။ ထပ်ကြိုးစားပါ။',
     msg_delete_confirm: "ဖျက်မလား။",
     msg_delete_yes: "ဟုတ်ကဲ့",
     msg_delete_no: "မဟုတ်ပါ",
@@ -1161,6 +1182,17 @@ export default function Profile() {
     }
   };
 
+  const handleArchiveConversation = async (conversationId, archived) => {
+    try {
+      await archiveConversation(conversationId, archived, 'helper');
+      setConversations(prev => prev.map(c => c.id === conversationId ? { ...c, archived } : c));
+    } catch (err) {
+      console.error('Archive conversation failed:', err);
+      setMsgToast(t.msg_archive_error);
+      setTimeout(() => setMsgToast(''), 5000);
+    }
+  };
+
   // Messaging handlers
   const openConversation = async (conv) => {
     setSelectedConv(conv);
@@ -1317,10 +1349,11 @@ export default function Profile() {
         const res = await fetchMessages(selectedConv.id, 1, 'helper');
         setMessages(prev => {
           if (!res.messages) return prev;
-          // Merge polling results with local state, removing duplicates by ID
-          const existingIds = new Set(prev.map(m => m.id));
-          const newMessages = res.messages.filter(m => !existingIds.has(m.id));
-          return [...prev, ...newMessages].sort((a, b) =>
+          // The fresh copy wins, or a message read by the other side would
+          // stay on "sent" here until the page is reloaded.
+          const byId = new Map(prev.map(m => [m.id, m]));
+          for (const m of res.messages) byId.set(m.id, m);
+          return [...byId.values()].sort((a, b) =>
             new Date(a.created_at) - new Date(b.created_at)
           );
         });
@@ -2222,7 +2255,7 @@ export default function Profile() {
                     <span aria-hidden="true">←</span> {t.menu_dashboard}
                   </button>
                   <h1 style={{ fontSize: '24px', fontWeight: 700, color: '#1a1a1a', marginBottom: '24px' }}>{t.msg_title}</h1>
-                  <ConversationList conversations={conversations} onSelect={openConversation} onDelete={handleDeleteConversation} t={t} />
+                  <ConversationList conversations={conversations} onSelect={openConversation} onDelete={handleDeleteConversation} onArchive={handleArchiveConversation} lang={lang} t={t} />
                 </>
               ) : (
                 <ConversationDetail

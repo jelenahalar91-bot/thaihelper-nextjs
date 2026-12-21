@@ -20,8 +20,10 @@
  * three clicks and a scroll away and went unused for three and a half months.
  */
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import MessageBubble from './MessageBubble';
+import { formatDay, isSameDay } from '../../lib/message-dates';
+import { markAsRead } from '../../lib/api/messages';
 import RateForm from '../RateForm';
 import { StarRatingDisplay } from '../StarRating';
 import { sharesContactDetails } from '../../lib/contact-warning';
@@ -78,6 +80,25 @@ export default function ConversationDetail({
   useEffect(() => {
     prevMessageCountRef.current = 0;
   }, [conversation?.id]);
+
+  // A reply that lands while the chat is open has been read, and the other
+  // side now sees that. Only while the tab is actually in front.
+  const lastMarkedRef = useRef(null);
+  useEffect(() => {
+    const markIfSeen = () => {
+      if (document.visibilityState !== 'visible') return;
+      const newest = messages.findLast?.((m) => m.sender_type !== currentRole);
+      if (!newest || newest.is_read || newest.is_locked) return;
+      if (lastMarkedRef.current === newest.id) return;
+      lastMarkedRef.current = newest.id;
+      markAsRead(newest.conversation_id, currentRole).catch(() => {
+        lastMarkedRef.current = null;
+      });
+    };
+    markIfSeen();
+    document.addEventListener('visibilitychange', markIfSeen);
+    return () => document.removeEventListener('visibilitychange', markIfSeen);
+  }, [messages, currentRole]);
 
   // Auto-scroll logic:
   //  - Always scroll to bottom on initial load (first render with messages)
@@ -482,14 +503,26 @@ export default function ConversationDetail({
                 </button>
               </div>
             )}
-            {messages.map(msg => (
-            <MessageBubble
-              key={msg.id}
-              message={msg}
-              isOwn={msg.sender_type === currentRole}
-              t={t}
-              onUpgrade={onUpgrade}
-            />
+            {messages.map((msg, i) => (
+              <Fragment key={msg.id}>
+                {!isSameDay(messages[i - 1]?.created_at, msg.created_at) && (
+                  <div style={{ textAlign: 'center', margin: '14px 0 10px' }}>
+                    <span style={{
+                      display: 'inline-block', padding: '3px 12px', borderRadius: '999px',
+                      background: '#eef1f3', color: '#5b7280',
+                      fontSize: '12px', fontWeight: 600,
+                    }}>
+                      {formatDay(msg.created_at, lang)}
+                    </span>
+                  </div>
+                )}
+                <MessageBubble
+                  message={msg}
+                  isOwn={msg.sender_type === currentRole}
+                  t={t}
+                  onUpgrade={onUpgrade}
+                />
+              </Fragment>
             ))}
           </>
         )}

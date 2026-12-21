@@ -20,6 +20,7 @@ import { helperShareUrl, SHARE_SITE_URL } from '@/lib/share-profile';
 import { GENDER_FILTER_OPTIONS } from '@/lib/constants/gender';
 import AreaFilter from '@/components/AreaFilter';
 import { areaFilterMatches } from '@/lib/constants/areas';
+import { CERTIFICATE_TYPES } from '@/lib/constants/certificates';
 import { HELPER_DURATIONS, acceptsDuration } from '@/lib/constants/durations';
 
 // How many helper cards to render at once. Used both for the server-rendered
@@ -58,6 +59,8 @@ const T = {
     filter_dur_label:   'Job length',
     filter_nat_label:   'Nationality',
     filter_wp_label:    'Work Permit',
+    filter_cert_label:  'Certificates',
+    filter_cert:        'Any certificate',
     filter_rating_label:'Rating',
     filter_rating_any:  'Any rating',
     filter_rating_rated:'Rated',
@@ -125,6 +128,8 @@ const T = {
     filter_dur_label:   'ระยะเวลางาน',
     filter_nat_label:   'สัญชาติ',
     filter_wp_label:    'ใบอนุญาตทำงาน',
+    filter_cert_label:  'ใบรับรอง',
+    filter_cert:        'ใบรับรองทั้งหมด',
     filter_rating_label:'คะแนนรีวิว',
     filter_rating_any:  'ทุกคะแนน',
     filter_rating_rated:'มีรีวิว',
@@ -187,6 +192,8 @@ const T = {
     filter_dur_label:   "အလုပ်ကြာချိန်",
     filter_nat_label:   "နိုင်ငံသားဖြစ်မှု",
     filter_wp_label:    "အလုပ်လုပ်ခွင့်ပါမစ်",
+    filter_cert_label:  "လက်မှတ်များ",
+    filter_cert:        "လက်မှတ်အားလုံး",
     filter_rating_label:"အဆင့်သတ်မှတ်ချက်",
     filter_rating_any:  "မည်သည့်အဆင့်သတ်မှတ်ချက်မဆို",
     filter_rating_rated:"အဆင့်သတ်မှတ်ထားသည်",
@@ -438,6 +445,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
   const [filterLanguages, setFilterLanguages] = useState([]);
   const [filterWp, setFilterWp] = useState('');
   const [filterGender, setFilterGender] = useState('');
+  const [filterCert, setFilterCert] = useState(''); // slug from CERTIFICATE_TYPES
   // Which engagement length the family needs — matched against the helper's
   // accepted_durations. Single choice: a family is hiring for one job.
   const [filterDuration, setFilterDuration] = useState('');
@@ -453,7 +461,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
   const [visibleCount, setVisibleCount] = useState(SSR_INITIAL_PAGE);
   useEffect(() => {
     setVisibleCount(SSR_INITIAL_PAGE);
-  }, [filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterDuration, filterMinRating, sortBy]);
+  }, [filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterCert, filterDuration, filterMinRating, sortBy]);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // The server rendered only the first page (see SSR_INITIAL_PAGE) for a fast,
@@ -705,6 +713,8 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     // which is what the /profile banner is there to fix.
     if (filterGender && h.gender !== filterGender) return false;
 
+    if (filterCert && !(h.certificateTypes || []).includes(filterCert)) return false;
+
     // Job length — exclusive for the same reason as gender: a family that
     // needs three weeks of cover does not want the helpers who never said
     // mixed in. The control only appears once some helper has answered, so
@@ -719,7 +729,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     }
 
     return true;
-  }), [helpers, filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterDuration, filterMinRating]);
+  }), [helpers, filterCity, filterCat, filterArea, filterAgeRange, filterMinExp, filterLanguages, filterWp, filterNationality, filterGender, filterCert, filterDuration, filterMinRating]);
 
   // Sorted view — 'active' (default) ranks recent logins first and pushes
   // helpers who never come back to the bottom (missing lastActiveAt = the
@@ -755,6 +765,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     setFilterWp('');
     setFilterNationality('');
     setFilterGender('');
+    setFilterCert('');
     setFilterDuration('');
     setFilterMinRating('');
   };
@@ -788,6 +799,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
     (filterCity ? 1 : 0) + (filterCat ? 1 : 0) + (filterArea ? 1 : 0) +
     (filterAgeRange ? 1 : 0) + (filterMinExp ? 1 : 0) + filterLanguages.length +
     (filterWp ? 1 : 0) + (filterNationality ? 1 : 0) + (filterGender ? 1 : 0) +
+    (filterCert ? 1 : 0) +
     (filterDuration ? 1 : 0) +
     (filterMinRating ? 1 : 0);
 
@@ -950,6 +962,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                 filterWp={filterWp} setFilterWp={setFilterWp}
                 filterNationality={filterNationality} setFilterNationality={setFilterNationality}
                 filterGender={filterGender} setFilterGender={setFilterGender}
+                filterCert={filterCert} setFilterCert={setFilterCert}
                 filterDuration={filterDuration} setFilterDuration={setFilterDuration}
                 hasDurationHelpers={hasDurationHelpers}
                 filterMinRating={filterMinRating} setFilterMinRating={setFilterMinRating}
@@ -1122,6 +1135,7 @@ export default function Helpers({ initialHelpers = [], isAnonymous = true, share
                     filterWp={filterWp} setFilterWp={setFilterWp}
                     filterNationality={filterNationality} setFilterNationality={setFilterNationality}
                     filterGender={filterGender} setFilterGender={setFilterGender}
+                    filterCert={filterCert} setFilterCert={setFilterCert}
                     filterDuration={filterDuration} setFilterDuration={setFilterDuration}
                     hasDurationHelpers={hasDurationHelpers}
                     filterMinRating={filterMinRating} setFilterMinRating={setFilterMinRating}
@@ -1259,6 +1273,7 @@ function FilterSidebar({
   filterWp, setFilterWp,
   filterNationality, setFilterNationality,
   filterGender, setFilterGender,
+  filterCert, setFilterCert,
   filterDuration, setFilterDuration,
   hasDurationHelpers,
   filterMinRating, setFilterMinRating,
@@ -1449,6 +1464,20 @@ function FilterSidebar({
         </div>
       </FilterGroup>
       )}
+
+      {/* Certificates — what the helper wrote, grouped */}
+      <FilterField label={t.filter_cert_label}>
+        <select
+          value={filterCert}
+          onChange={e => setFilterCert(e.target.value)}
+          style={filterSelectStyle}
+        >
+          <option value="">{t.filter_cert}</option>
+          {CERTIFICATE_TYPES.map(o => (
+            <option key={o.value} value={o.value}>{o[lang] || o.en}</option>
+          ))}
+        </select>
+      </FilterField>
 
       {/* Nationality */}
       <FilterField label={t.filter_nat_label}>

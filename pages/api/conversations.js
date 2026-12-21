@@ -1,5 +1,6 @@
 // GET  /api/conversations — List conversations for the current user (helper or employer)
 // POST /api/conversations — Start a new conversation (employer only)
+// PUT  /api/conversations — Archive / un-archive ({ conversation_id, archived })
 //
 // Dual-role: supports both th_session (helper) and th_emp_session (employer).
 // Free-tier employers see conversation metadata + blurred last-message preview.
@@ -15,6 +16,7 @@ import {
   getAccessStatus,
 } from '../../lib/access';
 import {
+  archivedColumnFor,
   deletedColumnFor,
   restoreConversationFor,
 } from '../../lib/conversation-visibility';
@@ -128,7 +130,7 @@ export default async function handler(req, res) {
     // DELETE branch below), so the list filters on this side's marker.
     const { data: conversations, error } = await supabase
       .from('conversations')
-      .select('id, helper_ref, employer_id, employer_name, last_message_at, created_at')
+      .select(`id, helper_ref, employer_id, employer_name, last_message_at, created_at, ${archivedColumnFor(session.role)}`)
       .eq(filterColumn, filterValue)
       .is(deletedColumnFor(session.role), null)
       .order('last_message_at', { ascending: false });
@@ -203,7 +205,7 @@ export default async function handler(req, res) {
         // Last message for preview (cheap single-row query, left per-conv).
         const { data: lastMsg } = await supabase
           .from('messages')
-          .select('content_original, content_translated, sender_type, created_at')
+          .select('content_original, content_translated, sender_type, is_read, created_at')
           .eq('conversation_id', conv.id)
           .order('created_at', { ascending: false })
           .limit(1)
@@ -232,6 +234,7 @@ export default async function handler(req, res) {
               full_length: fullLength,
               is_locked: true,
               sender_type: lastMsg.sender_type,
+              is_read: lastMsg.is_read,
               created_at: lastMsg.created_at,
             };
           } else {
@@ -239,6 +242,7 @@ export default async function handler(req, res) {
               preview: source.slice(0, 120),
               is_locked: false,
               sender_type: lastMsg.sender_type,
+              is_read: lastMsg.is_read,
               created_at: lastMsg.created_at,
             };
           }
@@ -249,6 +253,7 @@ export default async function handler(req, res) {
           created_at: conv.created_at,
           last_message_at: conv.last_message_at,
           unread_count: count || 0,
+          archived: !!conv[archivedColumnFor(session.role)],
           counterparty,
           last_message: lastMessage,
         };
@@ -444,6 +449,30 @@ export default async function handler(req, res) {
 
       return res.status(201).json({ conversation_id: created.id, existed: false });
     }
+  }
+
+  // ─── PUT — Archive or un-archive on the caller's side only ──────────
+  if (req.method === 'PUT') {
+    const { conversation_id, archived } = req.body || {};
+    if (!conversation_id || typeof archived !== 'boolean') {
+      return res.status(400).json({ error: 'conversation_id and archived required' });
+    }
+
+    const { data: updated, error: archiveErr } = await supabase
+      .from('conversations')
+      .update({ [archivedColumnFor(session.role)]: archived ? new Date().toISOString() : null })
+      .eq('id', conversation_id)
+      .eq(isEmployer ? 'employer_id' : 'helper_ref', session.ref)
+      .select('id')
+      .maybeSingle();
+
+    if (archiveErr) {
+      console.error('Conversation archive error:', archiveErr);
+      return res.status(500).json({ error: 'Failed to archive conversation' });
+    }
+    if (!updated) return res.status(404).json({ error: 'Conversation not found' });
+
+    return res.status(200).json({ success: true, archived });
   }
 
   // ─── DELETE — Hide a conversation from the caller's own list ────────

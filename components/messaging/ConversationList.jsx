@@ -10,8 +10,11 @@
  */
 
 import { useState } from 'react';
+import { formatClock, formatDay, isSameDay } from '../../lib/message-dates';
 
-export default function ConversationList({ conversations, onSelect, onDelete, t }) {
+export default function ConversationList({ conversations, onSelect, onDelete, onArchive, lang = 'en', t }) {
+  const [showArchived, setShowArchived] = useState(false);
+
   if (!conversations || conversations.length === 0) {
     return (
       <div style={{
@@ -35,22 +38,43 @@ export default function ConversationList({ conversations, onSelect, onDelete, t 
     );
   }
 
+  const inbox = conversations.filter(c => !c.archived);
+  const archived = conversations.filter(c => c.archived);
+  const cards = (list) => list.map(conv => (
+    <ConversationCard
+      key={conv.id}
+      conv={conv}
+      onSelect={onSelect}
+      onDelete={onDelete}
+      onArchive={onArchive}
+      lang={lang}
+      t={t}
+    />
+  ));
+
   return (
     <div style={{ display: 'grid', gap: '8px', gridTemplateColumns: 'minmax(0, 1fr)' }}>
-      {conversations.map(conv => (
-        <ConversationCard
-          key={conv.id}
-          conv={conv}
-          onSelect={onSelect}
-          onDelete={onDelete}
-          t={t}
-        />
-      ))}
+      {cards(inbox)}
+      {archived.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setShowArchived(!showArchived)}
+          aria-expanded={showArchived}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            padding: '10px 4px', textAlign: 'left',
+            color: '#5b7280', fontSize: '14px', fontWeight: 600,
+          }}
+        >
+          {showArchived ? '▾' : '▸'} {t.msg_archived} ({archived.length})
+        </button>
+      )}
+      {showArchived && cards(archived)}
     </div>
   );
 }
 
-function ConversationCard({ conv, onSelect, onDelete, t }) {
+function ConversationCard({ conv, onSelect, onDelete, onArchive, lang, t }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -88,7 +112,7 @@ function ConversationCard({ conv, onSelect, onDelete, t }) {
         onClick={() => onSelect(conv)}
         style={{
           display: 'flex', alignItems: 'center', gap: '14px', width: '100%',
-          padding: '16px', background: 'white', borderRadius: '12px',
+          padding: '16px 44px 16px 16px', background: 'white', borderRadius: '12px',
           border: '1px solid #e5e7eb', cursor: 'pointer', textAlign: 'left',
           transition: 'box-shadow 0.2s',
         }}
@@ -128,7 +152,9 @@ function ConversationCard({ conv, onSelect, onDelete, t }) {
             </span>
             {lastMsg && (
               <span style={{ fontSize: '12px', color: '#999', flexShrink: 0 }}>
-                {formatTime(lastMsg.created_at)}
+                {isSameDay(lastMsg.created_at, new Date())
+                  ? formatClock(lastMsg.created_at)
+                  : formatDay(lastMsg.created_at, lang, { short: true })}
               </span>
             )}
           </div>
@@ -157,7 +183,27 @@ function ConversationCard({ conv, onSelect, onDelete, t }) {
         )}
       </button>
 
-      {/* Delete button (top-right) */}
+      {/* Archive + delete (top-right) */}
+      {!showConfirm && onArchive && (
+        <button
+          onClick={e => { e.stopPropagation(); onArchive(conv.id, !conv.archived); }}
+          title={conv.archived ? t.msg_unarchive : t.msg_archive}
+          aria-label={conv.archived ? t.msg_unarchive : t.msg_archive}
+          style={{
+            position: 'absolute', bottom: '8px', right: '8px',
+            width: '28px', height: '28px', borderRadius: '50%',
+            background: 'transparent', border: 'none',
+            cursor: 'pointer', display: 'flex', alignItems: 'center',
+            justifyContent: 'center', color: '#9ca3af',
+          }}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="21 8 21 21 3 21 3 8" />
+            <rect x="1" y="3" width="22" height="5" />
+            <line x1="10" y1="12" x2="14" y2="12" />
+          </svg>
+        </button>
+      )}
       {!showConfirm ? (
         <button
           onClick={handleDelete}
@@ -218,18 +264,4 @@ function ConversationCard({ conv, onSelect, onDelete, t }) {
       )}
     </div>
   );
-}
-
-function formatTime(dateStr) {
-  if (!dateStr) return '';
-  const d = new Date(dateStr);
-  const now = new Date();
-  const diffDays = Math.floor((now - d) / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 0) {
-    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  }
-  if (diffDays === 1) return 'Yesterday';
-  if (diffDays < 7) return d.toLocaleDateString([], { weekday: 'short' });
-  return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
