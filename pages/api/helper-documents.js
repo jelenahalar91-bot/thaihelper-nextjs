@@ -14,7 +14,6 @@ import { getServiceSupabase } from '../../lib/supabase';
 import { checkRateLimit } from '../../lib/rate-limit';
 import {
   HELPER_FILE_COLUMNS,
-  hasContactedHelper,
   toLinkedFile,
 } from '../../lib/helper-files';
 
@@ -49,9 +48,6 @@ export default async function handler(req, res) {
 
   const supabase = getServiceSupabase();
 
-  // Decides whether PDFs get a link — see toLinkedFile().
-  const hasContacted = await hasContactedHelper(supabase, ref, session.ref);
-
   // Only fetch certificate-type documents (not IDs or other private docs)
   const { data: docs, error } = await supabase
     .from('documents')
@@ -66,12 +62,12 @@ export default async function handler(req, res) {
   }
 
   if (!docs || docs.length === 0) {
-    return res.status(200).json({ documents: [], hasContacted });
+    return res.status(200).json({ documents: [] });
   }
 
   const withUrls = await Promise.all(
-    docs.map((doc) => toLinkedFile(supabase, doc, hasContacted))
+    docs.map((doc) => toLinkedFile(supabase, doc))
   );
 
-  return res.status(200).json({ documents: withUrls, hasContacted });
+  return res.status(200).json({ documents: withUrls });
 }

@@ -15,7 +15,6 @@ import { checkRateLimit } from '../../lib/rate-limit';
 import {
   HELPER_FILE_COLUMNS,
   findReferenceFile,
-  hasContactedHelper,
   toLinkedFile,
   uploadedFileName,
 } from '../../lib/helper-files';
@@ -64,19 +63,14 @@ export default async function handler(req, res) {
   // An uploaded letter used to arrive as the text "[Uploaded: IMG_7524.png]"
   // and nothing else: the family could see a letter existed, not read it.
   let docs = [];
-  let hasContacted = false;
   if (references.some((r) => uploadedFileName(r.reference_text))) {
-    const [{ data: files, error: filesError }, contacted] = await Promise.all([
-      supabase
-        .from('documents')
-        .select(HELPER_FILE_COLUMNS)
-        .eq('helper_ref', ref)
-        .eq('file_type', 'reference'),
-      hasContactedHelper(supabase, ref, session.ref),
-    ]);
+    const { data: files, error: filesError } = await supabase
+      .from('documents')
+      .select(HELPER_FILE_COLUMNS)
+      .eq('helper_ref', ref)
+      .eq('file_type', 'reference');
     if (filesError) console.error('Reference files fetch error:', filesError);
     docs = files || [];
-    hasContacted = contacted;
   }
 
   const withFiles = await Promise.all(
@@ -89,7 +83,7 @@ export default async function handler(req, res) {
         reference_text: uploadedAs ? null : r.reference_text,
         // The marker's name, not the stored one: Thai names are garbled there.
         file: doc
-          ? { ...(await toLinkedFile(supabase, doc, hasContacted)), fileName: uploadedAs }
+          ? { ...(await toLinkedFile(supabase, doc)), fileName: uploadedAs }
           : null,
       };
     })

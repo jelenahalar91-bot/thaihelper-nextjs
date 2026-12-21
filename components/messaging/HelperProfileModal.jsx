@@ -250,9 +250,6 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
           const data = await res.json();
           if (!cancelled) {
             setCertDocs(data.documents || []);
-            // `data.hasContacted` is still returned by the API for now
-            // but no longer drives the UI — every employer sees certs
-            // unblurred from the start.
           }
         }
       } catch (err) {
