@@ -12,10 +12,11 @@
 import { getAnySession } from '../../lib/auth';
 import { getServiceSupabase } from '../../lib/supabase';
 import { checkRateLimit } from '../../lib/rate-limit';
-
-const BUCKET = 'helper-documents';
-// Signed URLs expire after 30 minutes — enough for viewing in the modal
-const SIGNED_URL_EXPIRY = 30 * 60;
+import {
+  HELPER_FILE_COLUMNS,
+  hasContactedHelper,
+  toLinkedFile,
+} from '../../lib/helper-files';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -48,22 +49,13 @@ export default async function handler(req, res) {
 
   const supabase = getServiceSupabase();
 
-  // Has this employer contacted this helper before? Certificates are
-  // blurred by default to protect helper PII (DOB, addresses can appear
-  // anywhere on the image). Once the employer has sent at least one
-  // message, the helper has chosen to engage — we reveal the full image.
-  const { data: convo } = await supabase
-    .from('conversations')
-    .select('id, last_message_at')
-    .eq('helper_ref', ref)
-    .eq('employer_id', session.ref)
-    .maybeSingle();
-  const hasContacted = !!(convo && convo.last_message_at);
+  // Decides whether PDFs get a link — see toLinkedFile().
+  const hasContacted = await hasContactedHelper(supabase, ref, session.ref);
 
   // Only fetch certificate-type documents (not IDs or other private docs)
   const { data: docs, error } = await supabase
     .from('documents')
-    .select('id, file_name, file_type, storage_path, mime_type, uploaded_at')
+    .select(HELPER_FILE_COLUMNS)
     .eq('helper_ref', ref)
     .eq('file_type', 'certificate')
     .order('uploaded_at', { ascending: false });
@@ -77,43 +69,8 @@ export default async function handler(req, res) {
     return res.status(200).json({ documents: [], hasContacted });
   }
 
-  // Generate signed URLs for each document.
-  //
-  // PDFs used to get `url: null` on purpose — "no preview" — and both the web
-  // modal and the app faithfully rendered that as a grey badge with a file
-  // name and nothing to click. Measured 2026-11-04: 110 of 427 uploaded
-  // certificates are PDFs, so a quarter of everything helpers took the
-  // trouble to upload could not be read by anyone, anywhere. A certificate
-  // nobody can open is worse than no certificate: it looks like evidence and
-  // carries none.
-  //
-  // A PDF link is handed out only AFTER contact. That is stricter than the
-  // image path, and deliberately so: an image is blurred in the UI until
-  // contact, but a PDF opens in the system viewer where we control nothing,
-  // so the gate has to sit here, on the URL itself. Certificates can carry a
-  // date of birth, an address and a full name.
   const withUrls = await Promise.all(
-    docs.map(async (doc) => {
-      const isImage = doc.mime_type?.startsWith('image/');
-      const mayLink = isImage || hasContacted;
-
-      let url = null;
-      if (mayLink) {
-        const { data: signedData, error: signError } = await supabase.storage
-          .from(BUCKET)
-          .createSignedUrl(doc.storage_path, SIGNED_URL_EXPIRY);
-        url = signError ? null : signedData.signedUrl;
-      }
-
-      return {
-        id: doc.id,
-        fileName: doc.file_name,
-        mimeType: doc.mime_type,
-        isImage: !!isImage,
-        url,
-        uploadedAt: doc.uploaded_at,
-      };
-    })
+    docs.map((doc) => toLinkedFile(supabase, doc, hasContacted))
   );
 
   return res.status(200).json({ documents: withUrls, hasContacted });

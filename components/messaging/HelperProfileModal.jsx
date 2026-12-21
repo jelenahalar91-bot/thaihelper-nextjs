@@ -732,7 +732,7 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
                   }}>
                     <div style={{
                       display: 'flex', alignItems: 'center', gap: '8px',
-                      marginBottom: ref.reference_text ? '6px' : 0,
+                      marginBottom: ref.reference_text || ref.file ? '6px' : 0,
                     }}>
                       <span style={{ fontSize: '14px', fontWeight: 600, color: '#1a1a1a' }}>
                         {ref.reference_name}
@@ -751,6 +751,14 @@ export default function HelperProfileModal({ helper, onClose, t, lang = 'en', fo
                       }}>
                         &ldquo;{ref.reference_text}&rdquo;
                       </p>
+                    )}
+                    {ref.file && (
+                      <CertificatePreview
+                        doc={ref.file}
+                        t={t}
+                        revealed
+                        onOpen={() => setLightbox(ref.file.url)}
+                      />
                     )}
                   </div>
                 ))}
