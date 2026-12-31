@@ -167,6 +167,7 @@ const T = {
     msg_verify_required_body: 'Your job is already visible to helpers. To send messages and read replies, please verify your email first.',
     err_contact_spam: 'For safety, contact details can only be shared in a limited number of chats. Please contact support if you need this raised.',
     err_blocked_contact: 'This contact detail belongs to an account we blocked for scam activity, so your message was not sent. If you meant to share your own LINE or phone number, please check you copied the right one.',
+    err_id_photo: 'Your message was not sent. For everyone\'s safety, photos or copies of passports and ID cards cannot be requested on ThaiHelper, because they can be misused. Please remove that part and send again. You can look at documents together when you meet in person.',
     err_outreach_limit: 'You have started a lot of new chats recently. To keep everyone safe, please continue in your existing conversations for now. Contact support if you need this raised.',
     err_outreach_limit_phone: 'You have started a lot of new chats recently. Verifying your phone number raises this limit — scroll down to “Phone verification” on this page, it takes two minutes.',
     msg_verify_resend: 'Resend verification email',
@@ -296,6 +297,7 @@ const T = {
     msg_verify_required_body: 'ประกาศของคุณแสดงให้ผู้ช่วยเห็นแล้ว หากต้องการส่งข้อความและอ่านข้อความตอบกลับ กรุณายืนยันอีเมลก่อน',
     err_contact_spam: 'เพื่อความปลอดภัย สามารถแบ่งปันข้อมูลติดต่อได้ในจำนวนแชทที่จำกัด หากต้องการเพิ่มวงเงิน กรุณาติดต่อทีมงาน',
     err_blocked_contact: 'ข้อมูลติดต่อนี้เป็นของบัญชีที่เราระงับไปเนื่องจากพฤติกรรมหลอกลวง ระบบจึงไม่ได้ส่งข้อความของคุณ หากคุณต้องการแชร์ LINE หรือเบอร์โทรของคุณเอง กรุณาตรวจสอบว่าคัดลอกมาถูกต้อง',
+    err_id_photo: 'ข้อความของคุณยังไม่ได้ถูกส่ง เพื่อความปลอดภัยของทุกคน ThaiHelper ไม่อนุญาตให้ขอรูปถ่ายหรือสำเนาพาสปอร์ตและบัตรประชาชน เพราะอาจถูกนำไปใช้ในทางที่ผิด กรุณาลบส่วนนั้นออกแล้วส่งใหม่ คุณสามารถดูเอกสารด้วยกันได้เมื่อพบกันจริง',
     err_outreach_limit: 'คุณเริ่มแชทใหม่จำนวนมากในช่วงนี้ เพื่อความปลอดภัยของทุกคน กรุณาสนทนาต่อในแชทที่มีอยู่ก่อน หากต้องการเพิ่มวงเงิน กรุณาติดต่อทีมงาน',
     err_outreach_limit_phone: 'คุณเริ่มแชทใหม่จำนวนมากในช่วงนี้ การยืนยันเบอร์โทรศัพท์จะเพิ่มวงเงินนี้ เลื่อนลงไปที่หัวข้อ “Phone verification” ในหน้านี้ ใช้เวลาสองนาที',
     msg_verify_resend: 'ส่งอีเมลยืนยันอีกครั้ง',
@@ -427,6 +429,7 @@ const T = {
     msg_verify_required_body: "သင့်အလုပ်ကို အကူအညီပေးသူများ မြင်နိုင်ပါပြီ။ မက်ဆေ့ချ်များပေးပို့ရန်နှင့် ပြန်ကြားချက်များကို ဖတ်ရှုရန်အတွက် ဦးစွာ သင့်အီးမေးလ်ကို အတည်ပြုပါ။",
     err_contact_spam: "လုံခြုံရေးအတွက်၊ ဆက်သွယ်ရန်အသေးစိတ်အချက်အလက်များကို ကန့်သတ်ထားသော ချတ်အရေအတွက်တွင်သာ မျှဝေနိုင်ပါသည်။ ဤအချက်ကို မေးမြန်းရန်လိုအပ်ပါက ပံ့ပိုးမှုဌာနကို ဆက်သွယ်ပါ။",
     err_blocked_contact: "ဤဆက်သွယ်ရန်အသေးစိတ်အချက်အလက်သည် လိမ်လည်မှုလုပ်ဆောင်ချက်အတွက် ကျွန်ုပ်တို့ပိတ်ဆို့ထားသော အကောင့်နှင့်သက်ဆိုင်သောကြောင့် သင့်မက်ဆေ့ချ်ကို မပို့ခဲ့ပါ။ သင့်ကိုယ်ပိုင် LINE သို့မဟုတ် ဖုန်းနံပါတ်ကို မျှဝေရန် ရည်ရွယ်ပါက၊ သင်ကူးယူထားသော ဖုန်းနံပါတ်မှန်ကန်ကြောင်း စစ်ဆေးပါ။",
+    err_id_photo: 'သင့်မက်ဆေ့ချ်ကို မပို့ရသေးပါ။ အားလုံး၏ လုံခြုံရေးအတွက် ThaiHelper တွင် ပတ်စပို့နှင့် မှတ်ပုံတင်ကတ်၏ ဓာတ်ပုံ သို့မဟုတ် မိတ္တူကို တောင်းဆိုခွင့်မရှိပါ။ အလွဲသုံးစား ပြုလုပ်ခံရနိုင်သောကြောင့် ဖြစ်ပါသည်။ ထိုအပိုင်းကို ဖျက်ပြီး ပြန်ပို့ပါ။ လူကိုယ်တိုင် တွေ့ဆုံသည့်အခါ စာရွက်စာတမ်းများကို အတူတူ ကြည့်ရှုနိုင်ပါသည်။',
     err_outreach_limit: "မကြာသေးမီက သင်သည် ချတ်အသစ်များစွာကို စတင်ခဲ့သည်။ လူတိုင်း ဘေးကင်းစေရန်အတွက်၊ လက်ရှိစကားပြောဆိုမှုများတွင် ဆက်လက်လုပ်ဆောင်ပါ။ ဤကိစ္စကို မေးမြန်းရန်လိုအပ်ပါက ပံ့ပိုးမှုကို ဆက်သွယ်ပါ။",
     err_outreach_limit_phone: "မကြာသေးမီက သင်သည် ချတ်အသစ်များစွာကို စတင်ခဲ့သည်။ သင့်ဖုန်းနံပါတ်ကို အတည်ပြုခြင်းဖြင့် ဤကန့်သတ်ချက်ကို မြှင့်တင်လိုက်သည် — ဤစာမျက်နှာရှိ “ဖုန်းအတည်ပြုခြင်း” သို့ ဆင်းသွားပါ၊ ၎င်းသည် နှစ်မိနစ်ကြာပါသည်။",
     msg_verify_resend: "အတည်ပြုချက်အီးမေးလ်ကို ပြန်ပို့ပါ",
@@ -1011,6 +1014,8 @@ export default function EmployerDashboard() {
         setSendError(t.msg_verify_required_body);
       } else if (err.code === 'phone_not_verified') {
         setSendError(t.err_phone_required);
+      } else if (err.code === 'id_photo_request') {
+        setSendError(t.err_id_photo);
       } else if (err.code === 'blocked_contact') {
         setSendError(t.err_blocked_contact);
       } else if (err.code === 'contact_sharing_limit') {

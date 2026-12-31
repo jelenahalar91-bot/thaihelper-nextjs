@@ -28,6 +28,7 @@ import {
   isSolicitation,
   mentionsPersonalService,
   documentRequestKind,
+  asksForIdPhoto,
   documentRequestSpread,
   DOC_SCREEN_SPREAD_ALERT,
   shortenerLinks,
@@ -66,12 +67,14 @@ const CONTACT_LINK_HISTORY = 50;
 
 // Tell the admin inbox that somebody is asking for identity documents.
 //
-// Alert only, never a block, and that is deliberate. A family that travels has
+// A family asking for a PICTURE of a passport or ID card is refused before it
+// gets here (refuseIdPhoto below). The rest is alert only, never a block, and
+// that is deliberate. A family that travels has
 // a real reason to ask whether a nanny holds a passport, and a helper applying
 // for a live-in job abroad has a real reason to answer. What cannot be judged
 // by a regex is which of those is happening — so a human reads it, and nobody's
 // message is stopped on a guess.
-async function notifyAdminOfDocumentRequest({ senderRef, senderType, kind, spread, sample }) {
+async function notifyAdminOfDocumentRequest({ senderRef, senderType, kind, spread, sample, refused = false }) {
   const { Resend } = await import('resend');
   const resend = new Resend(process.env.RESEND_API_KEY);
   const asked = kind === 'send';
@@ -104,10 +107,35 @@ async function notifyAdminOfDocumentRequest({ senderRef, senderType, kind, sprea
       'The message:',
       sample,
       '',
-      'Nothing was blocked and the message was delivered.',
-      `Read the conversation before acting: ${suspendCommand(senderRef)}`,
+      ...(refused
+        ? ['The message was NOT delivered, and the sender was told why. Nothing to do.']
+        : [
+            'Nothing was blocked and the message was delivered.',
+            `Read the conversation before acting: ${suspendCommand(senderRef)}`,
+          ]),
     ].join('\n'),
   });
+}
+
+// Refuse a message that asks for a picture of a passport or ID card. One mail
+// per account per day, saying it was stopped.
+async function refuseIdPhoto(res, session, text) {
+  const fresh = await checkRateLimit({
+    bucket: 'document-request-alert',
+    key: session.ref,
+    max: 1,
+    windowMs: 24 * 60 * 60 * 1000,
+  });
+  if (fresh && process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL) {
+    notifyAdminOfDocumentRequest({
+      senderRef: session.ref,
+      senderType: session.role,
+      kind: 'send',
+      sample: text.slice(0, 300),
+      refused: true,
+    }).catch((e) => console.error('Document-request alert failed:', e.message));
+  }
+  return res.status(403).json({ error: 'id_photo_request' });
 }
 
 // Suspend a family that was warned in writing and did it again.
@@ -577,6 +605,10 @@ export default async function handler(req, res) {
         return res.status(403).json({ error: 'account_suspended' });
       }
 
+      // Not delivered, whatever else is in it — before any of the signals
+      // below can mail that a message "was delivered". See asksForIdPhoto().
+      if (asksForIdPhoto(trimmed)) return refuseIdPhoto(res, session, trimmed);
+
       // A job abroad with no document demand only alerts. "Will u be
       // interested to work in Sydney" (EMP-ESWAAB) looks exactly like a family
       // asking "did you work in Hong Kong before?", and the second one must
@@ -899,6 +931,12 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error('Translation error (non-critical):', err.message);
       translationFailed = true;
+    }
+
+    // The same refusal for a request written in French, German or anything
+    // else the patterns do not speak: the translation is what she would read.
+    if (isEmployer && translatedContent && asksForIdPhoto(translatedContent)) {
+      return refuseIdPhoto(res, session, trimmed);
     }
 
     // Insert message
