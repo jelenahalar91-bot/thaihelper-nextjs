@@ -31,7 +31,6 @@ import {
   documentRequestSpread,
   DOC_SCREEN_SPREAD_ALERT,
   shortenerLinks,
-  CONTACT_SPREAD_ALERT,
   CONTACT_SPREAD_BLOCK,
   CONTACT_SPREAD_WINDOW_DAYS,
   notifyAdminOfSpamSignal,
@@ -64,33 +63,6 @@ import { helperOpenedTheDoor, linkSpread } from '../../lib/contact-invite';
 // invitation and the family's answer was 7 messages and 130 minutes. Short
 // enough to stay one indexed query.
 const CONTACT_LINK_HISTORY = 50;
-
-// Tell the admin inbox that someone is spraying contact details across many
-// conversations. Same destination as /api/report-content — moderation is
-// manual and mail-driven for now.
-async function notifyAdminOfContactSpread({ senderRef, senderType, spread, blocked, sample }) {
-  const { Resend } = await import('resend');
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  await resend.emails.send({
-    from: 'ThaiHelper <noreply@thaihelper.app>',
-    to: process.env.ADMIN_EMAIL,
-    subject: `\u{1F6A8} Contact spam: ${senderType} ${senderRef} (${spread} conversations)`,
-    text: [
-      `${senderRef} (${senderType}) has shared contact details in ${spread} distinct`,
-      `conversations in the last ${CONTACT_SPREAD_WINDOW_DAYS} days.`,
-      '',
-      blocked
-        ? `This message was BLOCKED (limit ${CONTACT_SPREAD_BLOCK}).`
-        : `Sending still allowed — alert threshold is ${CONTACT_SPREAD_ALERT}, block is ${CONTACT_SPREAD_BLOCK}.`,
-      '',
-      'Latest message:',
-      sample,
-      '',
-      'Legitimate broadcast recruiters do reach the alert threshold. Check the',
-      `account before acting: ${suspendCommand(senderRef)}`,
-    ].join('\n'),
-  });
-}
 
 // Tell the admin inbox that somebody is asking for identity documents.
 //
@@ -640,7 +612,7 @@ export default async function handler(req, res) {
 
     // A family sending a tap-to-open contact link is, on this platform, the
     // scam itself — see linkHandles() for the traffic this is measured on.
-    // The volume signals below need 12 conversations before they say anything;
+    // The volume signals below count across many conversations;
     // this fires on the first message, which is the only moment that helps the
     // person receiving it.
     //
@@ -782,27 +754,9 @@ export default async function handler(req, res) {
     // Costs nothing for messages without contact info — contactSpread()
     // returns 0 without touching the DB in that case.
     const spread = await contactSpread(supabase, session.ref, trimmed, conversation_id);
-    if (spread >= CONTACT_SPREAD_ALERT) {
-      // Alert first, so a blocked sender still produces exactly one mail.
-      const fresh = await checkRateLimit({
-        bucket: 'contact-spread-alert',
-        key: session.ref,
-        max: 1,
-        windowMs: 24 * 60 * 60 * 1000,
-      });
-      if (fresh && process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL) {
-        notifyAdminOfContactSpread({
-          senderRef: session.ref,
-          senderType: session.role,
-          spread,
-          blocked: spread >= CONTACT_SPREAD_BLOCK,
-          sample: trimmed.slice(0, 300),
-        }).catch((e) => console.error('Spam alert failed:', e.message));
-      }
-      if (spread >= CONTACT_SPREAD_BLOCK) {
-        console.warn(`[spam] blocked ${session.ref}: contact info in ${spread} conversations`);
-        return res.status(403).json({ error: 'contact_sharing_limit' });
-      }
+    if (spread >= CONTACT_SPREAD_BLOCK) {
+      console.warn(`[spam] blocked ${session.ref}: contact info in ${spread} conversations`);
+      return res.status(403).json({ error: 'contact_sharing_limit' });
     }
 
     // Asking the helper for a personal service.
